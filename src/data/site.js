@@ -56,6 +56,9 @@ const ORIGINS = { el: ['Βραζιλία', 'Γουατεμάλα', 'Κόστα �
   codes: ['br', 'gt', 'cr', 'co', 'et'] }; // codes: flag files in src/assets/flags
 const NOTES = { el: ['Βερίκοκο', 'μαύρη σταφίδα', 'βανίλια', 'μέλι'], en: ['Apricot', 'black currant', 'vanilla', 'honey'] };
 export const BLEND = {
+  // false hides the blend everywhere on the site (blend page, nav, home strip, menu note, marquee, cup and bean copy)
+  // until the coffee dealer clarifies the details (owners, 2026-11-28). true brings it all back.
+  live: false,
   name: 'Blessed Espresso Blend',
   origins: ORIGINS,
   // The home page strip: the basics only.
@@ -100,7 +103,7 @@ export const price = (n) => (n == null ? '' : `${n.toFixed(2)}€`);
 export const MENU = [
   {
     id: 'coffee', title: { el: 'Καφές', en: 'Coffee' },
-    note: { el: 'Τα espresso με το δικό μας Blessed Espresso Blend, 100% Arabica.', en: 'Espresso drinks made with our own Blessed Espresso Blend, 100% Arabica.' },
+    note: BLEND.live ? { el: 'Τα espresso με το δικό μας Blessed Espresso Blend, 100% Arabica.', en: 'Espresso drinks made with our own Blessed Espresso Blend, 100% Arabica.' } : undefined,
     items: [
       ['Freddo Espresso', 2.3], ['Freddo Cappuccino', 2.6], ['Cappuccino', 2.6],
       ['Espresso', 1.8], ['Cappuccino Latte', 2.6], ['Macchiato', 2], ['NES', 1.8],

@@ -1,6 +1,6 @@
 ---
 import { T, url } from '../i18n.js';
-import { SHOPS, SOCIAL, address, phoneText } from '../data/site.js';
+import { SHOPS, SOCIAL, BLEND, address, phoneText } from '../data/site.js';
 
 const { lang } = Astro.props;
 const t = T[lang];
@@ -20,7 +20,7 @@ const t = T[lang];
       <div>
         <h2 class="eyebrow">Blessed</h2>
         <p><a href={url(lang, 'menu')}>{t.nav.menu}</a></p>
-        <p><a href={url(lang, 'blend')}>{t.nav.blend}</a></p>
+        {BLEND.live && <p><a href={url(lang, 'blend')}>{t.nav.blend}</a></p>}
         <p><a href={url(lang, 'careers')}>{t.nav.careers}</a></p>
         <p><a href={SOCIAL.instagram} target="_blank" rel="noopener">Instagram</a></p>
         <p><a href={SOCIAL.facebook} target="_blank" rel="noopener">Facebook</a></p>

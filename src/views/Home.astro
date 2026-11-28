@@ -109,7 +109,7 @@ const rim = Array.from({ length: 16 }, (_, i) => i + 1);
         <h2 id="bean-title" class="h2">{t.beanTitle}</h2>
       </header>
       <!-- The whole strip opens the blend page. -->
-      <a class="blend" href={url(lang, 'blend')}>
+      {BLEND.live && <a class="blend" href={url(lang, 'blend')}>
         <div class="blend-copy">
           <p class="blend-name display">{BLEND.name}</p>
           <p class="blend-text">{t.blendText}</p>
@@ -119,7 +119,7 @@ const rim = Array.from({ length: 16 }, (_, i) => i + 1);
           <span class="blend-more">{t.blendMore} <span aria-hidden="true">→</span></span>
         </div>
         <div class="blend-wheel"><BlendWheel lang={lang} /></div>
-      </a>
+      </a>}
     </div>
     <ol class="rail wrap">
       {t.bean.map(([title, text], i) => (

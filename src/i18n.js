@@ -1,6 +1,11 @@
 // UI copy. Greek lives at /, English at /en/.
 export const LANGS = ['el', 'en'];
 
+import { BLEND } from './data/site.js';
+
+// While BLEND.live is false the site shows the pre-blend copy.
+const B = (blend, plain) => (BLEND.live ? blend : plain);
+
 export const url = (lang, slug = '') => (lang === 'el' ? `/${slug}` : `/en/${slug}`);
 
 export const T = {
@@ -17,7 +22,7 @@ export const T = {
     slogan: { a: 'Γεύση απ’ τον', b: 'παράδεισο,', c: 'σε κάθε ποτήρι.' },
     heroSub: 'Καφές, σφολιάτες και γλυκά σε δύο γειτονιές της Αθήνας, Πατήσια και Καματερό.',
     seeMenu: 'Δες το μενού',
-    marquee: ['Γεύση απ’ τον παράδεισο', 'Coffee & Spirits', 'Πατήσια', 'Καματερό', 'Faith over fear', 'Blessed Espresso Blend', 'Espresso 1.80€', 'Freddo Espresso 2.30€', 'Est. 2024'],
+    marquee: ['Γεύση απ’ τον παράδεισο', 'Coffee & Spirits', 'Πατήσια', 'Καματερό', 'Faith over fear', ...B(['Blessed Espresso Blend'], []), 'Espresso 1.80€', 'Freddo Espresso 2.30€', 'Est. 2024'],
     shopsEyebrow: 'Τα καταστήματα',
     shopsTitle: 'Δύο γειτονιές, ένα Blessed.',
     newBadge: 'Νέο',
@@ -54,7 +59,7 @@ export const T = {
     tryTitle: 'Δοκίμασέ το',
     tryText: 'Σε κάθε espresso, cappuccino και freddo, στα Πατήσια και στο Καματερό.',
     bean: [
-      ['Κόκκος', 'Το δικό μας χαρμάνι, 100% Arabica.'],
+      ['Κόκκος', B('Το δικό μας χαρμάνι, 100% Arabica.', 'Επιλεγμένο χαρμάνι espresso.')],
       ['Άλεσμα', 'Αλέθεται στο μπαρ.'],
       ['Εκχύλιση', 'Διπλό espresso, με πλούσια κρέμα.'],
       ['Γάλα', 'Αφρόγαλα για cappuccino και latte.'],
@@ -62,9 +67,9 @@ export const T = {
     ],
     faithEyebrow: 'Από το 2024',
     faithText: 'Τρεις λέξεις που μας εκφράζουν.',
-    cupEyebrow: 'Blessed Espresso Blend',
+    cupEyebrow: B('Blessed Espresso Blend', 'Το ποτήρι μας'),
     cupTitle: 'Για εδώ ή για το δρόμο.',
-    cupText: 'Το δικό μας χαρμάνι, στο ποτήρι με το σήμα μας.',
+    cupText: B('Το δικό μας χαρμάνι, στο ποτήρι με το σήμα μας.', 'Ο καφές σου, στο ποτήρι με το σήμα μας.'),
     cupLabel: 'Το ποτήρι του Blessed σε τρισδιάστατη απεικόνιση.',
     reviewsEyebrow: 'Είπατε',
     reviewsTitle: 'Τι λένε για εμάς στο Google.',
@@ -132,7 +137,7 @@ export const T = {
     slogan: { a: 'A taste of', b: 'heaven', c: 'in every cup.' },
     heroSub: 'Coffee, pastries and desserts in two Athens neighbourhoods, Patisia and Kamatero.',
     seeMenu: 'See the menu',
-    marquee: ['A taste of heaven', 'Coffee & Spirits', 'Patisia', 'Kamatero', 'Faith over fear', 'Blessed Espresso Blend', 'Espresso 1.80€', 'Freddo Espresso 2.30€', 'Est. 2024'],
+    marquee: ['A taste of heaven', 'Coffee & Spirits', 'Patisia', 'Kamatero', 'Faith over fear', ...B(['Blessed Espresso Blend'], []), 'Espresso 1.80€', 'Freddo Espresso 2.30€', 'Est. 2024'],
     shopsEyebrow: 'Our shops',
     shopsTitle: 'Two neighbourhoods, one Blessed.',
     newBadge: 'New',
@@ -168,7 +173,7 @@ export const T = {
     tryTitle: 'Try it',
     tryText: 'In every espresso, cappuccino and freddo, at Patisia and Kamatero.',
     bean: [
-      ['Bean', 'Our own blend, 100% Arabica.'],
+      ['Bean', B('Our own blend, 100% Arabica.', 'A selected espresso blend.')],
       ['Grind', 'Ground at the bar.'],
       ['Extraction', 'A double shot with thick crema.'],
       ['Milk', 'Steamed milk for cappuccino and latte.'],
@@ -176,9 +181,9 @@ export const T = {
     ],
     faithEyebrow: 'Since 2024',
     faithText: 'Three words we live by.',
-    cupEyebrow: 'Blessed Espresso Blend',
+    cupEyebrow: B('Blessed Espresso Blend', 'Our cup'),
     cupTitle: 'For here or to go.',
-    cupText: 'Our own blend, in the cup with our mark on it.',
+    cupText: B('Our own blend, in the cup with our mark on it.', 'Your coffee, in the cup with our mark on it.'),
     cupLabel: 'The Blessed cup in 3D.',
     reviewsEyebrow: 'You said',
     reviewsTitle: 'What people say about us on Google.',

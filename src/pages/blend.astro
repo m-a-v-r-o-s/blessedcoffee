@@ -1,4 +1,7 @@
 ---
+import { BLEND } from '../data/site.js';
 import Blend from '../views/Blend.astro';
+// Hidden while BLEND.live is false: the URL sends people home.
+if (!BLEND.live) return Astro.redirect('/', 301);
 ---
 <Blend lang="el" />

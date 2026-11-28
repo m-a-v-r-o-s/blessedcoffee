@@ -1,12 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import { T, url } from '../i18n.js';
+import { BLEND } from '../data/site.js';
 import logo from '../assets/blessed-logo.webp';
 
 const { lang, slug } = Astro.props;
 const t = T[lang];
 const other = lang === 'el' ? 'en' : 'el';
-const links = ['menu', 'blend', 'patisia', 'kamatero', 'careers'];
+const links = ['menu', ...(BLEND.live ? ['blend'] : []), 'patisia', 'kamatero', 'careers'];
 ---
 <header class="hdr">
   <div class="bar wrap">
