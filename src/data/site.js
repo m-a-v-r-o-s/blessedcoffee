@@ -69,7 +69,7 @@ export const BLEND = {
     [{ el: 'Γεύση', en: 'Flavour' }, { el: 'Νότες μπαχαρικών, βανίλια', en: 'Spicy bouquet notes, vanilla' }],
     [{ el: 'Οξύτητα', en: 'Acidity' }, { el: 'Κιτρική, μέτρια ζωντάνια', en: 'Citric, moderate brightness' }],
     [{ el: 'Στο στόμα', en: 'Mouthfeel' }, { el: 'Γιασεμί, βερίκοκο, βουτυρώδες μέλι, μαύρη σταφίδα', en: 'Jasmine, apricot, butter honey, black currant' }],
-    [{ el: 'Σώμα', en: 'Body' }, { el: 'Μεσαίο', en: 'Medium' }],
+    [{ el: 'Σώμα', en: 'Body' }, { el: 'Πλούσιο, γεμάτο', en: 'Rich, full' }], // owners' call, over the roaster's "medium"
     [{ el: 'Επίγευση', en: 'Aftertaste' }, { el: 'Σοκολάτα, μελάσα, βανίλια, ξηροί καρποί', en: 'Chocolate, molasses, vanilla, nuts' }],
   ],
   // The roaster's wheel, clockwise from the top: [label, value on its 10-ring scale, colour]. Values measured off the
