@@ -52,12 +52,12 @@ export const SHOPS = [
 
 // Our own espresso blend. Facts from the owner's description sheet and the roaster's profile sheet (2026-11-28).
 // The social renders (social/render.mjs) read the wheel and profile from here too.
-const ORIGINS = { el: ['Βραζιλία', 'Γουατεμάλα', 'Κόστα Ρίκα', 'Κολομβία', 'Αιθιοπία'], en: ['Brazil', 'Guatemala', 'Costa Rica', 'Colombia', 'Ethiopia'] };
+const ORIGINS = { el: ['Βραζιλία', 'Γουατεμάλα', 'Κόστα Ρίκα', 'Κολομβία', 'Αιθιοπία'], en: ['Brazil', 'Guatemala', 'Costa Rica', 'Colombia', 'Ethiopia'],
+  codes: ['br', 'gt', 'cr', 'co', 'et'] }; // codes: flag files in src/assets/flags
 const NOTES = { el: ['Βερίκοκο', 'μαύρη σταφίδα', 'βανίλια', 'μέλι'], en: ['Apricot', 'black currant', 'vanilla', 'honey'] };
 export const BLEND = {
   name: 'Blessed Espresso Blend',
   origins: ORIGINS,
-  notes: NOTES,
   // The home page strip: the basics only.
   basics: [
     [{ el: 'Ποικιλία', en: 'Bean' }, { el: '100% Arabica', en: '100% Arabica' }],

@@ -5,10 +5,17 @@ import BlendWheel from '../components/BlendWheel.astro';
 import { T, url } from '../i18n.js';
 import { BLEND } from '../data/site.js';
 import beans from '../../social/photos/shoot/beans-macro.jpg';
+// Flags: flag-icons 7.2.3 (MIT, lipis/flag-icons), 4:3.
+import br from '../assets/flags/br.svg';
+import gt from '../assets/flags/gt.svg';
+import cr from '../assets/flags/cr.svg';
+import co from '../assets/flags/co.svg';
+import et from '../assets/flags/et.svg';
 
 const { lang } = Astro.props;
 const t = T[lang];
 const el = lang === 'el';
+const FLAGS = { br, gt, cr, co, et };
 ---
 <Base lang={lang} page="blend" slug="blend">
   <section class="band">
@@ -42,17 +49,20 @@ const el = lang === 'el';
     </div>
   </section>
 
-  <section class="band" aria-labelledby="notes-h">
-    <div class="wrap two">
-      <div class="col">
-        <h2 id="notes-h" class="h2">{t.notesTitle}</h2>
-        <ul class="big display">{BLEND.notes[lang].map((n) => <li>{n}</li>)}</ul>
-      </div>
-      <div class="col">
+  <section class="band" aria-labelledby="origins-h">
+    <div class="wrap">
+      <header class="ohead">
         <h2 id="origins-h" class="h2">{t.originsTitle}</h2>
-        <ul class="big display">{BLEND.origins[lang].map((c) => <li>{c}</li>)}</ul>
-        <p class="lede">100% Arabica</p>
-      </div>
+        <p class="arabica display">100% Arabica</p>
+      </header>
+      <ul class="origins">
+        {BLEND.origins.codes.map((c, i) => (
+          <li>
+            <img src={FLAGS[c].src} alt="" width="640" height="480" loading="lazy" decoding="async" />
+            <span class="display">{BLEND.origins[lang][i]}</span>
+          </li>
+        ))}
+      </ul>
     </div>
     <div class="wrap try">
       <h2 class="h2">{t.tryTitle}</h2>
@@ -87,10 +97,20 @@ const el = lang === 'el';
   dt { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber-ink); }
   dd { margin: 0; font-size: 18px; }
 
-  .two { display: grid; gap: 56px; }
-  @media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; } }
-  .col { display: grid; gap: 20px; align-content: start; }
-  .big { list-style: none; margin: 0; padding: 0; font-size: clamp(36px, 5vw, 60px); line-height: 1.02; }
+  .ohead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: clamp(32px, 5vw, 56px); }
+  .arabica { font-size: clamp(28px, 3.4vw, 44px); color: var(--amber); }
+  /* Phones: flag beside the name, one per row. Wider: all five side by side, flag on top. */
+  .origins { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .origins li { display: flex; align-items: center; gap: 18px; }
+  .origins img { width: 84px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14); }
+  .origins span { font-size: clamp(30px, 3vw, 42px); line-height: 1; }
+  @media (min-width: 700px) {
+    .origins { grid-template-columns: repeat(5, 1fr); gap: clamp(16px, 2.4vw, 32px); }
+    .origins li { flex-direction: column; align-items: start; gap: 16px; }
+    .origins img { width: 100%; border-radius: 10px; }
+    .origins li { min-width: 0; }
+    .origins span { font-size: clamp(22px, 2.6vw, 40px); }
+  }
 
   .try { display: grid; gap: 18px; justify-items: start; margin-top: clamp(64px, 9vw, 112px); padding-top: clamp(40px, 6vw, 64px); border-top: 1px solid var(--line-ink); }
   .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
