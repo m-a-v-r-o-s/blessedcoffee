@@ -16,7 +16,9 @@ const el = lang === 'el';
       <div class="copy">
         <p class="eyebrow">{t.blendEyebrow}</p>
         <h1 class="display">{BLEND.name}</h1>
-        {t.blendStory.map((p) => <p class="lede">{p}</p>)}
+        {t.blendStory.map((b) => Array.isArray(b)
+          ? <ul class="lede story-list">{b.map((li) => <li>{li}</li>)}</ul>
+          : <p class="lede" set:html={b.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')} />)}
       </div>
       <div class="photo">
         <Picture src={beans} alt={el ? 'Κόκκοι του Blessed Espresso Blend από κοντά' : 'Beans of the Blessed Espresso Blend, close up'}
@@ -45,7 +47,6 @@ const el = lang === 'el';
       <div class="col">
         <h2 id="notes-h" class="h2">{t.notesTitle}</h2>
         <ul class="big display">{BLEND.notes[lang].map((n) => <li>{n}</li>)}</ul>
-        <p class="lede">{t.notesText}</p>
       </div>
       <div class="col">
         <h2 id="origins-h" class="h2">{t.originsTitle}</h2>
@@ -69,6 +70,8 @@ const el = lang === 'el';
   @media (min-width: 900px) { .split { grid-template-columns: 1.2fr 1fr; gap: 56px; } }
   .copy { display: grid; gap: 18px; }
   h1 { font-size: clamp(56px, 9vw, 128px); }
+  .story-list { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+  .copy :global(strong) { color: var(--on-ink); }
   .photo { border-radius: 22px; overflow: hidden; }
   .photo :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 
