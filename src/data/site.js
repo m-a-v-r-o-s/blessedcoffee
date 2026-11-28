@@ -58,7 +58,8 @@ const NOTES = { el: ['Βερίκοκο', 'μαύρη σταφίδα', 'βανί�
 export const BLEND = {
   // false hides the blend everywhere on the site (blend page, nav, home strip, menu note, marquee, cup and bean copy)
   // until the coffee dealer clarifies the details (owners, 2026-11-28). true brings it all back.
-  live: false,
+  // BLEND_PREVIEW=1 npx astro dev shows it locally without changing the deployed site.
+  live: globalThis.process?.env?.BLEND_PREVIEW === '1',
   name: 'Blessed Espresso Blend',
   origins: ORIGINS,
   // The home page strip: the basics only.
