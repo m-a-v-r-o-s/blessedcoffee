@@ -50,14 +50,37 @@ export const SHOPS = [
   },
 ];
 
-// Our own espresso blend (owner's description sheet, 2026-11-28).
+// Our own espresso blend. Facts from the owner's description sheet and the roaster's profile sheet (2026-11-28).
+// The social renders (social/render.mjs) read the wheel and profile from here too.
+const ORIGINS = { el: ['Βραζιλία', 'Γουατεμάλα', 'Κόστα Ρίκα', 'Κολομβία', 'Αιθιοπία'], en: ['Brazil', 'Guatemala', 'Costa Rica', 'Colombia', 'Ethiopia'] };
+const NOTES = { el: ['Βερίκοκο', 'μαύρη σταφίδα', 'βανίλια', 'μέλι'], en: ['Apricot', 'black currant', 'vanilla', 'honey'] };
 export const BLEND = {
   name: 'Blessed Espresso Blend',
-  specs: [
+  origins: ORIGINS,
+  notes: NOTES,
+  // The home page strip: the basics only.
+  basics: [
     [{ el: 'Ποικιλία', en: 'Bean' }, { el: '100% Arabica', en: '100% Arabica' }],
-    [{ el: 'Προελεύσεις', en: 'Origins' }, { el: 'Βραζιλία, Γουατεμάλα, Κόστα Ρίκα, Κολομβία, Αιθιοπία', en: 'Brazil, Guatemala, Costa Rica, Colombia, Ethiopia' }],
-    [{ el: 'Σώμα', en: 'Body' }, { el: 'Πλούσιο, έντονο', en: 'Rich and full' }],
-    [{ el: 'Νότες', en: 'Notes' }, { el: 'Βερίκοκο, μαύρη σταφίδα, βανίλια, μέλι', en: 'Apricot, black currant, vanilla, honey' }],
+    [{ el: 'Προελεύσεις', en: 'Origins' }, { el: ORIGINS.el.join(', '), en: ORIGINS.en.join(', ') }],
+    [{ el: 'Νότες', en: 'Notes' }, { el: NOTES.el.join(', '), en: NOTES.en.join(', ') }],
+  ],
+  // The roaster's profile sheet, in full on the blend page.
+  profile: [
+    [{ el: 'Γεύση', en: 'Flavour' }, { el: 'Νότες μπαχαρικών, βανίλια', en: 'Spicy bouquet notes, vanilla' }],
+    [{ el: 'Οξύτητα', en: 'Acidity' }, { el: 'Κιτρική, μέτρια ζωντάνια', en: 'Citric, moderate brightness' }],
+    [{ el: 'Στο στόμα', en: 'Mouthfeel' }, { el: 'Γιασεμί, βερίκοκο, βουτυρώδες μέλι, μαύρη σταφίδα', en: 'Jasmine, apricot, butter honey, black currant' }],
+    [{ el: 'Σώμα', en: 'Body' }, { el: 'Μεσαίο', en: 'Medium' }],
+    [{ el: 'Επίγευση', en: 'Aftertaste' }, { el: 'Σοκολάτα, μελάσα, βανίλια, ξηροί καρποί', en: 'Chocolate, molasses, vanilla, nuts' }],
+  ],
+  // The roaster's wheel, clockwise from the top: [label, value on its 10-ring scale, colour]. Values measured off the
+  // sheet's chart (each wedge's edge over the ring spacing), colours sampled from it.
+  wheel: [
+    [{ el: 'Οξύτητα', en: 'Acidity' }, 7.4, '#849E71'],
+    [{ el: 'Φρουτώδες', en: 'Fruity' }, 6.6, '#C85D53'],
+    [{ el: 'Γλυκύτητα', en: 'Sweetness' }, 7.2, '#E0BBC8'],
+    [{ el: 'Ανθικό', en: 'Floral' }, 7.6, '#6C6078'],
+    [{ el: 'Ξηροί καρποί', en: 'Nutty' }, 7.4, '#D7B17B'],
+    [{ el: 'Σώμα', en: 'Body' }, 7.3, '#A1905D'],
   ],
 };
 

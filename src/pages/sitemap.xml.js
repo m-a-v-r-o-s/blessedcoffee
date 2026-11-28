@@ -1,7 +1,7 @@
 import { SITE } from '../data/site.js';
 import { url } from '../i18n.js';
 
-const SLUGS = ['', 'menu', 'patisia', 'kamatero', 'careers'];
+const SLUGS = ['', 'menu', 'blend', 'patisia', 'kamatero', 'careers'];
 
 export function GET() {
   const alt = (slug) => ['el', 'en'].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE + url(l, slug)}"/>`).join('');

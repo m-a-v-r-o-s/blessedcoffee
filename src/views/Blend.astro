@@ -1,0 +1,94 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import BlendWheel from '../components/BlendWheel.astro';
+import { T, url } from '../i18n.js';
+import { BLEND } from '../data/site.js';
+import beans from '../../social/photos/shoot/beans-macro.jpg';
+
+const { lang } = Astro.props;
+const t = T[lang];
+const el = lang === 'el';
+---
+<Base lang={lang} page="blend" slug="blend">
+  <section class="band">
+    <div class="wrap split">
+      <div class="copy">
+        <p class="eyebrow">{t.blendEyebrow}</p>
+        <h1 class="display">{BLEND.name}</h1>
+        {t.blendStory.map((p) => <p class="lede">{p}</p>)}
+      </div>
+      <div class="photo">
+        <Picture src={beans} alt={el ? 'Κόκκοι του Blessed Espresso Blend από κοντά' : 'Beans of the Blessed Espresso Blend, close up'}
+          widths={[500, 900]} sizes="(min-width: 900px) 40vw, 100vw" formats={['avif', 'webp']} loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <section class="paper band" aria-labelledby="profile-h">
+    <div class="wrap">
+      <h2 id="profile-h" class="h2">{t.profileTitle}</h2>
+      <div class="profile">
+        <figure>
+          <BlendWheel lang={lang} />
+          <figcaption>{t.wheelNote}</figcaption>
+        </figure>
+        <dl class="rows">
+          {BLEND.profile.map(([k, v]) => <div><dt class="mono">{k[lang]}</dt><dd>{v[lang]}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="notes-h">
+    <div class="wrap two">
+      <div class="col">
+        <h2 id="notes-h" class="h2">{t.notesTitle}</h2>
+        <ul class="big display">{BLEND.notes[lang].map((n) => <li>{n}</li>)}</ul>
+        <p class="lede">{t.notesText}</p>
+      </div>
+      <div class="col">
+        <h2 id="origins-h" class="h2">{t.originsTitle}</h2>
+        <ul class="big display">{BLEND.origins[lang].map((c) => <li>{c}</li>)}</ul>
+        <p class="lede">100% Arabica</p>
+      </div>
+    </div>
+    <div class="wrap try">
+      <h2 class="h2">{t.tryTitle}</h2>
+      <p class="lede">{t.tryText}</p>
+      <div class="ctas">
+        <a class="btn" href={url(lang, 'menu')}>{t.seeMenu}</a>
+        <button class="btn btn-solid" popovertarget="order">{t.order}</button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .split { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 900px) { .split { grid-template-columns: 1.2fr 1fr; gap: 56px; } }
+  .copy { display: grid; gap: 18px; }
+  h1 { font-size: clamp(56px, 9vw, 128px); }
+  .photo { border-radius: 22px; overflow: hidden; }
+  .photo :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+  .profile { display: grid; gap: 40px; align-items: center; margin-top: clamp(28px, 4vw, 48px); }
+  @media (min-width: 900px) { .profile { grid-template-columns: 1.1fr 1fr; gap: 64px; } }
+  figure { margin: 0; display: grid; gap: 12px; justify-items: center; color: var(--on-paper); }
+  figure :global(.wheel) { max-width: 560px; }
+  figcaption { font-size: 14px; color: var(--on-paper-muted); text-align: center; }
+  .rows { display: grid; gap: 0; margin: 0; }
+  .rows div { display: grid; gap: 4px; padding-block: 16px; border-top: 1px solid var(--line-paper); }
+  .rows div:last-child { border-bottom: 1px solid var(--line-paper); }
+  @media (min-width: 600px) { .rows div { grid-template-columns: 150px 1fr; gap: 20px; align-items: baseline; } }
+  dt { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber-ink); }
+  dd { margin: 0; font-size: 18px; }
+
+  .two { display: grid; gap: 56px; }
+  @media (min-width: 900px) { .two { grid-template-columns: 1fr 1fr; } }
+  .col { display: grid; gap: 20px; align-content: start; }
+  .big { list-style: none; margin: 0; padding: 0; font-size: clamp(36px, 5vw, 60px); line-height: 1.02; }
+
+  .try { display: grid; gap: 18px; justify-items: start; margin-top: clamp(64px, 9vw, 112px); padding-top: clamp(40px, 6vw, 64px); border-top: 1px solid var(--line-ink); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+</style>
