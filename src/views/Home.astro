@@ -6,7 +6,7 @@ import ShopSwitch from '../components/ShopSwitch.astro';
 import Delivery from '../components/Delivery.astro';
 import Cup from '../components/Cup.astro';
 import { T, url } from '../i18n.js';
-import { SHOPS, REVIEWS, RATING, shop } from '../data/site.js';
+import { SHOPS, REVIEWS, RATING, BLEND, shop } from '../data/site.js';
 import { graph } from '../data/schema.js';
 import logo from '../assets/blessed-logo.webp';
 import coinMask from '../assets/blessed-coin-mask.png';
@@ -107,6 +107,13 @@ const rim = Array.from({ length: 16 }, (_, i) => i + 1);
         <p class="eyebrow">{t.beanEyebrow}</p>
         <h2 id="bean-title" class="h2">{t.beanTitle}</h2>
       </header>
+      <div class="blend">
+        <p class="blend-name display">{BLEND.name}</p>
+        <p class="blend-text">{t.blendText}</p>
+        <dl>
+          {BLEND.specs.map(([k, v]) => <div><dt class="mono">{k[lang]}</dt><dd>{v[lang]}</dd></div>)}
+        </dl>
+      </div>
     </div>
     <ol class="rail wrap">
       {t.bean.map(([title, text], i) => (
@@ -308,6 +315,14 @@ const rim = Array.from({ length: 16 }, (_, i) => i + 1);
   .rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(72vw, 300px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 8px; scrollbar-width: none; }
   .rail::-webkit-scrollbar { display: none; }
   @media (min-width: 1100px) { .rail { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); overflow: visible; } }
+  .blend { display: grid; gap: 12px; margin-bottom: clamp(32px, 5vw, 56px); padding-block: 24px; border-block: 1px solid var(--line-paper); }
+  .blend-name { font-size: clamp(30px, 4vw, 48px); }
+  .blend-text { color: var(--on-paper-muted); max-width: 48ch; }
+  .blend dl { display: grid; gap: 14px 32px; margin-top: 8px; }
+  @media (min-width: 700px) { .blend dl { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .blend dl { grid-template-columns: auto 2fr 1fr 1.6fr; } }
+  .blend dt { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber-ink); }
+  .blend dd { margin: 4px 0 0; }
   .step { scroll-snap-align: start; display: grid; gap: 8px; align-content: start; }
   .step :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
   .num { font-size: 13px; color: var(--amber-ink); margin-top: 6px; }

@@ -50,6 +50,17 @@ export const SHOPS = [
   },
 ];
 
+// Our own espresso blend (owner's description sheet, 2026-11-28).
+export const BLEND = {
+  name: 'Blessed Espresso Blend',
+  specs: [
+    [{ el: 'Ποικιλία', en: 'Bean' }, { el: '100% Arabica', en: '100% Arabica' }],
+    [{ el: 'Προελεύσεις', en: 'Origins' }, { el: 'Βραζιλία, Γουατεμάλα, Κόστα Ρίκα, Κολομβία, Αιθιοπία', en: 'Brazil, Guatemala, Costa Rica, Colombia, Ethiopia' }],
+    [{ el: 'Σώμα', en: 'Body' }, { el: 'Πλούσιο, έντονο', en: 'Rich and full' }],
+    [{ el: 'Νότες', en: 'Notes' }, { el: 'Βερίκοκο, μαύρη σταφίδα, βανίλια, μέλι', en: 'Apricot, black currant, vanilla, honey' }],
+  ],
+};
+
 export const shop = (id) => SHOPS.find((s) => s.id === id);
 
 // +302112181815 -> 211 218 1815
@@ -66,6 +77,7 @@ export const price = (n) => (n == null ? '' : `${n.toFixed(2)}€`);
 export const MENU = [
   {
     id: 'coffee', title: { el: 'Καφές', en: 'Coffee' },
+    note: { el: 'Τα espresso με το δικό μας Blessed Espresso Blend, 100% Arabica.', en: 'Espresso drinks made with our own Blessed Espresso Blend, 100% Arabica.' },
     items: [
       ['Freddo Espresso', 2.3], ['Freddo Cappuccino', 2.6], ['Cappuccino', 2.6],
       ['Espresso', 1.8], ['Cappuccino Latte', 2.6], ['Macchiato', 2], ['NES', 1.8],
