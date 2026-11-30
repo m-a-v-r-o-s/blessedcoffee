@@ -76,14 +76,15 @@ export const BLEND = {
     [{ el: 'Σώμα', en: 'Body' }, { el: 'Πλούσιο και ισορροπημένο', en: 'Rich and balanced' }],
     [{ el: 'Επίγευση', en: 'Aftertaste' }, { el: 'Μακράς διάρκειας, με νότες σοκολάτας, μελάσας, βανίλιας και ξηρών καρπών', en: 'Long, with notes of chocolate, molasses, vanilla and nuts' }],
   ],
-  // The roaster's wheel, clockwise from the top: [label, value on a 10-ring scale, colour]. Values read off the
-  // roaster's corrected chart (2026-11-30, five equal wedges), colours sampled from it.
+  // The roaster's wheel, clockwise from the top: [label, value on its 10-ring scale, colour]. Per the reference chart
+  // (2026-11-30): body, nutty and fruity level, acidity, sweetness and floral a touch higher. Colours sampled from it.
   wheel: [
-    [{ el: 'Οξύτητα', en: 'Acidity' }, 8.3, '#8FA35A'],
-    [{ el: 'Γεύση', en: 'Mouthfeel' }, 9.0, '#E8913F'],
-    [{ el: 'Επίγευση', en: 'Aftertaste' }, 9.2, '#7A4C80'],
-    [{ el: 'Άρωμα', en: 'Flavour' }, 9.0, '#CFA06C'],
-    [{ el: 'Σώμα', en: 'Body' }, 8.6, '#A0613A'],
+    [{ el: 'Οξύτητα', en: 'Acidity' }, 7.5, '#849E71'],
+    [{ el: 'Φρουτώδες', en: 'Fruity' }, 7, '#C85D53'],
+    [{ el: 'Γλυκύτητα', en: 'Sweetness' }, 7.5, '#E0BBC8'],
+    [{ el: 'Ανθικό', en: 'Floral' }, 7.5, '#6C6078'],
+    [{ el: 'Ξηροί καρποί', en: 'Nutty' }, 7, '#D7B17B'],
+    [{ el: 'Σώμα', en: 'Body' }, 7, '#A1905D'],
   ],
 };
 
