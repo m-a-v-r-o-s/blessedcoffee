@@ -1,5 +1,5 @@
 ---
-// The roaster's flavour wheel for the Blessed Espresso Blend: six wedges, each filled to its value on a 10-ring scale.
+// The roaster's flavour wheel for the Blessed Espresso Blend: one equal wedge per axis, each filled to its value on a 10-ring scale.
 import { BLEND } from '../data/site.js';
 
 const { lang } = Astro.props;
@@ -7,13 +7,14 @@ const STEP = 13; // one ring
 const pt = (deg, r) => [r * Math.sin((deg * Math.PI) / 180), -r * Math.cos((deg * Math.PI) / 180)].map((n) => n.toFixed(1));
 const num = (v) => v.toLocaleString(lang === 'el' ? 'el-GR' : 'en-GB');
 const label = `${lang === 'el' ? 'Τροχός γεύσης, κλίμακα 0 έως 10' : 'Flavour wheel, scale 0 to 10'}: ${BLEND.wheel.map(([n, v]) => `${n[lang]} ${num(v)}`).join(', ')}`;
+const W = 360 / BLEND.wheel.length; // degrees per wedge
 const wedges = BLEND.wheel.map(([, v, fill], k) => {
   const r = (v * STEP).toFixed(1);
-  const [x0, y0] = pt(k * 60, r), [x1, y1] = pt(k * 60 + 60, r);
+  const [x0, y0] = pt(k * W, r), [x1, y1] = pt(k * W + W, r);
   return { d: `M0,0L${x0},${y0}A${r},${r} 0 0 1 ${x1},${y1}Z`, fill };
 });
 const labels = BLEND.wheel.map(([n], k) => {
-  const [x, y] = pt(k * 60 + 30, 170);
+  const [x, y] = pt(k * W + W / 2, 170);
   return { x, y, text: n[lang], anchor: +x > 5 ? 'start' : +x < -5 ? 'end' : 'middle' };
 });
 ---

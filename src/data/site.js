@@ -54,7 +54,7 @@ export const SHOPS = [
 // The social renders (social/render.mjs) read the wheel and profile from here too.
 const ORIGINS = { el: ['Βραζιλία', 'Γουατεμάλα', 'Κόστα Ρίκα', 'Κολομβία', 'Αιθιοπία'], en: ['Brazil', 'Guatemala', 'Costa Rica', 'Colombia', 'Ethiopia'],
   codes: ['br', 'gt', 'cr', 'co', 'et'] }; // codes: flag files in src/assets/flags
-const NOTES = { el: ['Βερίκοκο', 'μαύρη σταφίδα', 'βανίλια', 'μέλι'], en: ['Apricot', 'black currant', 'vanilla', 'honey'] };
+const NOTES = { el: ['Βερίκοκο', 'μαύρο φραγκοστάφυλο', 'βανίλια', 'μέλι'], en: ['Apricot', 'black currant', 'vanilla', 'honey'] };
 export const BLEND = {
   // false hides the blend everywhere on the site (blend page, nav, home strip, menu note, marquee, cup and bean copy)
   // until the coffee dealer clarifies the details (owners, 2026-11-28). true brings it all back.
@@ -68,23 +68,22 @@ export const BLEND = {
     [{ el: 'Προελεύσεις', en: 'Origins' }, { el: ORIGINS.el.join(', '), en: ORIGINS.en.join(', ') }],
     [{ el: 'Νότες', en: 'Notes' }, { el: NOTES.el.join(', '), en: NOTES.en.join(', ') }],
   ],
-  // The roaster's profile sheet, in full on the blend page.
+  // The roaster's profile sheet, word for word from their corrected version (2026-11-30), in full on the blend page.
   profile: [
-    [{ el: 'Γεύση', en: 'Flavour' }, { el: 'Νότες μπαχαρικών, βανίλια', en: 'Spicy bouquet notes, vanilla' }],
-    [{ el: 'Οξύτητα', en: 'Acidity' }, { el: 'Κιτρική, μέτρια ζωντάνια', en: 'Citric, moderate brightness' }],
-    [{ el: 'Στο στόμα', en: 'Mouthfeel' }, { el: 'Γιασεμί, βερίκοκο, βουτυρώδες μέλι, μαύρη σταφίδα', en: 'Jasmine, apricot, butter honey, black currant' }],
-    [{ el: 'Σώμα', en: 'Body' }, { el: 'Πλούσιο, γεμάτο', en: 'Rich, full' }], // owners' call, over the roaster's "medium"
-    [{ el: 'Επίγευση', en: 'Aftertaste' }, { el: 'Σοκολάτα, μελάσα, βανίλια, ξηροί καρποί', en: 'Chocolate, molasses, vanilla, nuts' }],
+    [{ el: 'Άρωμα', en: 'Flavour' }, { el: 'Γλυκές νότες βανίλιας και σοκολάτας', en: 'Sweet notes of vanilla and chocolate' }],
+    [{ el: 'Οξύτητα', en: 'Acidity' }, { el: 'Μέτρια, ευχάριστη', en: 'Medium, pleasant' }],
+    [{ el: 'Γεύση', en: 'Mouthfeel' }, { el: 'Βερίκοκο, μέλι και μαύρο φραγκοστάφυλο', en: 'Apricot, honey and black currant' }],
+    [{ el: 'Σώμα', en: 'Body' }, { el: 'Πλούσιο και ισορροπημένο', en: 'Rich and balanced' }],
+    [{ el: 'Επίγευση', en: 'Aftertaste' }, { el: 'Μακράς διάρκειας, με νότες σοκολάτας, μελάσας, βανίλιας και ξηρών καρπών', en: 'Long, with notes of chocolate, molasses, vanilla and nuts' }],
   ],
-  // The roaster's wheel, clockwise from the top: [label, value on its 10-ring scale, colour]. Values measured off the
-  // sheet's chart (each wedge's edge over the ring spacing), colours sampled from it.
+  // The roaster's wheel, clockwise from the top: [label, value on a 10-ring scale, colour]. Values read off the
+  // roaster's corrected chart (2026-11-30, five equal wedges), colours sampled from it.
   wheel: [
-    [{ el: 'Οξύτητα', en: 'Acidity' }, 7.4, '#849E71'],
-    [{ el: 'Φρουτώδες', en: 'Fruity' }, 6.6, '#C85D53'],
-    [{ el: 'Γλυκύτητα', en: 'Sweetness' }, 7.2, '#E0BBC8'],
-    [{ el: 'Ανθικό', en: 'Floral' }, 7.6, '#6C6078'],
-    [{ el: 'Ξηροί καρποί', en: 'Nutty' }, 7.4, '#D7B17B'],
-    [{ el: 'Σώμα', en: 'Body' }, 7.3, '#A1905D'],
+    [{ el: 'Οξύτητα', en: 'Acidity' }, 8.3, '#8FA35A'],
+    [{ el: 'Γεύση', en: 'Mouthfeel' }, 9.0, '#E8913F'],
+    [{ el: 'Επίγευση', en: 'Aftertaste' }, 9.2, '#7A4C80'],
+    [{ el: 'Άρωμα', en: 'Flavour' }, 9.0, '#CFA06C'],
+    [{ el: 'Σώμα', en: 'Body' }, 8.6, '#A0613A'],
   ],
 };
 
