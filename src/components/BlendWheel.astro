@@ -20,14 +20,16 @@ const labels = BLEND.wheel.map(([n], k) => {
 ---
 <svg class="wheel" viewBox="-330 -180 660 360" role="img" aria-label={label}>
   {wedges.map((w) => <path d={w.d} fill={w.fill} />)}
-  {Array.from({ length: 10 }, (_, i) => <circle class="ring" r={(i + 1) * STEP} />)}
-  <circle class="frame" r="147" /><circle class="frame" r="154" />
+  {/* Rings as on the roaster's chart: ten, half a step out (a 7.5 wedge ends on a ring), black across the wedges. */}
+  {Array.from({ length: 10 }, (_, i) => <circle class="ring" r={(i + 1.5) * STEP} />)}
+  <clipPath id="blend-wheel-clip">{wedges.map((w) => <path d={w.d} />)}</clipPath>
+  <g clip-path="url(#blend-wheel-clip)">{Array.from({ length: 10 }, (_, i) => <circle class="ring in" r={(i + 1.5) * STEP} />)}</g>
   {labels.map((l) => <text x={l.x} y={l.y} text-anchor={l.anchor} dominant-baseline="middle">{l.text}</text>)}
 </svg>
 
 <style>
   .wheel { display: block; width: 100%; height: auto; }
-  .ring { fill: none; stroke: currentColor; stroke-opacity: 0.32; stroke-width: 1.2; }
-  .frame { fill: none; stroke: currentColor; stroke-opacity: 0.8; stroke-width: 1.6; }
+  .ring { fill: none; stroke: currentColor; stroke-opacity: 0.7; stroke-width: 1.4; }
+  .ring.in { stroke: #14100c; stroke-opacity: 1; }
   text { fill: currentColor; font: 500 22px var(--text); }
 </style>
