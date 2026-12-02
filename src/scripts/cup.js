@@ -179,10 +179,10 @@ const shadowMat = () => new THREE.ShaderMaterial({
 // visibly. Fades before the canvas top so the frame edge never clips it.
 const steamMat = () => new THREE.ShaderMaterial({
   transparent: true, depthWrite: false,
-  uniforms: { uTime: { value: 0 }, uTop: { value: 1 } },
+  uniforms: { uTime: { value: 0 }, uTop: { value: 1 }, uK: { value: 1 } }, // uK: strength (social renders only)
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
   fragmentShader: `precision highp float;
-    uniform float uTime, uTop;
+    uniform float uTime, uTop, uK;
     varying vec2 vUv;
     float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
     float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -196,7 +196,7 @@ const steamMat = () => new THREE.ShaderMaterial({
       float column = exp(-x * x / (0.002 + 0.03 * y));
       float fade = smoothstep(0.0, 0.2, y) * (1.0 - smoothstep(0.35, 0.95, y));
       float a = smoothstep(0.42, 0.8, n) * column * fade * (1.0 - smoothstep(0.86, 0.96, gl_FragCoord.y / uTop));
-      gl_FragColor = vec4(vec3(1.0), a * 0.42);
+      gl_FragColor = vec4(vec3(1.0), min(1.0, a * 0.42 * uK));
     }`,
 });
 
