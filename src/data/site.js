@@ -56,10 +56,9 @@ const ORIGINS = { el: ['Βραζιλία', 'Γουατεμάλα', 'Κόστα �
   codes: ['br', 'gt', 'cr', 'co', 'et'] }; // codes: flag files in src/assets/flags
 const NOTES = { el: ['Βερίκοκο', 'μαύρο φραγκοστάφυλο', 'βανίλια', 'μέλι'], en: ['Apricot', 'black currant', 'vanilla', 'honey'] };
 export const BLEND = {
-  // false hides the blend everywhere on the site (blend page, nav, home strip, menu note, marquee, cup and bean copy)
-  // until the coffee dealer clarifies the details (owners, 2026-11-28). true brings it all back.
-  // BLEND_PREVIEW=1 npx astro dev shows it locally without changing the deployed site.
-  live: globalThis.process?.env?.BLEND_PREVIEW === '1',
+  // false hides the blend everywhere on the site (blend page, nav, home strip, menu note, marquee, cup and bean copy).
+  // Live since the owners approved it, 2026-12-03.
+  live: true,
   name: 'Blessed Espresso Blend',
   origins: ORIGINS,
   // The home page strip: the basics only.
