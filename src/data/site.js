@@ -76,15 +76,16 @@ export const BLEND = {
     [{ el: 'Σώμα', en: 'Body' }, { el: 'Πλούσιο και ισορροπημένο', en: 'Rich and balanced' }],
     [{ el: 'Επίγευση', en: 'Aftertaste' }, { el: 'Μακράς διάρκειας, με νότες σοκολάτας, μελάσας, βανίλιας και ξηρών καρπών', en: 'Long, with notes of chocolate, molasses, vanilla and nuts' }],
   ],
-  // The roaster's wheel, clockwise from the top: [label, value on its 10-ring scale, colour]. Per the reference chart
-  // (2026-11-30): body, nutty and fruity level, acidity, sweetness and floral a touch higher. Colours sampled from it.
+  // The roaster's wheel, clockwise from the top: [label, value on its 10-ring scale, colour]. Labels stay in English in
+  // both languages, as on the roaster's chart (owners, 2026-12-03). Body, nutty and fruity level; acidity, sweetness and
+  // floral a touch higher (reference chart, 2026-11-30). Colours sampled from it.
   wheel: [
-    [{ el: 'Οξύτητα', en: 'Acidity' }, 7.5, '#849E71'],
-    [{ el: 'Φρουτώδες', en: 'Fruity' }, 7, '#C85D53'],
-    [{ el: 'Γλυκύτητα', en: 'Sweetness' }, 7.5, '#E0BBC8'],
-    [{ el: 'Ανθικό', en: 'Floral' }, 7.5, '#6C6078'],
-    [{ el: 'Ξηροί καρποί', en: 'Nutty' }, 7, '#D7B17B'],
-    [{ el: 'Σώμα', en: 'Body' }, 7, '#A1905D'],
+    [{ el: 'Acidity', en: 'Acidity' }, 7.5, '#849E71'],
+    [{ el: 'Fruity', en: 'Fruity' }, 7, '#C85D53'],
+    [{ el: 'Sweetness', en: 'Sweetness' }, 7.5, '#E0BBC8'],
+    [{ el: 'Floral', en: 'Floral' }, 7.5, '#6C6078'],
+    [{ el: 'Nutty', en: 'Nutty' }, 7, '#D7B17B'],
+    [{ el: 'Body', en: 'Body' }, 7, '#A1905D'],
   ],
 };
 
