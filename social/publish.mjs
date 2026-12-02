@@ -14,8 +14,7 @@
 //                  "YYYY-MM-DD morning|evening" to a one-off story id (a closure notice). next jumps the line:
 //                  next.feed goes out on the next feed day (before seasonal posts and the rotation), next.story
 //                  in the next story slot, each once. A reel in next.story is posted as a Reel in place of that
-//                  slot's story (standing rule for every new reel, owners 2026-12-03). Sharing it to the story is
-//                  done by hand in the app: the API has no "add to story" repost, only new stories from a file.
+//                  slot's story, and no story goes out (standing rule for every new reel, owners 2026-12-03).
 //   state.json     feed cursor plus what already went out, written back by the workflow.
 //
 // Required env: IG_ACCESS_TOKEN, IG_USER_ID, GITHUB_REPOSITORY (set in Actions).
@@ -161,7 +160,7 @@ async function main() {
 
   // Container params per kind. A carousel's children are created first, inside publish().
   let kind, params;
-  // A reel in a story slot goes out as a Reel in place of the story (reposted to the story by hand).
+  // A reel in a story slot goes out as a Reel in place of the story.
   if (isReel && (mode === 'feed' || !existsSync(`${ROOT}/social/library-stories/${id}.jpg`))) [kind, params] = ['reel', reelParams()];
   else if (mode === 'story') [kind, params] = ['story', { media_type: 'STORIES', image_url: url(`library-stories/${id}.jpg`) }];
   else if (slides.length) [kind, params] = ['carousel', { media_type: 'CAROUSEL', caption: caption(`library/${id}-1.txt`) }];
