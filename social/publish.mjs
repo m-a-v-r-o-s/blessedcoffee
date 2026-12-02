@@ -13,8 +13,9 @@
 //                  by noon). A season adds one list to each rotation. overrides maps
 //                  "YYYY-MM-DD morning|evening" to a one-off story id (a closure notice). next jumps the line:
 //                  next.feed goes out on the next feed day (before seasonal posts and the rotation), next.story
-//                  in the next story slot, each once. A reel in next.story is posted as a Reel and then the same
-//                  video as a story (standing rule for every new reel, owners 2026-12-03).
+//                  in the next story slot, each once. A reel in next.story is posted as a Reel in place of that
+//                  slot's story (standing rule for every new reel, owners 2026-12-03). Sharing it to the story is
+//                  done by hand in the app: the API has no "add to story" repost, only new stories from a file.
 //   state.json     feed cursor plus what already went out, written back by the workflow.
 //
 // Required env: IG_ACCESS_TOKEN, IG_USER_ID, GITHUB_REPOSITORY (set in Actions).
@@ -160,15 +161,14 @@ async function main() {
 
   // Container params per kind. A carousel's children are created first, inside publish().
   let kind, params;
-  // A reel in a story slot: posted as a Reel first, then the same video as a story.
-  if (mode === 'story' && isReel) [kind, params] = ['reel + story', { media_type: 'STORIES', video_url: videoUrl(`library-reels/${id}.mp4`) }];
+  // A reel in a story slot goes out as a Reel in place of the story (reposted to the story by hand).
+  if (isReel && (mode === 'feed' || !existsSync(`${ROOT}/social/library-stories/${id}.jpg`))) [kind, params] = ['reel', reelParams()];
   else if (mode === 'story') [kind, params] = ['story', { media_type: 'STORIES', image_url: url(`library-stories/${id}.jpg`) }];
-  else if (isReel) [kind, params] = ['reel', reelParams()];
   else if (slides.length) [kind, params] = ['carousel', { media_type: 'CAROUSEL', caption: caption(`library/${id}-1.txt`) }];
   else [kind, params] = ['image', { image_url: url(`library/${id}.jpg`), caption: caption(`library/${id}.txt`) }];
 
   console.log(`${today}${mode === 'story' ? ` ${slot}` : ''}: ${kind} "${id}"${DRY_RUN ? ' (dry run, nothing posted)' : ''}`);
-  if (DRY_RUN) return console.log(JSON.stringify({ params, slides, ...(kind === 'reel + story' && { reel: reelParams() }) }, null, 2));
+  if (DRY_RUN) return console.log(JSON.stringify({ params, slides }, null, 2));
 
   async function graph(path, body, method = 'POST') {
     const q = new URLSearchParams({ ...body, access_token: IG_ACCESS_TOKEN });
@@ -203,19 +203,10 @@ async function main() {
     await ready(container.id);
     await graph(`${IG_USER_ID}/media_publish`, { creation_id: container.id });
   }
-  const save = (st) => writeFileSync(`${DIR}/state.json`, JSON.stringify(st, null, 2) + '\n');
-  // The Reel half is recorded on its own, so a failed story half retries without posting the Reel twice.
-  let reels = state.reels;
-  if (kind === 'reel + story' && !state.reels?.[id]) {
-    await post(reelParams());
-    reels = { ...state.reels, [id]: today };
-    save({ ...state, reels });
-    console.log(`"${id}" posted as a Reel.`);
-  }
   await post(params);
 
   // Saved only after a successful publish, so a failed run retries the same item next time.
-  save(reels ? { ...choice.next, reels } : choice.next);
+  writeFileSync(`${DIR}/state.json`, JSON.stringify(choice.next, null, 2) + '\n');
   console.log(`"${id}" posted.`);
 }
 
