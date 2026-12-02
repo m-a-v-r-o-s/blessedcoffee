@@ -11,6 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { BLEND } from '../src/data/site.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = `${ROOT}/social/library`;
@@ -1150,7 +1151,72 @@ const POSTS = [
   { id: 'team-carousel-3', bare: 'apron-blur', fixed: true },
   { id: 'team-carousel-4', html: () => series({ ground: 'cream', tag: 'Είπατε · ★★★★★', cls: 'q',
       say: '«Τα παιδιά είναι <em>καταπληκτικά.</em>»', sub: 'Ninaki Euangelou, Google Maps' }) },
+  // ─── Blessed Espresso Blend launch (2026-11-28): owner approval pending, posted by hand, NOT in the queue. Facts: the
+  // owner's description sheet and the roaster's profile sheet (flavour, acidity, mouthfeel, body, aftertaste, wheel).
+  {
+    id: 'blend-carousel-1',
+    html: () => blendCover(),
+    caption: {
+      el: 'Βερίκοκο, μαύρο φραγκοστάφυλο, βανίλια, μέλι: οι νότες του Blessed Espresso Blend, του δικού μας χαρμανιού. 100% Arabica από Βραζιλία, Γουατεμάλα, Κόστα Ρίκα, Κολομβία και Αιθιοπία. Σύρε για το προφίλ γεύσης και τις προελεύσεις. Στα Πατήσια και στο Καματερό.',
+      en: 'Apricot, black currant, vanilla, honey: the notes of the Blessed Espresso Blend, our own blend. 100% Arabica from Brazil, Guatemala, Costa Rica, Colombia and Ethiopia. Swipe for the taste profile and the origins. At Patisia and Kamatero.',
+    },
+  },
+  // The cover without its cup: the ground for the cover video (render-reels.mjs blend-carousel-1-video), not a post.
+  { id: 'blend-cover-ground', html: () => blendCover(false), ground: true },
+  { id: 'blend-carousel-2', html: () => blendProfile() },
+  { id: 'blend-carousel-3', html: () => blendOrigins() },
 ];
+
+// Blend carousel. Cover: one flat tile per tasting note, the 3D cup where they meet, 100% Arabica along the bottom (origins on slide 3).
+function blendCover(cup = true) {
+  const NOTES = [['βερίκοκο', '#E59A4C', '#1A0E06'], ['φραγκοστάφυλο', '#3A1C34', BRAND.ink], ['βανίλια', '#F1E6CC', '#1A120C'], ['μέλι', BRAND.gold, '#1A0E06']];
+  const tile = ([word, bg, fg], k) => `<div style="background:${bg};color:${fg};display:flex;flex-direction:column;gap:10px;
+    justify-content:${k < 2 ? 'flex-start' : 'flex-end'};align-items:${k % 2 ? 'flex-end' : 'flex-start'};text-align:${k % 2 ? 'right' : 'left'};
+    padding:${k < 2 ? '214px 64px 0' : '0 64px 210px'}">
+    <div style="font-size:24px;font-weight:600;letter-spacing:.3em;opacity:.72">ΝΟΤΕΣ ΑΠΟ</div>
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:60px;line-height:1">${word}</div></div>`;
+  return `<div class="card" lang="el" style="padding:0;background:none">
+    <div style="position:absolute;inset:0;z-index:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">${NOTES.map(tile).join('')}</div>
+    <div style="position:absolute;left:50%;top:51%;width:330px;height:60px;transform:translate(-50%,170px);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,0));z-index:1"></div>
+    ${cup ? `<img src="${shot('blend-front')}" style="position:absolute;left:50%;top:51%;width:430px;transform:translate(-50%,-50%);z-index:2">` : ''}
+    <div style="position:absolute;left:64px;right:64px;top:64px;display:flex;justify-content:space-between;align-items:center;z-index:2">
+      <img src="${logo}" style="width:120px"><span style="font-size:24px;font-weight:600;letter-spacing:.3em;color:#F1E6CC">BLESSED ESPRESSO BLEND</span></div>
+    <div style="position:absolute;left:0;right:0;top:918px;z-index:2;text-align:center;color:#1A0E06;font-size:46px;font-weight:700;letter-spacing:.24em">100% ARABICA</div>
+    <div style="position:absolute;left:64px;right:64px;bottom:56px;z-index:2;color:#1A0E06">
+      <div class="foot" style="color:#1A0E06;border-color:rgba(26,14,6,.3)"><span>${BRAND.address}</span><span>${BRAND.site}</span></div></div>
+  </div>`;
+}
+
+// Slide 2: the roaster's profile sheet in Greek and its wheel, both from BLEND in src/data/site.js (same as the website).
+function blendProfile() {
+  const AXES = BLEND.wheel.map(([n, v, col]) => [n.el, v / 10, col]);
+  const W = 360 / AXES.length, R = 200, C = 300, pt = (deg, r) => [C + r * Math.sin(deg * Math.PI / 180), C - r * Math.cos(deg * Math.PI / 180)].map((v) => v.toFixed(1)).join(',');
+  const wedges = AXES.map(([, v, col], k) => `<path d="M${C},${C} L${pt(k * W, R * v)} A${R * v},${R * v} 0 0 1 ${pt(k * W + W, R * v)} Z" fill="${col}"/>`).join('');
+  // Rings as on the roaster's chart: ten, half a step out (a 7.5 wedge ends on a ring), black across the wedges.
+  const ring = (stroke) => Array.from({ length: 10 }, (_, i) => `<circle cx="${C}" cy="${C}" r="${(i + 1.5) * R / 10}" fill="none" stroke="${stroke}" stroke-width="2"/>`).join('');
+  const rings = `${ring('rgba(241,230,204,.42)')}<clipPath id="wq">${wedges}</clipPath><g clip-path="url(#wq)">${ring('#14100C')}</g>`;
+  const labels = AXES.map(([name], k) => { const a = k * W + W / 2, side = Math.abs(Math.sin(a * Math.PI / 180)) > .95, [x, y] = pt(a, side ? R * 1.05 + 16 : R * 1.05 + 40).split(',');
+    return `<text x="${x}" y="${y}" text-anchor="${side ? (x > C ? 'start' : 'end') : 'middle'}" dominant-baseline="middle" fill="${BRAND.ink}" font-size="28" font-weight="500" style="font-family:'Barlow Semi Condensed',sans-serif" >${name}</text>`; }).join('');
+  const ROWS = BLEND.profile.map(([k, v]) => [k.el, v.el]);
+  return shell(`<div class="stop" style="display:flex;justify-content:space-between;align-items:center"><img class="mark" src="${logo}" style="width:120px"><span class="kicker">Προφιλ γευσης</span></div>
+    <div style="font-family:'Playfair Display',serif;font-weight:600;font-size:66px;line-height:1;margin-top:34px"><em>Blessed</em> Espresso Blend</div>
+    <svg viewBox="-110 10 820 580" width="720" height="509" style="align-self:center;margin-top:6px">${wedges}${rings}${labels}</svg>
+    <div style="display:grid;grid-template-columns:190px 1fr;gap:14px 24px;margin-top:6px;margin-bottom:34px;align-items:baseline">
+      ${ROWS.map(([k, v]) => `<div style="font-size:23px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:${BRAND.gold}">${k}</div><div style="font-size:33px;font-weight:400;line-height:1.25">${v}</div>`).join('')}
+    </div>`, null, false, 'profile" lang="el');
+}
+
+// Slide 3: the five origins with their flags (src/assets/flags, flag-icons MIT, same as the blend page), from BLEND.
+function blendOrigins() {
+  const flag = (c) => `data:image/svg+xml;base64,${readFileSync(`${ROOT}/src/assets/flags/${c}.svg`).toString('base64')}`;
+  return shell(`<div class="stop" style="display:flex;justify-content:space-between;align-items:center"><img class="mark" src="${logo}" style="width:120px"><span class="kicker">Προελευσεις</span></div>
+    <div style="font-family:'Playfair Display',serif;font-weight:600;font-size:66px;line-height:1;margin-top:34px"><em>Blessed</em> Espresso Blend</div>
+    <div style="display:flex;flex-direction:column;gap:38px;margin:auto 0;padding-left:8px">
+      ${BLEND.origins.codes.map((c, i) => `<div style="display:flex;align-items:center;gap:40px"><img src="${flag(c)}" style="width:128px;height:96px;border-radius:6px;box-shadow:0 0 0 2px rgba(250,246,240,.16)">
+        <span style="font-family:'Playfair Display',serif;font-weight:600;font-size:76px;line-height:1">${BLEND.origins.el[i]}</span></div>`).join('')}
+    </div>
+    <div style="font-size:30px;font-weight:600;letter-spacing:.3em;color:${BRAND.gold};margin-bottom:34px">100% ARABICA</div>`, null, false, 'profile" lang="el');
+}
 
 // Instagram caps posts at 5 hashtags (Dec 2025). Local ones only; nothing the menu doesn't back up.
 const TAGS = '#blessedcoffee #katopatisia #πατησια #athenscoffee #καφες';
@@ -1208,6 +1274,7 @@ for (const post of posts) {
   await page.setViewportSize({ width: W, height: H });
   await page.setContent(`<style>${CSS}</style>${post.bare ? bareCard(post.id, bareH[post.id]) : post.html(post.bg, post.real)}`, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready); // webfonts, or the type renders as fallback
+  if (post.ground) { await page.screenshot({ path: `${CUP}/shots/${post.id}.png` }); console.log(`rendered ${post.id} (ground)`); continue; }
   await page.screenshot({ path: `${TMP}/${post.id}.png` });
   // Carousel slides after the first carry no caption: the cover's .txt covers the whole set.
   if (post.caption) writeFileSync(`${OUT}/${post.id}.txt`, `${post.caption.el}\n\n${post.caption.en}\n\n${TAGS}\n`);

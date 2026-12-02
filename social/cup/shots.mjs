@@ -28,6 +28,7 @@ export const SHOTS = {
   'logo-close': [1080, 1350, { ...LABEL, rot: PANEL.logo, cam: [0, 90, 205], look: [0, 76, 0], fov: 32 }],
   'slogan-close': [1080, 1350, { ...LABEL, rot: PANEL.slogan, cam: [0, 90, 205], look: [0, 76, 0], fov: 32 }],
   'front': [620, 820, { ...LABEL, rot: PANEL.logo, cam: [0, 150, 560], look: [0, 72, 0], fov: 24, steam: 2 }],
+  'blend-front': [620, 820, { ...LABEL, rot: PANEL.logo, cam: [0, 150, 560], look: [0, 72, 0], fov: 24, shadow: 0 }], // on flat colour, own CSS shadow
   'thumb-logo': [300, 400, { ...LABEL, rot: PANEL.logo, cam: [0, 120, 400], look: [0, 84, 0], fov: 24 }],
   'thumb-slogan': [300, 400, { ...LABEL, rot: PANEL.slogan, cam: [0, 120, 400], look: [0, 84, 0], fov: 24 }],
 };

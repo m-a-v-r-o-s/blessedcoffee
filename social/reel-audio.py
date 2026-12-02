@@ -367,6 +367,11 @@ REDO = {
     'ad-pour': dict(gain_db=0, sec=8, bpm=92, prog='acoustic', groove='soft', chords='pluck', arp=('marimba', .3), start=1.25,
         cues=[('run', .9, .4, 'marimba', (81, 77, 74), .1), ('knock', 1.25, .3, 120)],
         what='Three falling marimba notes as the espresso drops out of the top post, a soft wood knock as it lands in the cup, then a warm guitar and marimba groove in G, 92 BPM, under the pour.'),
+    'reel-blend': dict(gain_db=0, drive=1.05, sec=14, bpm=84, prog='morning', groove='brush', chords='organ', arp=None,
+        cues=[('note', 2.4, .3, 'bell', 75), ('run', 4.4, .3, 'marimba', (70, 72, 75, 77, 79), .25)]
+            + [('note', t, .3, 'bell', m) for t, m in ((6.6, 77), (7.0, 79), (7.9, 82), (8.8, 84))]
+            + [('knock', 10.8, .22, 110), ('chord', 10.8, .3, 'piano', (63, 67, 70, 74))],
+        what='Warm organ in E flat, 84 BPM, with a soft shaker. A bell as the beans come in, a marimba note as each country lands, a bell on each line of the taste profile, one step higher each time, then a wood knock and a piano chord as the cup turns in.'),
 }
 
 
@@ -454,6 +459,8 @@ def build2(rid, spec):
     verb /= np.abs(verb).max() + 1e-9
     mix = .45 * drums + .45 * lowpass(music, 6000) + .08 * verb + .33 * low + .5 * cues
     mix = np.tanh(1.1 * lowpass(mix, 11000))
+    if spec.get('drive'):  # opt-in soft limiting: tames chord attacks so a sparse track can reach the shared loudness
+        mix = np.tanh(spec['drive'] * mix / np.abs(mix).max())
     t = np.arange(n) / SR
     if spec.get('loop'):
         mix *= np.minimum(1, t / .005) * np.minimum(1, (sec - t) / .005)

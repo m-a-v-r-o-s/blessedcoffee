@@ -16,6 +16,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serve } from './cup/serve.mjs';
 import { PANEL, LID, LABEL } from './cup/shots.mjs';
+import { BLEND } from '../src/data/site.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = `${ROOT}/social/library-reels`;
@@ -358,6 +359,72 @@ const REELS = [
   // no spout in both posts) and 200px of blurred mirror on each side, so the cup can sit smaller and centred under the
   // spouts. espresso-steam-popout is the wand and spout tips cut from the machine photo. No end card: the caption
   // carries the addresses.
+  // ─── Blessed Espresso Blend launch (2026-11-28, reworked 2026-12-03: coffee first, the tasting notes no longer lead, so
+  // nobody reads it as a juice). Owner approval pending, posted by hand, not queued. Panels slide up one over the other
+  // like cards: the hook on a shoot photo, 100% Arabica on the beans, the five origins with their flags, the roaster's own
+  // body / acidity / aftertaste lines word for word (BLEND.profile in src/data/site.js), then the 3D cup.
+  // Flags: src/assets/flags (flag-icons, MIT), same as the blend page.
+  {
+    id: 'reel-blend',
+    seconds: 14,
+    back: (() => {
+      const pn = (k, bg, inner) => `<div class="pn" id="pn${k}" style="background:${bg}">${inner}<img class="mark" src="${logo}">${foot}</div>`;
+      const bgImg = (img) => `<img class="bg" src="/social/photos/shoot/${img}.jpg"><div class="shade"></div>`;
+      const flag = (c) => `data:image/svg+xml;base64,${b64(`${ROOT}/src/assets/flags/${c}.svg`)}`;
+      const ROWS = ['Σώμα', 'Οξύτητα', 'Επίγευση'].map((k) => BLEND.profile.find(([l]) => l.el === k)).map(([l, v]) => [l.el.normalize('NFD').replace(/\p{M}/gu, ''), v.el]); // capitals drop accents
+      return `<style>
+        .pn { position: absolute; inset: 0; overflow: hidden; transform: translateY(100%); }
+        .pn .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .origins { position: absolute; left: 0; right: 0; top: 620px; display: flex; flex-direction: column; align-items: center; gap: 34px; }
+        .origins div { display: flex; align-items: center; gap: 36px; width: 640px; opacity: 0; }
+        .origins img { width: 112px; height: 84px; border-radius: 6px; box-shadow: 0 0 0 2px rgba(250,246,240,.18); }
+        .origins span { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 84px; line-height: 1; }
+        .prof { position: absolute; left: 84px; right: 84px; bottom: 360px; text-align: left; }
+        .prof .row { opacity: 0; padding: 30px 0; border-top: 1px solid rgba(250,246,240,.22); }
+        .prof .row div:first-child { font-size: 30px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: ${BRAND.gold}; }
+        .prof .row div:last-child { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 62px; line-height: 1.12; margin-top: 14px; }
+      </style>${shots([['last-drop', 0, 2.9]])}${lines('Blessed Espresso Blend', [['Το δικό μας χαρμάνι<br><em>espresso.</em>', 0.3, 99]])}
+      ${pn(0, '#0A0A0A', `${bgImg('beans-macro')}<div class="txt"><div class="kicker">Ποικιλια</div><h1>100% <em>Arabica.</em></h1></div>`)}
+      ${pn(1, '#120E0B', `<div class="txt" style="bottom:auto;top:470px"><div class="kicker">Προελευσεις</div></div>
+        <div class="origins">${BLEND.origins.codes.map((c, i) => `<div id="o${i}"><img src="${flag(c)}"><span>${BLEND.origins.el[i]}</span></div>`).join('')}</div>`)}
+      ${pn(2, '#0A0A0A', `${bgImg('espresso-splash')}<div style="position:absolute;inset:0;background:rgba(6,6,6,.5)"></div><div class="prof"><div class="kicker" style="margin-bottom:34px">Προφιλ γευσης</div>
+        ${ROWS.map(([l, v], i) => `<div class="row" id="r${i}"><div>${l}</div><div>${v}</div></div>`).join('')}</div>`)}
+      ${pn(3, 'linear-gradient(180deg, #1B1611 0%, #110E0B 50%, #070707 100%)', '')}`;
+    })(),
+    front: `<div class="txt"><div class="kicker fade" id="ek">Το δικο μας χαρμανι</div>
+      <h1 class="fade" id="eh"><em>Blessed</em><br>Espresso Blend</h1>
+      <div class="lede fade" id="el">Πατήσια και Καματερό</div></div>`,
+    frame: (s, $) => {
+      $.photos(s);
+      [2.4, 4.0, 6.6, 10.8].forEach((a, k) => {
+        $.q('#pn' + k).style.transform = `translateY(${(1 - $.out($.seg(s, a, a + 0.5))) * 100}%)`;
+        const bg = $.q(`#pn${k} .bg`);
+        if (bg) bg.style.transform = `scale(${$.lerp(1.12, 1.02, $.out($.seg(s, a, a + 4)))})`;
+      });
+      for (let i = 0; i < 5; i++) $.show('#o' + i, $.out($.seg(s, 4.4 + i * 0.25, 4.8 + i * 0.25)), 30);
+      [7.0, 7.9, 8.8].forEach((a, i) => $.show('#r' + i, $.out($.seg(s, a, a + 0.5)), 30));
+      $.q('#cup').style.opacity = $.seg(s, 10.9, 11.5);
+      $.pose({ ...$.LABEL, rot: $.lerp(-0.3, $.PANEL.logo, $.out($.seg(s, 10.8, 12.6))), cam: [0, 150, 1040], look: [0, 36, 0], fov: 26 });
+      $.show('#ek', $.seg(s, 11.6, 12.1)); $.show('#eh', $.out($.seg(s, 11.8, 12.5)), 40); $.show('#el', $.seg(s, 12.3, 12.8), 20);
+    },
+    caption: {
+      el: 'Το δικό μας χαρμάνι, το Blessed Espresso Blend. 100% Arabica από Βραζιλία, Γουατεμάλα, Κόστα Ρίκα, Κολομβία και Αιθιοπία. Σώμα πλούσιο και ισορροπημένο, οξύτητα μέτρια, ευχάριστη, επίγευση μακράς διάρκειας. Στα Πατήσια και στο Καματερό.',
+      en: 'Our own blend, the Blessed Espresso Blend. 100% Arabica from Brazil, Guatemala, Costa Rica, Colombia and Ethiopia. Rich and balanced body, medium, pleasant acidity, a long aftertaste. At Patisia and Kamatero.',
+    },
+  },
+  // ─── Blend carousel cover as a video (4:5, silent): the cover drawn without its cup (render.mjs blend-cover-ground), the
+  // 3D cup turning once in the exact spot of the still (blend-front: cam [0,150,560], look [0,72,0], fov 24 in a 430px-wide
+  // 620:820 box centred at 51%), steam rising from the lid hole, drawn larger and stronger so it reads on the light tiles. Same view, wider crop: the camera and look move up 5.7
+  // (the box sits 13.5px below centre) and the fov opens to 53.54 so the box's 569px becomes the slide's 1350.
+  {
+    id: 'blend-carousel-1-video',
+    out: 'library/blend-carousel-1.mp4', // the carousel's first slide (publish.mjs prefers it over the .jpg)
+    size: [1080, 1350],
+    seconds: 10,
+    silent: true,
+    back: `<img src="/social/cup/shots/blend-cover-ground.png" style="position:absolute;inset:0;width:1080px;height:1350px">`,
+    frame: (s, $) => $.pose({ ...$.LABEL, rot: $.PANEL.logo + s / 10, cam: [0, 155.7, 560], look: [0, 77.7, 0], fov: 53.54, shadow: 0, steam: s + 3, steamScale: 1.9, steamK: 2.2 }),
+  },
   {
     id: 'ad-pour',
     photo: true,
@@ -505,9 +572,10 @@ async function render(reel) {
   const dir = `${TMP}/${reel.id}`;
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
-  const page = await browser.newPage({ viewport: { width: W, height: H } });
+  const [w, h] = reel.size || [W, H]; // reels are 9:16; size: [w, h] for anything else (a 4:5 carousel video)
+  const page = await browser.newPage({ viewport: { width: w, height: h } });
   await page.goto(`http://127.0.0.1:${PORT}/social/cup/serve.mjs`); // any same-origin URL, so the iframe's pose() is reachable
-  await page.setContent(`<!doctype html><meta charset="utf-8"><style>${CSS}</style>
+  await page.setContent(`<!doctype html><meta charset="utf-8"><style>${CSS} body, #cup { width: ${w}px; height: ${h}px; }</style>
     <div id="ground">${reel.bg ? `<img src="/social/photos/shoot/${reel.bg}.jpg"><i></i>` : ''}</div><div id="back" class="layer">${reel.back || ''}</div>
     ${reel.photo ? '' : '<iframe id="cup" src="/social/cup/cup.html?clean"></iframe>'}<div id="front" class="layer">${reel.front || ''}</div>
     <script>${HELPERS}; window.F = ${reel.frame.toString()};</script>`, { waitUntil: 'domcontentloaded', timeout: 180000 });
@@ -531,11 +599,13 @@ W.save(sys.argv[2], quality=85)`, dir, `${TMP}/${reel.id}-peek.jpg`]);
     console.log(`peek ${TMP}/${reel.id}-peek.jpg`);
     return;
   }
-  execFileSync('python3', [`${ROOT}/social/reel-audio.py`, dir, reel.id]);
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', `${dir}/%04d.jpg`, '-i', `${dir}/${reel.id}.wav`,
-    '-c:v', 'libx264', '-crf', '18', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest',
-    '-movflags', '+faststart', `${OUT}/${reel.id}.mp4`]);
-  writeFileSync(`${OUT}/${reel.id}.txt`, `${reel.caption.el}\n\n${reel.caption.en}\n\n${TAGS}\n`);
+  // silent: no track (a carousel slide plays muted in the feed).
+  if (!reel.silent) execFileSync('python3', [`${ROOT}/social/reel-audio.py`, dir, reel.id]);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', `${dir}/%04d.jpg`,
+    // silent still gets a (silent) audio stream: Meta can refuse a video that has none.
+    ...(reel.silent ? ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'] : ['-i', `${dir}/${reel.id}.wav`]), '-c:a', 'aac', '-b:a', '192k', '-shortest',
+    '-c:v', 'libx264', '-crf', '18', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', `${reel.out ? `${ROOT}/social/${reel.out}` : `${OUT}/${reel.id}.mp4`}`]);
+  if (reel.caption) writeFileSync(`${OUT}/${reel.id}.txt`, `${reel.caption.el}\n\n${reel.caption.en}\n\n${TAGS}\n`);
   rmSync(dir, { recursive: true, force: true });
   console.log(`rendered ${reel.id} (${reel.seconds}s)`);
 }
