@@ -5,6 +5,8 @@ import { BLEND } from './data/site.js';
 
 // While BLEND.live is false the site shows the pre-blend copy.
 const B = (blend, plain) => (BLEND.live ? blend : plain);
+// The roaster's own lines for body, taste and aftertaste, word for word from BLEND.profile (owners, 2026-12-03).
+const roaster = (lang) => ['Σώμα', 'Γεύση', 'Επίγευση'].map((k) => BLEND.profile.find(([l]) => l.el === k)).map(([l, v]) => `${l[lang]}: ${v[lang]}`);
 
 export const url = (lang, slug = '') => (lang === 'el' ? `/${slug}` : `/en/${slug}`);
 
@@ -45,11 +47,12 @@ export const T = {
     blendText: 'Το δικό μας χαρμάνι: πέντε προελεύσεις σε ένα φλιτζάνι γεμάτο χαρακτήρα.',
     blendMore: 'Όλο το προφίλ του χαρμανιού',
     blendEyebrow: 'Το χαρμάνι μας',
-    // The owners' own description (third version of their sheet), word for word. Arrays are bullet lists, **x** is bold.
+    // The owners' own description (third version of their sheet), word for word, except the bullets: the roaster's lines.
+    // Arrays are bullet lists, **x** is bold.
     blendStory: [
       '100% Arabica',
       'Ψάχνεις τον επόμενο αγαπημένο σου καφέ; Στο **BLESSED** σε περιμένει ένα ξεχωριστό blend που ενώνει 5 κορυφαίες προελεύσεις (Βραζιλία, Γουατεμάλα, Κόστα Ρίκα, Κολομβία και Αιθιοπία) σε ένα φλιτζάνι γεμάτο χαρακτήρα.',
-      ['Πλούσιο, γεμάτο σώμα που μένει στον ουρανίσκο.', 'Γλυκές νότες από βερίκοκο και μαύρο φραγκοστάφυλο.', 'Ένα υπέροχο τελείωμα με αρώματα μελιού, βανίλιας.'],
+      roaster('el'),
       'Αρωματικός, ισορροπημένος και φτιαγμένος για να δώσει τη δική του ξεχωριστή νότα στη μέρα σου!',
       'Πέρασε από το BLESSED να τον δοκιμάσεις.',
     ],
@@ -163,7 +166,7 @@ export const T = {
     blendStory: [
       '100% Arabica',
       'Looking for your next favourite coffee? At **BLESSED** a special blend is waiting for you, bringing together 5 top origins (Brazil, Guatemala, Costa Rica, Colombia and Ethiopia) in one cup full of character.',
-      ['A rich, full body that stays on the palate.', 'Sweet notes of apricot and black currant.', 'A wonderful finish with aromas of honey and vanilla.'],
+      roaster('en'),
       'Aromatic, balanced and made to give your day its own special note!',
       'Drop by BLESSED to try it.',
     ],
