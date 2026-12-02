@@ -23,9 +23,7 @@ const FLAGS = { br, gt, cr, co, et };
       <div class="copy">
         <p class="eyebrow">{t.blendEyebrow}</p>
         <h1 class="display">{BLEND.name}</h1>
-        {t.blendStory.map((b) => Array.isArray(b)
-          ? <ul class="lede story-list">{b.map((li) => <li>{li}</li>)}</ul>
-          : <p class="lede" set:html={b.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')} />)}
+        {t.blendStory.map((b) => <p class="lede" set:html={b.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')} />)}
       </div>
       <div class="photo">
         <Picture src={beans} alt={el ? 'Κόκκοι του Blessed Espresso Blend από κοντά' : 'Beans of the Blessed Espresso Blend, close up'}
@@ -80,7 +78,6 @@ const FLAGS = { br, gt, cr, co, et };
   @media (min-width: 900px) { .split { grid-template-columns: 1.2fr 1fr; gap: 56px; } }
   .copy { display: grid; gap: 18px; }
   h1 { font-size: clamp(56px, 9vw, 128px); }
-  .story-list { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
   .copy :global(strong) { color: var(--on-ink); }
   .photo { border-radius: 22px; overflow: hidden; }
   .photo :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
