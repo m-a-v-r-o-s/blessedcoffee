@@ -4,7 +4,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { orthodoxEaster, pick, slotOpen } from './publish.mjs';
 
 const read = (f) => JSON.parse(readFileSync(new URL(`./publish/${f}`, import.meta.url), 'utf8'));
-const cfg = (state = {}) => ({ queue: read('queue.json'), schedule: read('schedule.json'), state });
+// The rotation checks run without schedule.next (those ids jump the line once, checked further down).
+const cfg = (state = {}) => ({ queue: read('queue.json'), schedule: { ...read('schedule.json'), next: {} }, state });
 const iso = (d) => d.toISOString().slice(0, 10);
 
 // Orthodox Easter, checked against the published dates.
@@ -69,13 +70,30 @@ assert.equal(pick('story', '2026-11-11', ov, 'evening').id, 'x');
 assert.notEqual(pick('story', '2026-11-11', ov, 'morning').id, 'x');
 assert.equal(pick('story', '2026-11-11', { ...ov, state: { posted: { 'story-evening': '2026-11-11' } } }, 'evening'), null);
 
+// next: each id goes out once, first in line on its mode's next slot, ahead of seasonal posts and the rotation.
+const nx = (state = {}) => ({ ...cfg(state), schedule: { ...read('schedule.json'), next: { feed: ['f1', 'f2'], story: ['r1'] } } });
+assert.equal(pick('feed', '2026-12-02', nx()), null); // Wednesday: still waits for a feed day
+const n1 = pick('feed', '2026-12-03', nx());
+assert.equal(n1.id, 'f1');
+assert.equal(n1.next.sent.f1, '2026-12-03');
+assert.equal(pick('feed', '2026-12-07', nx(n1.next)).id, 'f2');
+const n2 = pick('feed', '2026-12-10', nx({ ...n1.next, sent: { f1: 'x', f2: 'x' } }));
+assert.equal(n2.id, 'winter-espresso'); // then the season and the rotation carry on
+const n3 = pick('story', '2026-12-03', nx(), 'evening');
+assert.equal(n3.id, 'r1');
+assert.equal(pick('story', '2026-12-04', nx(n3.next), 'morning').id, pick('story', '2026-12-04', cfg(), 'morning').id);
+assert.equal(pick('story', '2026-11-11', { ...nx(), schedule: { ...nx().schedule, overrides: { '2026-11-11 evening': 'x' } } }, 'evening').id, 'x'); // closures first
+
 // Every scheduled id resolves to a real file.
 const has = (id) => ['library', 'library-reels'].some((d) => existsSync(new URL(`./${d}/${id}.${d === 'library' ? 'jpg' : 'mp4'}`, import.meta.url)))
-  || existsSync(new URL(`./library/${id}-1.jpg`, import.meta.url));
+  || ['jpg', 'mp4'].some((x) => existsSync(new URL(`./library/${id}-1.${x}`, import.meta.url)));
 const { greetings, seasons } = read('schedule.json');
 for (const id of [...read('queue.json'), ...greetings.map((g) => g.id), ...Object.values(seasons).flatMap((s) => s.feed)]) assert.ok(has(id), `missing feed media: ${id}`);
 for (const id of [...stories.morning, ...stories.evening, ...Object.values(read('schedule.json').overrides ?? {}),...Object.values(seasons).flatMap((s) => [...s.stories.morning, ...s.stories.evening])])
   assert.ok(existsSync(new URL(`./library-stories/${id}.jpg`, import.meta.url)), `missing story: ${id}`);
+const { next } = read('schedule.json');
+for (const id of next?.feed ?? []) assert.ok(has(id), `missing next feed media: ${id}`);
+for (const id of next?.story ?? []) assert.ok(['library-stories/' + id + '.jpg', 'library-reels/' + id + '.mp4'].some((f) => existsSync(new URL(`./${f}`, import.meta.url))), `missing next story: ${id}`);
 
 console.log('publish: all checks passed');
 

@@ -5,12 +5,16 @@
 //
 // What goes out is decided by pick() from three files in social/publish/:
 //   queue.json     feed rotation. An id is a library/<id>.jpg image, a library-reels/<id>.mp4 reel,
-//                  or a carousel when library/<id>-1.jpg, <id>-2.jpg ... exist.
+//                  or a carousel when library/<id>-1, <id>-2 ... exist (each slide a .jpg, or an .mp4 video,
+//                  which wins when both exist).
 //   schedule.json  greetings (fixed "MM-DD", or "easter" / "easter±N" for Orthodox Easter),
 //                  seasons (months, extra feed posts and stories), and the story rotations: one for
 //                  the morning run, one for the evening run (no food in the evening: it sells out
 //                  by noon). A season adds one list to each rotation. overrides maps
-//                  "YYYY-MM-DD morning|evening" to a one-off story id (a closure notice).
+//                  "YYYY-MM-DD morning|evening" to a one-off story id (a closure notice). next jumps the line:
+//                  next.feed goes out on the next feed day (before seasonal posts and the rotation), next.story
+//                  in the next story slot, each once. A reel in next.story is posted as a Reel and then the same
+//                  video as a story (standing rule for every new reel, owners 2026-12-03).
 //   state.json     feed cursor plus what already went out, written back by the workflow.
 //
 // Required env: IG_ACCESS_TOKEN, IG_USER_ID, GITHUB_REPOSITORY (set in Actions).
@@ -71,11 +75,19 @@ export function pick(mode, today, { queue, schedule, state }, slot = 'morning') 
   const done = (r) => r && { ...r, next: { ...r.next, posted: { ...state.posted, [key]: today } } };
   return done(choose());
 
+  // The first id of schedule.next[mode] not posted yet; sent records when each went out.
+  function upNext(m) {
+    const id = schedule.next?.[m]?.find((i) => !state.sent?.[i]);
+    return id && { id, next: { ...next, sent: { ...state.sent, [id]: today } } };
+  }
+
   function choose() {
   if (mode === 'story') {
     // One-off notices (closures etc.): "YYYY-MM-DD slot": id replaces that slot's rotation story.
     const override = schedule.overrides?.[`${today} ${slot}`];
     if (override) return { id: override, next };
+    const first = upNext('story');
+    if (first) return first;
     const pool = [...schedule.stories[slot], ...seasons.flatMap(([, s]) => s.stories[slot])];
     delete next.storyCursor; // left over from the stored-cursor days
     const n = pool.length;
@@ -88,6 +100,8 @@ export function pick(mode, today, { queue, schedule, state }, slot = 'morning') 
     return { id: greeting.id, next };
   }
   if (!FEED_DAYS.includes(weekday)) return null;
+  const first = upNext('feed');
+  if (first) return first;
 
   const gapOk = !state.lastSeasonal || days(state.lastSeasonal, today) >= SEASONAL_GAP_DAYS;
   for (const [name, s] of seasons) {
@@ -135,18 +149,26 @@ async function main() {
   const videoUrl = (path) => `https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${process.env.GITHUB_SHA || 'main'}/social/${path}`;
   const caption = (path) => readFileSync(`${ROOT}/social/${path}`, 'utf8').trim();
   const slides = [];
-  for (let n = 1; existsSync(`${ROOT}/social/library/${id}-${n}.jpg`); n++) slides.push(`library/${id}-${n}.jpg`);
+  for (let n = 1; ; n++) {
+    const [mp4, jpg] = ['mp4', 'jpg'].map((x) => `library/${id}-${n}.${x}`);
+    if (existsSync(`${ROOT}/social/${mp4}`)) slides.push(mp4);
+    else if (existsSync(`${ROOT}/social/${jpg}`)) slides.push(jpg);
+    else break;
+  }
+  const isReel = existsSync(`${ROOT}/social/library-reels/${id}.mp4`);
+  const reelParams = () => ({ media_type: 'REELS', video_url: videoUrl(`library-reels/${id}.mp4`), caption: caption(`library-reels/${id}.txt`), share_to_feed: 'true' });
 
   // Container params per kind. A carousel's children are created first, inside publish().
   let kind, params;
-  if (mode === 'story') [kind, params] = ['story', { media_type: 'STORIES', image_url: url(`library-stories/${id}.jpg`) }];
-  else if (existsSync(`${ROOT}/social/library-reels/${id}.mp4`))
-    [kind, params] = ['reel', { media_type: 'REELS', video_url: videoUrl(`library-reels/${id}.mp4`), caption: caption(`library-reels/${id}.txt`), share_to_feed: 'true' }];
+  // A reel in a story slot: posted as a Reel first, then the same video as a story.
+  if (mode === 'story' && isReel) [kind, params] = ['reel + story', { media_type: 'STORIES', video_url: videoUrl(`library-reels/${id}.mp4`) }];
+  else if (mode === 'story') [kind, params] = ['story', { media_type: 'STORIES', image_url: url(`library-stories/${id}.jpg`) }];
+  else if (isReel) [kind, params] = ['reel', reelParams()];
   else if (slides.length) [kind, params] = ['carousel', { media_type: 'CAROUSEL', caption: caption(`library/${id}-1.txt`) }];
   else [kind, params] = ['image', { image_url: url(`library/${id}.jpg`), caption: caption(`library/${id}.txt`) }];
 
   console.log(`${today}${mode === 'story' ? ` ${slot}` : ''}: ${kind} "${id}"${DRY_RUN ? ' (dry run, nothing posted)' : ''}`);
-  if (DRY_RUN) return console.log(JSON.stringify({ params, slides: slides.map(url) }, null, 2));
+  if (DRY_RUN) return console.log(JSON.stringify({ params, slides, ...(kind === 'reel + story' && { reel: reelParams() }) }, null, 2));
 
   async function graph(path, body, method = 'POST') {
     const q = new URLSearchParams({ ...body, access_token: IG_ACCESS_TOKEN });
@@ -169,18 +191,31 @@ async function main() {
   if (kind === 'carousel') {
     const children = [];
     for (const s of slides) {
-      const child = await graph(`${IG_USER_ID}/media`, { image_url: url(s), is_carousel_item: 'true' });
+      const media = s.endsWith('.mp4') ? { media_type: 'VIDEO', video_url: videoUrl(s) } : { image_url: url(s) };
+      const child = await graph(`${IG_USER_ID}/media`, { ...media, is_carousel_item: 'true' });
       await ready(child.id);
       children.push(child.id);
     }
     params.children = children.join(',');
   }
-  const container = await graph(`${IG_USER_ID}/media`, params);
-  await ready(container.id);
-  await graph(`${IG_USER_ID}/media_publish`, { creation_id: container.id });
+  async function post(p) {
+    const container = await graph(`${IG_USER_ID}/media`, p);
+    await ready(container.id);
+    await graph(`${IG_USER_ID}/media_publish`, { creation_id: container.id });
+  }
+  const save = (st) => writeFileSync(`${DIR}/state.json`, JSON.stringify(st, null, 2) + '\n');
+  // The Reel half is recorded on its own, so a failed story half retries without posting the Reel twice.
+  let reels = state.reels;
+  if (kind === 'reel + story' && !state.reels?.[id]) {
+    await post(reelParams());
+    reels = { ...state.reels, [id]: today };
+    save({ ...state, reels });
+    console.log(`"${id}" posted as a Reel.`);
+  }
+  await post(params);
 
   // Saved only after a successful publish, so a failed run retries the same item next time.
-  writeFileSync(`${DIR}/state.json`, JSON.stringify(choice.next, null, 2) + '\n');
+  save(reels ? { ...choice.next, reels } : choice.next);
   console.log(`"${id}" posted.`);
 }
 

@@ -1,16 +1,80 @@
 {
-  "overrides": { "2026-11-11 evening": "closed-2026-11-12" },
+  "next": {
+    "feed": [
+      "blend-carousel"
+    ],
+    "story": [
+      "reel-blend"
+    ]
+  },
+  "overrides": {
+    "2026-11-11 evening": "closed-2026-11-12"
+  },
   "greetings": [
-    { "id": "new-year", "date": "01-01" },
-    { "id": "clean-monday", "date": "easter-48" },
-    { "id": "march-25", "date": "03-25" },
-    { "id": "easter", "date": "easter" },
-    { "id": "summer", "date": "06-01" },
-    { "id": "christmas", "date": "12-25" }
+    {
+      "id": "new-year",
+      "date": "01-01"
+    },
+    {
+      "id": "clean-monday",
+      "date": "easter-48"
+    },
+    {
+      "id": "march-25",
+      "date": "03-25"
+    },
+    {
+      "id": "easter",
+      "date": "easter"
+    },
+    {
+      "id": "summer",
+      "date": "06-01"
+    },
+    {
+      "id": "christmas",
+      "date": "12-25"
+    }
   ],
   "seasons": {
-    "summer": { "months": [6, 7, 8], "feed": ["summer-freddo", "summer-freddo-cappuccino"], "stories": { "morning": ["summer-freddo"], "evening": ["ps-summer"] } },
-    "winter": { "months": [12, 1, 2], "feed": ["winter-espresso", "winter-cappuccino"], "stories": { "morning": ["ps-winter-steam"], "evening": ["winter-hot"] } }
+    "summer": {
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "feed": [
+        "summer-freddo",
+        "summer-freddo-cappuccino"
+      ],
+      "stories": {
+        "morning": [
+          "summer-freddo"
+        ],
+        "evening": [
+          "ps-summer"
+        ]
+      }
+    },
+    "winter": {
+      "months": [
+        12,
+        1,
+        2
+      ],
+      "feed": [
+        "winter-espresso",
+        "winter-cappuccino"
+      ],
+      "stories": {
+        "morning": [
+          "ps-winter-steam"
+        ],
+        "evening": [
+          "winter-hot"
+        ]
+      }
+    }
   },
   "stories": {
     "morning": [
