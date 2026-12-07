@@ -5,7 +5,8 @@
 // The JSON is the "Desktop app" OAuth client downloaded from Google Cloud
 // (project akosds-business-profile). Open the printed link, sign in as the
 // account that manages the Blessed Coffee profile, allow access. The script
-// then prints the three values to store as GitHub secrets.
+// then prints the three values to store as GitHub secrets. For a second
+// account (the other shop's profile), store its token as GOOGLE_REFRESH_TOKEN_2.
 
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
@@ -63,5 +64,5 @@ server.listen(0, '127.0.0.1', () => {
     prompt: 'consent', // forces a refresh token even on a repeat sign-in
     state,
   });
-  console.log(`Open this link in the browser signed into digitalaakos@gmail.com:\n\n${auth}\n`);
+  console.log(`Open this link in the browser signed into the account that manages the profile:\n\n${auth}\n`);
 });
