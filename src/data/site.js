@@ -41,7 +41,7 @@ export const SHOPS = [
     locality: { el: 'Καματερό', en: 'Kamatero' },
     postal: '134 51',
     phones: ['+302102388812'],
-    hours: null, // TODO: Kamatero opening hours
+    hours: { opens: '06:00', closes: '22:00' },
     geo: null,
     query: 'Κωστή Παλαμά 17Α, Καματερό 134 51',
     embed: `https://www.google.com/maps?q=${encodeURIComponent('Κωστή Παλαμά 17Α, Καματερό 134 51')}&output=embed`,

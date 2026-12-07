@@ -28,7 +28,7 @@ const LOCATION_MATCH = /blessed/i;
 // Each Blessed profile is told apart by its street. The facts are all the bot may state about that shop.
 const SHOPS = [
   { street: /ρόδου|ροδου|rodou/i, facts: 'Blessed Coffee & Spirits, a neighbourhood coffee shop and bar at Rodou 68, Kato Patisia, Athens. Open every day 06:00-22:00. Delivery via e-food, Wolt and box.' },
-  { street: /παλαμ|palama/i, facts: 'Blessed Coffee Kamatero, a neighbourhood coffee shop at Kosti Palama 17A, Kamatero, Athens. It is the newer, second Blessed Coffee shop.' },
+  { street: /παλαμ|palama/i, facts: 'Blessed Coffee Kamatero, a neighbourhood coffee shop at Kosti Palama 17A, Kamatero, Athens. It is the newer, second Blessed Coffee shop. Open every day 06:00-22:00.' },
 ];
 const SKIPPED = new URL('./skipped.json', import.meta.url);
 

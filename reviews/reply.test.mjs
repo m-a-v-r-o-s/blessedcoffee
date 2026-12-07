@@ -66,7 +66,7 @@ try {
   assert.match(prompts[0].system, /Rodou 68/);
   assert.doesNotMatch(prompts[0].system, /Palama/);
   assert.match(prompts[2].system, /Kosti Palama 17A/);
-  assert.doesNotMatch(prompts[2].system, /Rodou|06:00|Wolt/, 'Kamatero reply never gets Patisia facts');
+  assert.doesNotMatch(prompts[2].system, /Rodou|Patisia|Wolt/, 'Kamatero reply never gets Patisia facts');
   assert.equal(prompts[0].model, 'claude-sonnet-5-5');
   assert.match(prompts[0].messages[0].content, /^<review>\nReviewer: Person new\nStars: 5\/5/);
   const skipped = JSON.parse(readFileSync(SKIPPED, 'utf8'));
