@@ -200,7 +200,15 @@ async function main() {
   async function post(p) {
     const container = await graph(`${IG_USER_ID}/media`, p);
     await ready(container.id);
-    await graph(`${IG_USER_ID}/media_publish`, { creation_id: container.id });
+    // Meta sometimes says FINISHED then refuses the publish for a few seconds (subcode 2207027).
+    for (let i = 0; ; i++) {
+      try {
+        return await graph(`${IG_USER_ID}/media_publish`, { creation_id: container.id });
+      } catch (err) {
+        if (i >= 5 || !err.message.includes('2207027')) throw err;
+        await new Promise((r) => setTimeout(r, 15_000));
+      }
+    }
   }
   await post(params);
 
