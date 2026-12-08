@@ -16,6 +16,8 @@
 //                  in the next story slot, each once. A reel in next.story is posted as a Reel in place of that
 //                  slot's story, and no story goes out (standing rule for every new reel, owners 2026-12-03).
 //   state.json     feed cursor plus what already went out, written back by the workflow.
+// Library v2 (2026-12-08, "one photo, many posts") lives in library-v2, library-v2-reels and
+// library-v2-stories; a path is looked up there first, then in the original folders.
 //
 // Required env: IG_ACCESS_TOKEN, IG_USER_ID, GITHUB_REPOSITORY (set in Actions).
 // Optional: DRY_RUN=1 prints what would be posted and posts nothing;
@@ -143,25 +145,27 @@ async function main() {
   if (!choice) return console.log(`${today}${mode === 'story' ? ` ${slot}` : ''}: nothing to post (no feed day, or already posted).`);
 
   const { id } = choice;
-  const url = (path) => `https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/social/${path}`;
+  const at = (p) => { const v2 = p.replace(/^library/, 'library-v2'); return existsSync(`${ROOT}/social/${v2}`) ? v2 : p; };
+  const has = (p) => existsSync(`${ROOT}/social/${at(p)}`);
+  const url = (path) => `https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/social/${at(path)}`;
   // raw.githubusercontent serves mp4 as application/octet-stream; jsDelivr mirrors the repo with
   // video/mp4. Pinned to the commit so a stale CDN copy can never be what gets posted.
-  const videoUrl = (path) => `https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${process.env.GITHUB_SHA || 'main'}/social/${path}`;
-  const caption = (path) => readFileSync(`${ROOT}/social/${path}`, 'utf8').trim();
+  const videoUrl = (path) => `https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${process.env.GITHUB_SHA || 'main'}/social/${at(path)}`;
+  const caption = (path) => readFileSync(`${ROOT}/social/${at(path)}`, 'utf8').trim();
   const slides = [];
   for (let n = 1; ; n++) {
     const [mp4, jpg] = ['mp4', 'jpg'].map((x) => `library/${id}-${n}.${x}`);
-    if (existsSync(`${ROOT}/social/${mp4}`)) slides.push(mp4);
-    else if (existsSync(`${ROOT}/social/${jpg}`)) slides.push(jpg);
+    if (has(mp4)) slides.push(mp4);
+    else if (has(jpg)) slides.push(jpg);
     else break;
   }
-  const isReel = existsSync(`${ROOT}/social/library-reels/${id}.mp4`);
+  const isReel = has(`library-reels/${id}.mp4`);
   const reelParams = () => ({ media_type: 'REELS', video_url: videoUrl(`library-reels/${id}.mp4`), caption: caption(`library-reels/${id}.txt`), share_to_feed: 'true' });
 
   // Container params per kind. A carousel's children are created first, inside publish().
   let kind, params;
   // A reel in a story slot goes out as a Reel in place of the story.
-  if (isReel && (mode === 'feed' || !existsSync(`${ROOT}/social/library-stories/${id}.jpg`))) [kind, params] = ['reel', reelParams()];
+  if (isReel && (mode === 'feed' || !has(`library-stories/${id}.jpg`))) [kind, params] = ['reel', reelParams()];
   else if (mode === 'story') [kind, params] = ['story', { media_type: 'STORIES', image_url: url(`library-stories/${id}.jpg`) }];
   else if (slides.length) [kind, params] = ['carousel', { media_type: 'CAROUSEL', caption: caption(`library/${id}-1.txt`) }];
   else [kind, params] = ['image', { image_url: url(`library/${id}.jpg`), caption: caption(`library/${id}.txt`) }];

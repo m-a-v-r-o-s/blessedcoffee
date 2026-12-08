@@ -46,23 +46,17 @@ assert.equal(pick('story', '2026-10-29', cfg()).id, stories.morning[0]);
 assert.equal(pick('story', '2026-10-29', cfg(), 'evening').id, stories.evening[0]);
 assert.equal(pick('story', '2026-10-30', cfg({ storyCursor: { morning: 5 } })).id, stories.morning[1]); // old cursors ignored
 assert.equal(pick('story', '2026-10-30', cfg({ storyCursor: { morning: 5 } })).next.storyCursor, undefined);
-assert.equal(pick('story', '2026-12-06', cfg()).id, winter.stories.morning[0]); // day 38 of a 39-long winter pool
-const FOOD = /^ps-(peinirli|pies|craving|sesame|snack|window)(-2)?$/;
-for (const id of stories.evening) assert.ok(!FOOD.test(id), `food story in the evening: ${id}`);
-// Quiz: question in the evening, answer the next morning.
-const quizDay = new Date(Date.UTC(2026, 9, 29 + stories.evening.indexOf('story-quiz-espresso')));
-assert.equal(pick('story', iso(quizDay), cfg(), 'evening').id, 'story-quiz-espresso');
-quizDay.setUTCDate(quizDay.getUTCDate() + 1);
-assert.equal(pick('story', iso(quizDay), cfg(), 'morning').id, 'story-quiz-answer');
+assert.equal(stories.morning.length + winter.stories.morning.length, 17);
+assert.equal(pick('story', '2026-12-01', cfg()).id, winter.stories.morning[0]); // day 33, 33 % 17 = 16: last of the 17-long winter pool
+// Looks come from render-stories-v2.mjs. Food never in the evening (it sells out by noon).
+const { looks } = JSON.parse(readFileSync(new URL('./library-v2-stories/plan.json', import.meta.url), 'utf8'));
+for (const id of stories.evening) assert.notEqual(looks[id], 'food', `food story in the evening: ${id}`);
 // Same length, so each day's pair stays the same every cycle; and a day's two stories never share a look.
 assert.equal(stories.morning.length, stories.evening.length);
-const look = (id) => { const b = id.replace(/-2$/, '');
-  return b.startsWith('ph-') ? 'ph' : b.startsWith('story-') ? 'cup3d' : FOOD.test(b) ? 'food'
-    : ['open-hours', 'sunday-open', 'espresso-price', 'order-delivery'].includes(b) || b.startsWith('reformat-') ? 'card'
-    : ['ps-open', 'ps-closing', 'ps-faith', 'ps-inside', 'ps-guide'].includes(b) ? 'place'
-    : ['ps-shift', 'ps-smile', 'ps-apron', 'ps-phone'].includes(b) ? 'staff'
-    : ['ps-heaven', 'ps-waiting', 'ps-pair', 'ps-street', 'ps-delivery'].includes(b) ? 'cup' : 'coffee'; };
-stories.morning.forEach((m, k) => assert.notEqual(look(m), look(stories.evening[k]), `same look on day ${k}: ${m} / ${stories.evening[k]}`));
+stories.morning.forEach((m, k) => assert.notEqual(looks[m], looks[stories.evening[k]], `same look on day ${k}: ${m} / ${stories.evening[k]}`));
+// The feed queue is a checkerboard: dark and light tiles alternate.
+const tone = Object.fromEntries(JSON.parse(readFileSync(new URL('./library-v2/plan.json', import.meta.url), 'utf8')).feed.map((p) => [p.carousel ?? p.id, p.tone]));
+read('queue.json').forEach((id, k) => assert.equal(tone[id], k % 2 ? 'L' : 'D', `checkerboard broken at ${k}: ${id}`));
 
 // A one-off override replaces only its own slot, still once per day.
 const ov = { ...cfg(), schedule: { ...read('schedule.json'), overrides: { '2026-11-11 evening': 'x' } } };
@@ -84,16 +78,16 @@ assert.equal(n3.id, 'r1');
 assert.equal(pick('story', '2026-12-04', nx(n3.next), 'morning').id, pick('story', '2026-12-04', cfg(), 'morning').id);
 assert.equal(pick('story', '2026-11-11', { ...nx(), schedule: { ...nx().schedule, overrides: { '2026-11-11 evening': 'x' } } }, 'evening').id, 'x'); // closures first
 
-// Every scheduled id resolves to a real file.
-const has = (id) => ['library', 'library-reels'].some((d) => existsSync(new URL(`./${d}/${id}.${d === 'library' ? 'jpg' : 'mp4'}`, import.meta.url)))
-  || ['jpg', 'mp4'].some((x) => existsSync(new URL(`./library/${id}-1.${x}`, import.meta.url)));
+// Every scheduled id resolves to a real file, in library v2 or the original folders (publish.mjs looks in both).
+const file = (p) => [p, p.replace(/^library/, 'library-v2')].some((q) => existsSync(new URL(`./${q}`, import.meta.url)));
+const has = (id) => file(`library/${id}.jpg`) || file(`library-reels/${id}.mp4`) || ['jpg', 'mp4'].some((x) => file(`library/${id}-1.${x}`));
 const { greetings, seasons } = read('schedule.json');
 for (const id of [...read('queue.json'), ...greetings.map((g) => g.id), ...Object.values(seasons).flatMap((s) => s.feed)]) assert.ok(has(id), `missing feed media: ${id}`);
 for (const id of [...stories.morning, ...stories.evening, ...Object.values(read('schedule.json').overrides ?? {}),...Object.values(seasons).flatMap((s) => [...s.stories.morning, ...s.stories.evening])])
-  assert.ok(existsSync(new URL(`./library-stories/${id}.jpg`, import.meta.url)), `missing story: ${id}`);
+  assert.ok(file(`library-stories/${id}.jpg`), `missing story: ${id}`);
 const { next } = read('schedule.json');
 for (const id of next?.feed ?? []) assert.ok(has(id), `missing next feed media: ${id}`);
-for (const id of next?.story ?? []) assert.ok(['library-stories/' + id + '.jpg', 'library-reels/' + id + '.mp4'].some((f) => existsSync(new URL(`./${f}`, import.meta.url))), `missing next story: ${id}`);
+for (const id of next?.story ?? []) assert.ok(file(`library-stories/${id}.jpg`) || file(`library-reels/${id}.mp4`), `missing next story: ${id}`);
 
 console.log('publish: all checks passed');
 
