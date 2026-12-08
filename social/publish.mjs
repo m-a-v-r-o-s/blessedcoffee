@@ -16,6 +16,10 @@
 //                  in the next story slot, each once. A reel in next.story is posted as a Reel in place of that
 //                  slot's story, and no story goes out (standing rule for every new reel, owners 2026-12-03).
 //   state.json     feed cursor plus what already went out, written back by the workflow.
+// Checkerboard: the queue alternates dark and light tiles (even index dark, odd light; publish.test.mjs checks it).
+// A greeting or seasonal post takes the slot of queue[cursor] instead of adding one, so the grid keeps alternating
+// and the 3x3 blocks stay aligned; the displaced post comes back next round. A greeting goes out in its light
+// version (greeting.light) when the slot is light; a seasonal post waits for a slot of its season's tone.
 // Library v2 (2026-12-08, "one photo, many posts") lives in library-v2, library-v2-reels and
 // library-v2-stories; a path is looked up there first, then in the original folders.
 //
@@ -96,10 +100,14 @@ export function pick(mode, today, { queue, schedule, state }, slot = 'morning') 
     return { id: pool[((days(STORY_EPOCH, today) % n) + n) % n], next };
   }
 
+  const cursor = state.cursor ?? 0;
+  const tone = cursor % 2 ? 'L' : 'D';
+  const take = (id) => ({ id, next: { ...next, cursor: (cursor + 1) % queue.length } });
+
   const greeting = schedule.greetings.find((g) => greetingDate(g.date, year) === today);
   if (greeting && state.greetings?.[greeting.id] !== year) {
     next.greetings = { ...state.greetings, [greeting.id]: year };
-    return { id: greeting.id, next };
+    return take(tone === 'L' && greeting.light ? greeting.light : greeting.id);
   }
   if (!FEED_DAYS.includes(weekday)) return null;
   const first = upNext('feed');
@@ -108,16 +116,14 @@ export function pick(mode, today, { queue, schedule, state }, slot = 'morning') 
   const gapOk = !state.lastSeasonal || days(state.lastSeasonal, today) >= SEASONAL_GAP_DAYS;
   for (const [name, s] of seasons) {
     const id = s.feed.find((f) => state.seasonal?.[f] !== seasonKey(name));
-    if (id && gapOk) {
+    if (id && gapOk && (s.tone ?? tone) === tone) {
       next.seasonal = { ...state.seasonal, [id]: seasonKey(name) };
       next.lastSeasonal = today;
-      return { id, next };
+      return take(id);
     }
   }
 
-  const cursor = state.cursor ?? 0;
-  next.cursor = (cursor + 1) % queue.length;
-  return { id: queue[cursor % queue.length], next };
+  return take(queue[cursor % queue.length]);
   }
 }
 

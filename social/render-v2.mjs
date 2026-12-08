@@ -447,6 +447,23 @@ const KAMATERO = [
     'Τηλέφωνο 210 238 8812. Κωστή Παλαμά 17Α, Καματερό, κάθε μέρα 06:00 – 22:00.', 'Phone 210 238 8812. Kosti Palama 17A, Kamatero, every day 06:00 – 22:00.'),
 ];
 
+// Greetings in a light version: the publisher posts whichever of the two the feed slot needs (dark = library/<id>.jpg).
+const GREETINGS = [
+  P('christmas-l', cut({ id: 'cup-black', ground: 'cream', h: 620, bottom: 1150, say: 'Καλά<br><em>Χριστούγεννα.</em>', sub: 'Από το Blessed, σε όλη τη γειτονιά.' }),
+    'Καλά Χριστούγεννα από όλους εμάς στο Blessed, σε όλη τη γειτονιά.', 'Merry Christmas from all of us at Blessed, to the whole neighbourhood.'),
+  P('new-year-l', cut({ id: 'cup-pair', ground: 'gold', h: 600, bottom: 1130, say: 'Καλή<br><em>χρονιά.</em>', sub: 'Ευχές από όλους εμάς στο Blessed.' }),
+    'Καλή χρονιά από όλους εμάς στο Blessed. Ό,τι καλύτερο για σένα και τους δικούς σου.', 'Happy New Year from everyone at Blessed. All the best to you and yours.'),
+  P('clean-monday-l', cut({ id: 'cup-black', ground: 'gold', h: 620, bottom: 1150, rot: 3, say: 'Καλή<br><em>Σαρακοστή.</em>', sub: 'Καλό πέταγμα στους χαρταετούς.' }),
+    'Καλή Καθαρά Δευτέρα και καλή Σαρακοστή, από όλους εμάς στο Blessed.', 'Happy Clean Monday and a good Lent, from everyone at Blessed.'),
+  P('march-25-l', cut({ id: 'cup-counter-2', ground: 'cream', h: 600, bottom: 1150, say: 'Χρόνια πολλά,<br><em>Ελλάδα.</em>', sub: 'Και χρόνια πολλά σε όσους γιορτάζουν.' }),
+    'Χρόνια πολλά, Ελλάδα. Και χρόνια πολλά σε όσους γιορτάζουν, από όλους εμάς στο Blessed.',
+    'Happy Independence Day, Greece, and happy name day to everyone celebrating, from everyone at Blessed.'),
+  P('easter-l', cut({ id: 'cup-counter', ground: 'gold', h: 620, bottom: 1150, say: 'Καλό<br><em>Πάσχα.</em>', sub: 'Καλή Ανάσταση, γειτονιά.' }),
+    'Καλό Πάσχα και καλή Ανάσταση, από όλους εμάς στο Blessed.', 'Happy Easter from everyone at Blessed.'),
+  P('summer-l', cut({ id: 'cup-pair', ground: 'cream', h: 600, bottom: 1130, say: 'Καλό<br><em>καλοκαίρι.</em>', sub: 'Από το Blessed, σε όλη τη γειτονιά.' }),
+    'Καλό καλοκαίρι από όλους εμάς στο Blessed, σε όλη τη γειτονιά.', 'Happy summer from everyone at Blessed, to the whole neighbourhood.'),
+];
+
 // ─── CHECKS ──────────────────────────────────────────────────────────────────
 function check(list, name) {
   const bad = [];
@@ -464,7 +481,7 @@ function check(list, name) {
 const c1 = check(POSTS, 'feed'), c2 = check(KAMATERO, 'kamatero');
 for (const b of [...c1.bad, ...c2.bad]) console.error('PLAN', b);
 const BANNED = ['dolce-bags', 'dolce-hand', 'grinder-pour', 'staff-smile', 'staff-apron'];
-for (const p of [...POSTS, ...SLIDES, ...KAMATERO]) for (const ph of p.photos || []) if (BANNED.includes(ph)) throw new Error(`${p.id} uses banned ${ph}`);
+for (const p of [...POSTS, ...SLIDES, ...KAMATERO, ...GREETINGS]) for (const ph of p.photos || []) if (BANNED.includes(ph)) throw new Error(`${p.id} uses banned ${ph}`);
 const PATISIA_ONLY = ['storefront', 'shutter', 'interior', 'corner', 'sign-', 'staff-', 'apron', 'cappuccino-foam', 'espresso-logo', 'cup-street', 'snack', 'vitrine', 'pie', 'pastry', 'bread'];
 for (const p of KAMATERO) for (const ph of p.photos) if (PATISIA_ONLY.some((s) => ph.startsWith(s))) throw new Error(`kamatero ${p.id} shows Patisia: ${ph}`);
 
@@ -474,6 +491,7 @@ const plan = {
   feed: POSTS.map((p) => ({ id: p.id, kind: p.kind, tone: p.tone, src: p.reel ? `${p.src}/${p.id}.mp4` : `library-v2/${p.id}.jpg`, carousel: p.carousel, photos: p.photos })),
   slides: SLIDES.map((s) => s.id),
   kamatero: KAMATERO.map((p) => ({ id: p.id, kind: p.kind, tone: p.tone, src: p.reel ? `${p.src}/${p.id}.mp4` : `library-v2/${p.id}.jpg`, photos: p.photos })),
+  greetings: GREETINGS.map((p) => ({ id: p.id, tone: p.tone })),
   uses: c1.uses,
 };
 mkdirSync(OUT, { recursive: true });
@@ -484,7 +502,7 @@ if (process.argv.includes('--check')) process.exit(c1.bad.length + c2.bad.length
 
 // ─── RENDER ──────────────────────────────────────────────────────────────────
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-const all = [...POSTS, ...SLIDES, ...KAMATERO].filter((p) => !p.reel && (!only.length || only.includes(p.id)));
+const all = [...POSTS, ...SLIDES, ...KAMATERO, ...GREETINGS].filter((p) => !p.reel && (!only.length || only.includes(p.id)));
 mkdirSync(TMP, { recursive: true });
 const browser = await chromium.launch({ headless: true, executablePath: CHROME });
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: SCALE });

@@ -13,27 +13,33 @@
   "greetings": [
     {
       "id": "new-year",
-      "date": "01-01"
+      "date": "01-01",
+      "light": "new-year-l"
     },
     {
       "id": "clean-monday",
-      "date": "easter-48"
+      "date": "easter-48",
+      "light": "clean-monday-l"
     },
     {
       "id": "march-25",
-      "date": "03-25"
+      "date": "03-25",
+      "light": "march-25-l"
     },
     {
       "id": "easter",
-      "date": "easter"
+      "date": "easter",
+      "light": "easter-l"
     },
     {
       "id": "summer",
-      "date": "06-01"
+      "date": "06-01",
+      "light": "summer-l"
     },
     {
       "id": "christmas",
-      "date": "12-25"
+      "date": "12-25",
+      "light": "christmas-l"
     }
   ],
   "seasons": {
@@ -54,7 +60,8 @@
         "evening": [
           "ps-summer"
         ]
-      }
+      },
+      "tone": "L"
     },
     "winter": {
       "months": [
@@ -73,7 +80,8 @@
         "evening": [
           "winter-hot"
         ]
-      }
+      },
+      "tone": "D"
     }
   },
   "stories": {

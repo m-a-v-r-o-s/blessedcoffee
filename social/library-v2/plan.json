@@ -850,6 +850,32 @@
    "photos": []
   }
  ],
+ "greetings": [
+  {
+   "id": "christmas-l",
+   "tone": "L"
+  },
+  {
+   "id": "new-year-l",
+   "tone": "L"
+  },
+  {
+   "id": "clean-monday-l",
+   "tone": "L"
+  },
+  {
+   "id": "march-25-l",
+   "tone": "L"
+  },
+  {
+   "id": "easter-l",
+   "tone": "L"
+  },
+  {
+   "id": "summer-l",
+   "tone": "L"
+  }
+ ],
  "uses": {
   "cup-counter": 2,
   "espresso-logo-cup": 1,

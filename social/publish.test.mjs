@@ -20,6 +20,12 @@ assert.equal(pick('feed', '2027-05-02', cfg()).id, 'easter');
 assert.equal(pick('feed', '2027-03-15', cfg()).id, 'clean-monday'); // 48 days before Easter 2027
 assert.equal(pick('feed', '2027-03-25', cfg()).id, 'march-25');
 assert.equal(pick('feed', '2026-12-25', cfg({ greetings: { christmas: 2026 } })), null);
+// Checkerboard: a greeting takes the slot of queue[cursor] (cursor moves on), in its light version on a light slot.
+assert.equal(pick('feed', '2026-12-25', cfg()).next.cursor, 1);
+const xl = pick('feed', '2026-12-25', cfg({ cursor: 5 }));
+assert.equal(xl.id, 'christmas-l');
+assert.equal(xl.next.cursor, 6);
+assert.equal(xl.next.greetings.christmas, 2026);
 
 // Off days post nothing; rotation days advance the cursor.
 assert.equal(pick('feed', '2026-10-02', cfg()), null); // Friday
@@ -30,14 +36,19 @@ assert.equal(r.next.cursor, 4);
 // In season, a seasonal post takes the slot, then waits 14 days before the next one.
 const s1 = pick('feed', '2026-12-03', cfg()); // Thursday
 assert.equal(s1.id, 'winter-espresso');
+assert.equal(s1.next.cursor, 1); // took the dark slot 0
 const s2 = pick('feed', '2026-12-07', cfg(s1.next)); // 4 days later: rotation
-assert.equal(s2.id, read('queue.json')[0]);
+assert.equal(s2.id, read('queue.json')[1]);
 const s3 = pick('feed', '2026-12-17', cfg(s2.next)); // 14 days later
 assert.equal(s3.id, 'winter-cappuccino');
 // January is still the 2026 winter: nothing seasonal left to post.
-assert.equal(pick('feed', '2027-01-04', cfg(s3.next)).id, read('queue.json')[1]);
+assert.equal(pick('feed', '2027-01-04', cfg(s3.next)).id, read('queue.json')[3]);
+// A seasonal post waits for a slot of its own tone: winter is dark, so a light slot gets the rotation.
+assert.equal(pick('feed', '2026-12-03', cfg({ cursor: 1 })).id, read('queue.json')[1]);
+assert.equal(pick('feed', '2027-06-03', cfg()).id, read('queue.json')[0]); // summer is light, slot 0 dark
+assert.equal(pick('feed', '2027-06-07', cfg({ cursor: 1 })).id, 'summer-freddo');
 // Next winter the pair comes round again.
-assert.equal(pick('feed', '2027-12-02', cfg(s3.next)).id, 'winter-espresso');
+assert.equal(pick('feed', '2027-12-02', cfg({ ...s3.next, cursor: 4 })).id, 'winter-espresso'); // on a dark slot
 
 // Stories: a morning and an evening rotation, indexed by days since 2026-10-29 (no stored cursor);
 // seasonal extras join each. Food stories never go out in the evening (it sells out by noon).
@@ -56,6 +67,7 @@ assert.equal(stories.morning.length, stories.evening.length);
 stories.morning.forEach((m, k) => assert.notEqual(looks[m], looks[stories.evening[k]], `same look on day ${k}: ${m} / ${stories.evening[k]}`));
 // The feed queue is a checkerboard: dark and light tiles alternate.
 const tone = Object.fromEntries(JSON.parse(readFileSync(new URL('./library-v2/plan.json', import.meta.url), 'utf8')).feed.map((p) => [p.carousel ?? p.id, p.tone]));
+assert.equal(read('queue.json').length % 2, 0, 'odd queue length breaks the alternation on wrap');
 read('queue.json').forEach((id, k) => assert.equal(tone[id], k % 2 ? 'L' : 'D', `checkerboard broken at ${k}: ${id}`));
 
 // A one-off override replaces only its own slot, still once per day.
@@ -82,7 +94,7 @@ assert.equal(pick('story', '2026-11-11', { ...nx(), schedule: { ...nx().schedule
 const file = (p) => [p, p.replace(/^library/, 'library-v2')].some((q) => existsSync(new URL(`./${q}`, import.meta.url)));
 const has = (id) => file(`library/${id}.jpg`) || file(`library-reels/${id}.mp4`) || ['jpg', 'mp4'].some((x) => file(`library/${id}-1.${x}`));
 const { greetings, seasons } = read('schedule.json');
-for (const id of [...read('queue.json'), ...greetings.map((g) => g.id), ...Object.values(seasons).flatMap((s) => s.feed)]) assert.ok(has(id), `missing feed media: ${id}`);
+for (const id of [...read('queue.json'), ...greetings.flatMap((g) => [g.id, g.light]), ...Object.values(seasons).flatMap((s) => s.feed)]) assert.ok(has(id), `missing feed media: ${id}`);
 for (const id of [...stories.morning, ...stories.evening, ...Object.values(read('schedule.json').overrides ?? {}),...Object.values(seasons).flatMap((s) => [...s.stories.morning, ...s.stories.evening])])
   assert.ok(file(`library-stories/${id}.jpg`), `missing story: ${id}`);
 const { next } = read('schedule.json');
