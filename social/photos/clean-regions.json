@@ -1,0 +1,1055 @@
+{
+ "cup-counter": [
+  {
+   "box": [
+    705,
+    755,
+    745,
+    785
+   ],
+   "why": "coffee drip on the sleeve under the lid"
+  },
+  {
+   "box": [
+    200,
+    1365,
+    520,
+    1440
+   ],
+   "mode": "specks",
+   "why": "crumbs on the counter edge"
+  }
+ ],
+ "cup-counter-2": [
+  {
+   "box": [
+    732,
+    740,
+    775,
+    772
+   ],
+   "why": "coffee stain on the sleeve under the lid"
+  },
+  {
+   "box": [
+    858,
+    638,
+    890,
+    680
+   ],
+   "why": "coffee on the lid ring"
+  }
+ ],
+ "cup-black": [
+  {
+   "box": [
+    700,
+    855,
+    782,
+    905
+   ],
+   "why": "smudge on the cup under the lid"
+  }
+ ],
+ "cup-pair": [
+  {
+   "box": [
+    548,
+    783,
+    587,
+    826
+   ],
+   "why": "coffee dot on the left cup"
+  }
+ ],
+ "cappuccino-foam": [
+  {
+   "box": [
+    895,
+    747,
+    925,
+    779
+   ],
+   "why": "coffee speck under the rim"
+  }
+ ],
+ "crema-double": [
+  {
+   "box": [
+    540,
+    845,
+    575,
+    915
+   ],
+   "why": "dried coffee crust on the spout edge"
+  },
+  {
+   "box": [
+    705,
+    870,
+    850,
+    935
+   ],
+   "mode": "specks",
+   "why": "coffee spatter on the spout rim",
+   "size": 21,
+   "thresh": 22
+  }
+ ],
+ "crema-double-2": [
+  {
+   "box": [
+    422,
+    1359,
+    453,
+    1393
+   ],
+   "why": "coffee drop on the drip tray"
+  }
+ ],
+ "beans-pour": [
+  {
+   "box": [
+    532,
+    637,
+    573,
+    677
+   ],
+   "why": "chaff on the bag edge"
+  }
+ ],
+ "bread-sesame": [
+  {
+   "box": [
+    800,
+    0,
+    1333,
+    800
+   ],
+   "mode": "specks",
+   "why": "dust and lint on the display glass"
+  },
+  {
+   "box": [
+    0,
+    1420,
+    1333,
+    1800
+   ],
+   "mode": "specks",
+   "why": "lint and dust on the glass"
+  }
+ ],
+ "coffee-guide": [
+  {
+   "box": [
+    215,
+    1600,
+    292,
+    1955
+   ],
+   "mode": "specks",
+   "why": "dirt specks on the wall"
+  }
+ ],
+ "corner-wide": [
+  {
+   "box": [
+    350,
+    1065,
+    395,
+    1125
+   ],
+   "why": "bottle and cup on the window ledge"
+  },
+  {
+   "box": [
+    455,
+    1100,
+    548,
+    1130
+   ],
+   "why": "papers on the window ledge"
+  }
+ ],
+ "shutter-christ-2": [
+  {
+   "box": [
+    380,
+    1256,
+    448,
+    1303
+   ],
+   "why": "installer sticker"
+  },
+  {
+   "box": [
+    268,
+    885,
+    330,
+    951
+   ],
+   "why": "cable loop under the B"
+  },
+  {
+   "box": [
+    295,
+    1148,
+    360,
+    1231
+   ],
+   "why": "switch box on the wall"
+  },
+  {
+   "box": [
+    110,
+    300,
+    160,
+    320
+   ],
+   "why": "wall scuff"
+  },
+  {
+   "box": [
+    282,
+    296,
+    325,
+    316
+   ],
+   "why": "wall scuff"
+  }
+ ],
+ "shutter-christ": [
+  {
+   "box": [
+    330,
+    1316,
+    402,
+    1366
+   ],
+   "why": "installer sticker"
+  },
+  {
+   "box": [
+    240,
+    1198,
+    308,
+    1282
+   ],
+   "why": "switch box on the wall"
+  },
+  {
+   "box": [
+    30,
+    262,
+    90,
+    285
+   ],
+   "why": "wall scuff"
+  },
+  {
+   "box": [
+    220,
+    258,
+    272,
+    280
+   ],
+   "why": "wall scuff"
+  }
+ ],
+ "shutter-faith": [
+  {
+   "box": [
+    225,
+    1470,
+    300,
+    1530
+   ],
+   "why": "installer sticker"
+  },
+  {
+   "box": [
+    350,
+    1690,
+    500,
+    1880
+   ],
+   "why": "CCTV warning sticker",
+   "shape": "rect"
+  }
+ ],
+ "shutter-faith-wide": [
+  {
+   "box": [
+    492,
+    1228,
+    568,
+    1286
+   ],
+   "why": "installer sticker"
+  },
+  {
+   "box": [
+    1550,
+    185,
+    1630,
+    210
+   ],
+   "why": "wall scuff"
+  },
+  {
+   "box": [
+    1830,
+    135,
+    1890,
+    160
+   ],
+   "why": "wall scuff"
+  }
+ ],
+ "snack-cup": [
+  {
+   "box": [
+    1210,
+    830,
+    1252,
+    867
+   ],
+   "why": "chip on the plate corner"
+  },
+  {
+   "box": [
+    590,
+    1690,
+    665,
+    1755
+   ],
+   "mode": "specks",
+   "why": "crumbs on the table"
+  }
+ ],
+ "snack-plate-2": [
+  {
+   "box": [
+    1228,
+    846,
+    1272,
+    885
+   ],
+   "why": "chip on the plate corner"
+  }
+ ],
+ "snack-plate": [
+  {
+   "box": [
+    410,
+    1230,
+    620,
+    1450
+   ],
+   "mode": "specks",
+   "why": "crumbs on the slate"
+  },
+  {
+   "box": [
+    40,
+    1330,
+    240,
+    1425
+   ],
+   "mode": "specks",
+   "why": "dust on the slate"
+  }
+ ],
+ "staff-back": [
+  {
+   "box": [
+    1160,
+    1540,
+    1520,
+    1650
+   ],
+   "mode": "specks",
+   "why": "specks on the steel front"
+  }
+ ],
+ "staff-cup": [
+  {
+   "box": [
+    610,
+    1510,
+    840,
+    1690
+   ],
+   "mode": "specks",
+   "why": "crumbs on the counter"
+  },
+  {
+   "box": [
+    760,
+    1510,
+    900,
+    1545
+   ],
+   "why": "coffee streak behind the mat"
+  }
+ ],
+ "staff-jacket": [
+  {
+   "box": [
+    600,
+    360,
+    705,
+    670
+   ],
+   "why": "stray hair on the jacket"
+  }
+ ],
+ "staff-profile": [
+  {
+   "box": [
+    1185,
+    1680,
+    1450,
+    1945
+   ],
+   "why": "cleaning cloth on the drip tray"
+  },
+  {
+   "box": [
+    1210,
+    1820,
+    1292,
+    1910
+   ],
+   "why": "care label of the cloth",
+   "shape": "rect"
+  },
+  {
+   "box": [
+    1198,
+    1840,
+    1250,
+    1898
+   ],
+   "why": "smear on the steel front"
+  }
+ ],
+ "staff-wide": [
+  {
+   "box": [
+    985,
+    440,
+    1160,
+    668
+   ],
+   "why": "till receipt hanging from the shelf",
+   "shape": "rect"
+  },
+  {
+   "box": [
+    785,
+    1600,
+    1010,
+    1735
+   ],
+   "why": "cleaning cloth on the counter"
+  },
+  {
+   "box": [
+    900,
+    1830,
+    1315,
+    1990
+   ],
+   "why": "cleaning cloth on the lower counter"
+  },
+  {
+   "box": [
+    455,
+    0,
+    632,
+    172
+   ],
+   "why": "faded warning sticker",
+   "shape": "rect"
+  }
+ ],
+ "storefront-day": [
+  {
+   "box": [
+    245,
+    885,
+    310,
+    940
+   ],
+   "why": "cable coil under the B"
+  }
+ ],
+ "storefront-leaves-2": [
+  {
+   "box": [
+    85,
+    1035,
+    150,
+    1100
+   ],
+   "why": "cable coil under the B"
+  }
+ ],
+ "storefront-leaves": [
+  {
+   "box": [
+    490,
+    750,
+    545,
+    800
+   ],
+   "why": "cable coil under the B"
+  }
+ ],
+ "storefront-sign": [
+  {
+   "box": [
+    470,
+    1408,
+    550,
+    1452
+   ],
+   "why": "rust stain under the window"
+  },
+  {
+   "box": [
+    225,
+    1352,
+    410,
+    1398
+   ],
+   "why": "papers and markers on the sill"
+  },
+  {
+   "box": [
+    750,
+    640,
+    800,
+    705
+   ],
+   "why": "cable coil under the B"
+  }
+ ],
+ "vitrine-peinirli": [
+  {
+   "box": [
+    220,
+    1500,
+    560,
+    1580
+   ],
+   "mode": "specks",
+   "why": "crumbs on the cabinet floor"
+  },
+  {
+   "box": [
+    705,
+    1860,
+    840,
+    2000
+   ],
+   "why": "wipe streak on the steel base",
+   "shape": "rect"
+  }
+ ],
+ "vitrine-tall": [
+  {
+   "box": [
+    290,
+    530,
+    660,
+    830
+   ],
+   "mode": "specks",
+   "why": "dust and water specks on the glass"
+  }
+ ],
+ "vitrine-window": [
+  {
+   "box": [
+    200,
+    1580,
+    330,
+    1596
+   ],
+   "why": "crumbs along the inside edge of the case"
+  },
+  {
+   "box": [
+    321,
+    1580,
+    451,
+    1598
+   ],
+   "why": "crumbs along the inside edge of the case"
+  },
+  {
+   "box": [
+    442,
+    1580,
+    572,
+    1601
+   ],
+   "why": "crumbs along the inside edge of the case"
+  },
+  {
+   "box": [
+    563,
+    1580,
+    693,
+    1604
+   ],
+   "why": "crumbs along the inside edge of the case"
+  },
+  {
+   "box": [
+    684,
+    1580,
+    814,
+    1624
+   ],
+   "why": "crumbs along the inside edge of the case"
+  },
+  {
+   "box": [
+    805,
+    1580,
+    935,
+    1624
+   ],
+   "why": "crumbs along the inside edge of the case"
+  },
+  {
+   "box": [
+    926,
+    1580,
+    1056,
+    1624
+   ],
+   "why": "crumbs along the inside edge of the case"
+  },
+  {
+   "box": [
+    1047,
+    1580,
+    1177,
+    1624
+   ],
+   "why": "crumbs along the inside edge of the case"
+  },
+  {
+   "box": [
+    900,
+    1660,
+    958,
+    1715
+   ],
+   "why": "fingerprint on the steel base"
+  },
+  {
+   "box": [
+    180,
+    1752,
+    350,
+    1792
+   ],
+   "why": "scuff on the marble sill"
+  }
+ ],
+ "milk-close": [
+  {
+   "box": [
+    430,
+    635,
+    790,
+    780
+   ],
+   "why": "coffee residue smear inside the pitcher"
+  },
+  {
+   "box": [
+    780,
+    595,
+    900,
+    680
+   ],
+   "why": "speckles inside the pitcher"
+  },
+  {
+   "box": [
+    300,
+    800,
+    390,
+    860
+   ],
+   "why": "speckles above the milk line"
+  },
+  {
+   "box": [
+    705,
+    1060,
+    895,
+    1155
+   ],
+   "mode": "specks",
+   "why": "specks in the milk",
+   "size": 15
+  }
+ ],
+ "milk-steam": [
+  {
+   "box": [
+    470,
+    755,
+    690,
+    835
+   ],
+   "why": "coffee residue smear inside the pitcher"
+  },
+  {
+   "box": [
+    360,
+    830,
+    425,
+    895
+   ],
+   "why": "speckles inside the pitcher"
+  },
+  {
+   "box": [
+    705,
+    740,
+    800,
+    790
+   ],
+   "why": "speckles near the spout"
+  }
+ ],
+ "drip-close": [
+  {
+   "box": [
+    1010,
+    75,
+    1085,
+    230
+   ],
+   "why": "drip on the portafilter",
+   "mode": "specks",
+   "size": 31
+  },
+  {
+   "box": [
+    1034,
+    80,
+    1074,
+    156
+   ],
+   "why": "orange drip on the portafilter"
+  },
+  {
+   "box": [
+    910,
+    80,
+    1015,
+    235
+   ],
+   "why": "drip streaks on the portafilter"
+  },
+  {
+   "box": [
+    835,
+    90,
+    880,
+    225
+   ],
+   "why": "drip streak"
+  },
+  {
+   "box": [
+    670,
+    100,
+    720,
+    215
+   ],
+   "why": "drip streak"
+  },
+  {
+   "box": [
+    140,
+    1545,
+    425,
+    1600
+   ],
+   "why": "coffee smear on the vessel",
+   "shape": "rect"
+  },
+  {
+   "box": [
+    137,
+    1703,
+    180,
+    1747
+   ],
+   "why": "coffee spot on the vessel"
+  },
+  {
+   "box": [
+    280,
+    1860,
+    470,
+    1995
+   ],
+   "why": "coffee stain on the vessel"
+  }
+ ],
+ "last-drop": [
+  {
+   "box": [
+    1060,
+    40,
+    1092,
+    112
+   ],
+   "why": "drip streak on the portafilter"
+  },
+  {
+   "box": [
+    1046,
+    125,
+    1066,
+    170
+   ],
+   "why": "drip streak on the portafilter"
+  },
+  {
+   "box": [
+    962,
+    44,
+    990,
+    190
+   ],
+   "why": "drip streak on the portafilter"
+  },
+  {
+   "box": [
+    988,
+    44,
+    1020,
+    190
+   ],
+   "why": "drip streak on the portafilter"
+  },
+  {
+   "box": [
+    928,
+    160,
+    965,
+    200
+   ],
+   "why": "drip streak on the portafilter"
+  },
+  {
+   "box": [
+    843,
+    45,
+    890,
+    195
+   ],
+   "why": "drip streak"
+  },
+  {
+   "box": [
+    683,
+    62,
+    720,
+    175
+   ],
+   "why": "drip streak"
+  },
+  {
+   "box": [
+    150,
+    1550,
+    430,
+    1600
+   ],
+   "why": "coffee smear on the vessel"
+  },
+  {
+   "box": [
+    140,
+    1705,
+    205,
+    1770
+   ],
+   "why": "coffee spot on the vessel"
+  },
+  {
+   "box": [
+    425,
+    1875,
+    495,
+    1995
+   ],
+   "why": "coffee stain on the vessel"
+  }
+ ],
+ "espresso-logo-cup": [
+  {
+   "box": [
+    878,
+    355,
+    898,
+    450
+   ],
+   "why": "drip streak on the portafilter"
+  },
+  {
+   "box": [
+    898,
+    355,
+    922,
+    450
+   ],
+   "why": "drip streak on the portafilter"
+  },
+  {
+   "box": [
+    936,
+    355,
+    960,
+    440
+   ],
+   "why": "drip streak on the portafilter"
+  },
+  {
+   "box": [
+    968,
+    360,
+    995,
+    430
+   ],
+   "why": "drip streak on the portafilter"
+  },
+  {
+   "box": [
+    812,
+    355,
+    845,
+    445
+   ],
+   "why": "drip streak"
+  },
+  {
+   "box": [
+    715,
+    360,
+    748,
+    440
+   ],
+   "why": "drip streak"
+  },
+  {
+   "box": [
+    620,
+    428,
+    660,
+    460
+   ],
+   "why": "coffee blob on the portafilter"
+  },
+  {
+   "box": [
+    200,
+    1470,
+    800,
+    1830
+   ],
+   "mode": "specks",
+   "why": "crumbs and specks on the drip tray"
+  }
+ ],
+ "espresso-steam": [
+  {
+   "box": [
+    560,
+    685,
+    625,
+    755
+   ],
+   "why": "drip streaks on the portafilter"
+  },
+  {
+   "box": [
+    435,
+    730,
+    565,
+    760
+   ],
+   "mode": "specks",
+   "why": "coffee specks on the portafilter rim"
+  },
+  {
+   "box": [
+    90,
+    1310,
+    490,
+    1425
+   ],
+   "mode": "specks",
+   "why": "specks on the drip tray edge"
+  }
+ ],
+ "espresso-splash": [
+  {
+   "box": [
+    135,
+    1695,
+    185,
+    1740
+   ],
+   "why": "coffee drop on the machine top"
+  }
+ ],
+ "interior": [
+  {
+   "box": [
+    575,
+    1290,
+    665,
+    1405
+   ],
+   "why": "yellow block under the bench",
+   "shape": "rect"
+  }
+ ],
+ "interior-wide": [
+  {
+   "box": [
+    935,
+    1013,
+    982,
+    1088
+   ],
+   "why": "yellow block under the bench"
+  }
+ ],
+ "pastry-sesame": [
+  {
+   "box": [
+    870,
+    560,
+    930,
+    643
+   ],
+   "why": "loose flake"
+  }
+ ]
+}
