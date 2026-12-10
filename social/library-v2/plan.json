@@ -1,569 +1,69 @@
 {
- "blocks": [
-  "Block 1 · Το ποτήρι",
-  "Block 2 · Espresso",
-  "Block 3 · Η βιτρίνα",
-  "Block 4 · Το μαγαζί",
-  "Block 5 · Cappuccino",
-  "Block 6 · Πίσω από τον πάγκο",
-  "Block 7 · Blessed Espresso Blend",
-  "Block 8 · Μεσημέρι",
-  "Block 9 · Για δυο",
-  "Block 10 · Already posted from v1"
- ],
+ "blocks": [],
  "feed": [
   {
-   "id": "v2-popout",
-   "kind": "reel",
-   "tone": "D",
-   "src": "library-v2-reels/v2-popout.mp4",
-   "photos": []
-  },
-  {
-   "id": "v2-cup-0600",
-   "kind": "cutout",
+   "id": "v3-christmas-1",
+   "kind": "print",
    "tone": "L",
-   "src": "library-v2/v2-cup-0600.jpg",
+   "src": "library-v2/v3-christmas-1.jpg",
+   "carousel": "v3-christmas",
    "photos": [
-    "cup-counter"
+    "storefront-glass"
    ]
   },
   {
-   "id": "v2-pour-cup",
+   "id": "v3-morning-1",
    "kind": "bare",
    "tone": "D",
-   "src": "library-v2/v2-pour-cup.jpg",
-   "photos": [
-    "espresso-logo-cup"
-   ]
-  },
-  {
-   "id": "v2-review-mourati",
-   "kind": "card",
-   "tone": "L",
-   "src": "library-v2/v2-review-mourati.jpg",
-   "photos": []
-  },
-  {
-   "id": "v2-cup-crop",
-   "kind": "crop",
-   "tone": "D",
-   "src": "library-v2/v2-cup-crop.jpg",
-   "photos": [
-    "cup-counter"
-   ]
-  },
-  {
-   "id": "v2-alarm",
-   "kind": "card",
-   "tone": "L",
-   "src": "library-v2/v2-alarm.jpg",
-   "photos": []
-  },
-  {
-   "id": "v2-espresso-price",
-   "kind": "card",
-   "tone": "D",
-   "src": "library-v2/v2-espresso-price.jpg",
-   "photos": []
-  },
-  {
-   "id": "v2-cup-polaroid",
-   "kind": "polaroid",
-   "tone": "L",
-   "src": "library-v2/v2-cup-polaroid.jpg",
-   "photos": [
-    "cup-counter-2"
-   ]
-  },
-  {
-   "id": "reel-reveal",
-   "kind": "reel",
-   "tone": "D",
-   "src": "library-reels/reel-reveal.mp4",
-   "photos": []
-  },
-  {
-   "id": "v2-crema-polaroid",
-   "kind": "polaroid",
-   "tone": "L",
-   "src": "library-v2/v2-crema-polaroid.jpg",
-   "photos": [
-    "crema-double"
-   ]
-  },
-  {
-   "id": "v2-crema-macro",
-   "kind": "crop",
-   "tone": "D",
-   "src": "library-v2/v2-crema-macro.jpg",
-   "photos": [
-    "crema-double-2"
-   ]
-  },
-  {
-   "id": "v2-first",
-   "kind": "card",
-   "tone": "L",
-   "src": "library-v2/v2-first.jpg",
-   "photos": []
-  },
-  {
-   "id": "v2-splash",
-   "kind": "bare",
-   "tone": "D",
-   "src": "library-v2/v2-splash.jpg",
-   "photos": [
-    "espresso-splash"
-   ]
-  },
-  {
-   "id": "v2-crema-split",
-   "kind": "split",
-   "tone": "L",
-   "src": "library-v2/v2-crema-split.jpg",
-   "photos": [
-    "crema-double"
-   ]
-  },
-  {
-   "id": "v2-zoom",
-   "kind": "reel",
-   "tone": "D",
-   "src": "library-v2-reels/v2-zoom.mp4",
-   "photos": []
-  },
-  {
-   "id": "v2-cappuccino-260",
-   "kind": "cutout",
-   "tone": "L",
-   "src": "library-v2/v2-cappuccino-260.jpg",
-   "photos": [
-    "cappuccino-foam"
-   ]
-  },
-  {
-   "id": "v2-crema-diptych",
-   "kind": "diptych",
-   "tone": "D",
-   "src": "library-v2/v2-crema-diptych.jpg",
-   "photos": [
-    "crema-double"
-   ]
-  },
-  {
-   "id": "v2-review-korleone",
-   "kind": "card",
-   "tone": "L",
-   "src": "library-v2/v2-review-korleone.jpg",
-   "photos": []
-  },
-  {
-   "id": "v2-pies",
-   "kind": "bare",
-   "tone": "D",
-   "src": "library-v2/v2-pies.jpg",
-   "photos": [
-    "vitrine-pies"
-   ]
-  },
-  {
-   "id": "v2-pie-cut",
-   "kind": "cutout",
-   "tone": "L",
-   "src": "library-v2/v2-pie-cut.jpg",
-   "photos": [
-    "pie-plate"
-   ]
-  },
-  {
-   "id": "v2-pie-macro",
-   "kind": "bare",
-   "tone": "D",
-   "src": "library-v2/v2-pie-macro.jpg",
-   "photos": [
-    "pie-macro"
-   ]
-  },
-  {
-   "id": "v2-vitrine-menu",
-   "kind": "cutout",
-   "tone": "L",
-   "src": "library-v2/v2-vitrine-menu.jpg",
-   "photos": [
-    "vitrine-peinirli"
-   ]
-  },
-  {
-   "id": "reel-vitrine",
-   "kind": "reel",
-   "tone": "D",
-   "src": "library-reels/reel-vitrine.mp4",
-   "photos": []
-  },
-  {
-   "id": "v2-vitrine-polaroids",
-   "kind": "polaroid",
-   "tone": "L",
-   "src": "library-v2/v2-vitrine-polaroids.jpg",
-   "photos": [
-    "vitrine-window",
-    "vitrine-window"
-   ]
-  },
-  {
-   "id": "v2-sesame",
-   "kind": "bare",
-   "tone": "D",
-   "src": "library-v2/v2-sesame.jpg",
-   "photos": [
-    "bread-sesame"
-   ]
-  },
-  {
-   "id": "v2-breakfast",
-   "kind": "card",
-   "tone": "L",
-   "src": "library-v2/v2-breakfast.jpg",
-   "photos": []
-  },
-  {
-   "id": "v2-search-breakfast",
-   "kind": "search",
-   "tone": "D",
-   "src": "library-v2/v2-search-breakfast.jpg",
-   "photos": [
-    "vitrine-tall"
-   ]
-  },
-  {
-   "id": "v2-shop-polaroid",
-   "kind": "polaroid",
-   "tone": "L",
-   "src": "library-v2/v2-shop-polaroid.jpg",
-   "photos": [
-    "storefront-leaves"
-   ]
-  },
-  {
-   "id": "v2-inside",
-   "kind": "bare",
-   "tone": "D",
-   "src": "library-v2/v2-inside.jpg",
-   "photos": [
-    "interior-wide"
-   ]
-  },
-  {
-   "id": "v2-review-chris",
-   "kind": "card",
-   "tone": "L",
-   "src": "library-v2/v2-review-chris.jpg",
-   "photos": []
-  },
-  {
-   "id": "v2-corner",
-   "kind": "bare",
-   "tone": "D",
-   "src": "library-v2/v2-corner.jpg",
-   "photos": [
-    "corner-wide"
-   ]
-  },
-  {
-   "id": "v2-inside-split",
-   "kind": "split",
-   "tone": "L",
-   "src": "library-v2/v2-inside-split.jpg",
-   "photos": [
-    "interior"
-   ]
-  },
-  {
-   "id": "reel-shop",
-   "kind": "reel",
-   "tone": "D",
-   "src": "library-reels/reel-shop.mp4",
-   "photos": []
-  },
-  {
-   "id": "v2-address",
-   "kind": "cutout",
-   "tone": "L",
-   "src": "library-v2/v2-address.jpg",
-   "photos": [
-    "cup-counter-2"
-   ]
-  },
-  {
-   "id": "v2-hours",
-   "kind": "card",
-   "tone": "D",
-   "src": "library-v2/v2-hours.jpg",
-   "photos": []
-  },
-  {
-   "id": "v2-shop-two",
-   "kind": "polaroid",
-   "tone": "L",
-   "src": "library-v2/v2-shop-two.jpg",
-   "photos": [
-    "interior",
-    "interior"
-   ]
-  },
-  {
-   "id": "v2-milk",
-   "kind": "bare",
-   "tone": "D",
-   "src": "library-v2/v2-milk.jpg",
-   "photos": [
-    "milk-steam"
-   ]
-  },
-  {
-   "id": "v2-sunday",
-   "kind": "card",
-   "tone": "L",
-   "src": "library-v2/v2-sunday.jpg",
-   "photos": []
-  },
-  {
-   "id": "v2-foam-macro",
-   "kind": "crop",
-   "tone": "D",
-   "src": "library-v2/v2-foam-macro.jpg",
-   "photos": [
-    "foam-macro"
-   ]
-  },
-  {
-   "id": "v2-cappuccino-tape",
-   "kind": "cutout",
-   "tone": "L",
-   "src": "library-v2/v2-cappuccino-tape.jpg",
-   "photos": [
-    "cappuccino-foam"
-   ]
-  },
-  {
-   "id": "reel-drop",
-   "kind": "reel",
-   "tone": "D",
-   "src": "library-reels/reel-drop.mp4",
-   "photos": []
-  },
-  {
-   "id": "v2-milk-polaroids",
-   "kind": "polaroid",
-   "tone": "L",
-   "src": "library-v2/v2-milk-polaroids.jpg",
-   "photos": [
-    "milk-close",
-    "milk-steam"
-   ]
-  },
-  {
-   "id": "v2-cup-street",
-   "kind": "bare",
-   "tone": "D",
-   "src": "library-v2/v2-cup-street.jpg",
+   "src": "library-v2/v3-morning-1.jpg",
+   "carousel": "v3-morning",
    "photos": [
     "cup-street"
    ]
   },
   {
-   "id": "v2-foam-split",
-   "kind": "split",
-   "tone": "L",
-   "src": "library-v2/v2-foam-split.jpg",
-   "photos": [
-    "foam-macro"
-   ]
-  },
-  {
-   "id": "reel-hours",
-   "kind": "reel",
+   "id": "v3-team",
+   "kind": "bare",
    "tone": "D",
-   "src": "library-reels/reel-hours.mp4",
-   "photos": []
-  },
-  {
-   "id": "v2-team-polaroid",
-   "kind": "polaroid",
-   "tone": "L",
-   "src": "library-v2/v2-team-polaroid.jpg",
+   "src": "library-v2/v3-team.jpg",
    "photos": [
     "staff-profile"
    ]
   },
   {
-   "id": "v2-team-back",
+   "id": "v3-splash",
    "kind": "bare",
    "tone": "D",
-   "src": "library-v2/v2-team-back.jpg",
+   "src": "library-v2/v3-splash.jpg",
+   "photos": [
+    "espresso-splash"
+   ]
+  },
+  {
+   "id": "v3-corner",
+   "kind": "print",
+   "tone": "L",
+   "src": "library-v2/v3-corner.jpg",
+   "photos": [
+    "corner-wide"
+   ]
+  },
+  {
+   "id": "v3-review-ninaki",
+   "kind": "quote",
+   "tone": "D",
+   "src": "library-v2/v3-review-ninaki.jpg",
    "photos": [
     "staff-back"
    ]
   },
   {
-   "id": "v2-review-ninaki",
-   "kind": "card",
-   "tone": "L",
-   "src": "library-v2/v2-review-ninaki.jpg",
-   "photos": []
-  },
-  {
-   "id": "reel-team",
-   "kind": "reel",
-   "tone": "D",
-   "src": "library-reels/reel-team.mp4",
-   "photos": []
-  },
-  {
-   "id": "v2-team-split",
-   "kind": "split",
-   "tone": "L",
-   "src": "library-v2/v2-team-split.jpg",
-   "photos": [
-    "staff-cup"
-   ]
-  },
-  {
-   "id": "v2-phone",
+   "id": "v3-inside",
    "kind": "bare",
    "tone": "D",
-   "src": "library-v2/v2-phone.jpg",
+   "src": "library-v2/v3-inside.jpg",
    "photos": [
-    "staff-jacket"
-   ]
-  },
-  {
-   "id": "v2-late",
-   "kind": "card",
-   "tone": "L",
-   "src": "library-v2/v2-late.jpg",
-   "photos": []
-  },
-  {
-   "id": "v2-pour-wide",
-   "kind": "bare",
-   "tone": "D",
-   "src": "library-v2/v2-pour-wide.jpg",
-   "photos": [
-    "espresso-logo-cup-wide"
-   ]
-  },
-  {
-   "id": "v2-classics",
-   "kind": "cutout",
-   "tone": "L",
-   "src": "library-v2/v2-classics.jpg",
-   "photos": [
-    "cup-counter-2"
-   ]
-  },
-  {
-   "id": "v2-beans-pour",
-   "kind": "bare",
-   "tone": "D",
-   "src": "library-v2/v2-beans-pour.jpg",
-   "photos": [
-    "beans-pour"
-   ]
-  },
-  {
-   "id": "v2-blend-notes",
-   "kind": "notes",
-   "tone": "L",
-   "src": "library-v2/v2-blend-notes.jpg",
-   "photos": []
-  },
-  {
-   "id": "v2-beans-macro",
-   "kind": "crop",
-   "tone": "D",
-   "src": "library-v2/v2-beans-macro.jpg",
-   "photos": [
-    "beans-macro"
-   ]
-  },
-  {
-   "id": "v2-beans-polaroids",
-   "kind": "polaroid",
-   "tone": "L",
-   "src": "library-v2/v2-beans-polaroids.jpg",
-   "photos": [
-    "beans-hopper",
-    "grinder-fill"
-   ]
-  },
-  {
-   "id": "reel-panels",
-   "kind": "reel",
-   "tone": "D",
-   "src": "library-reels/reel-panels.mp4",
-   "photos": []
-  },
-  {
-   "id": "v2-origins",
-   "kind": "cutout",
-   "tone": "L",
-   "src": "library-v2/v2-origins.jpg",
-   "photos": []
-  },
-  {
-   "id": "v2-drip",
-   "kind": "bare",
-   "tone": "D",
-   "src": "library-v2/v2-drip.jpg",
-   "photos": [
-    "drip-close"
-   ]
-  },
-  {
-   "id": "v2-lastdrop-split",
-   "kind": "split",
-   "tone": "L",
-   "src": "library-v2/v2-lastdrop-split.jpg",
-   "photos": [
-    "last-drop"
-   ]
-  },
-  {
-   "id": "v2-grinder",
-   "kind": "bare",
-   "tone": "D",
-   "src": "library-v2/v2-grinder.jpg",
-   "photos": [
-    "grinder-fill"
-   ]
-  },
-  {
-   "id": "v2-sandwich-cut",
-   "kind": "cutout",
-   "tone": "L",
-   "src": "library-v2/v2-sandwich-cut.jpg",
-   "photos": [
-    "snack-plate"
-   ]
-  },
-  {
-   "id": "v2-snack-cup",
-   "kind": "bare",
-   "tone": "D",
-   "src": "library-v2/v2-snack-cup.jpg",
-   "photos": [
-    "snack-cup"
-   ]
-  },
-  {
-   "id": "v2-sesame-polaroid",
-   "kind": "polaroid",
-   "tone": "L",
-   "src": "library-v2/v2-sesame-polaroid.jpg",
-   "photos": [
-    "pastry-sesame"
+    "interior"
    ]
   },
   {
@@ -574,208 +74,198 @@
    "photos": []
   },
   {
-   "id": "v2-savory-split",
-   "kind": "split",
+   "id": "v3-people-1",
+   "kind": "print",
    "tone": "L",
-   "src": "library-v2/v2-savory-split.jpg",
+   "src": "library-v2/v3-people-1.jpg",
+   "carousel": "v3-people",
    "photos": [
-    "vitrine-tall"
+    "staff-cup"
    ]
   },
   {
-   "id": "v2-sesame-macro",
-   "kind": "crop",
-   "tone": "D",
-   "src": "library-v2/v2-sesame-macro.jpg",
-   "photos": [
-    "pastry-sesame"
-   ]
-  },
-  {
-   "id": "v2-sweets",
-   "kind": "card",
-   "tone": "L",
-   "src": "library-v2/v2-sweets.jpg",
-   "photos": []
-  },
-  {
-   "id": "v2-delivery",
-   "kind": "card",
-   "tone": "D",
-   "src": "library-v2/v2-delivery.jpg",
-   "photos": []
-  },
-  {
-   "id": "v2-snack-polaroids",
-   "kind": "polaroid",
-   "tone": "L",
-   "src": "library-v2/v2-snack-polaroids.jpg",
-   "photos": [
-    "snack-plate-2",
-    "snack-plate-2"
-   ]
-  },
-  {
-   "id": "v2-shutter",
+   "id": "v3-milk",
    "kind": "bare",
    "tone": "D",
-   "src": "library-v2/v2-shutter.jpg",
+   "src": "library-v2/v3-milk.jpg",
    "photos": [
-    "shutter-christ-2"
+    "milk-steam"
    ]
   },
   {
-   "id": "v2-pair-cut",
-   "kind": "cutout",
+   "id": "v3-sign",
+   "kind": "bare",
+   "tone": "D",
+   "src": "library-v2/v3-sign.jpg",
+   "photos": [
+    "sign-round"
+   ]
+  },
+  {
+   "id": "v3-space-1",
+   "kind": "print",
    "tone": "L",
-   "src": "library-v2/v2-pair-cut.jpg",
+   "src": "library-v2/v3-space-1.jpg",
+   "carousel": "v3-space",
    "photos": [
-    "cup-pair"
+    "interior-wide"
    ]
   },
   {
-   "id": "reel-faith",
+   "id": "v3-menu",
+   "kind": "card",
+   "tone": "D",
+   "src": "library-v2/v3-menu.jpg",
+   "photos": []
+  },
+  {
+   "id": "v3-review-mourati",
+   "kind": "quote",
+   "tone": "D",
+   "src": "library-v2/v3-review-mourati.jpg",
+   "photos": [
+    "crema-double"
+   ]
+  },
+  {
+   "id": "v3-snack",
+   "kind": "bare",
+   "tone": "D",
+   "src": "library-v2/v3-snack.jpg",
+   "photos": [
+    "snack-cup"
+   ]
+  },
+  {
+   "id": "v3-christ",
+   "kind": "print",
+   "tone": "L",
+   "src": "library-v2/v3-christ.jpg",
+   "photos": [
+    "shutter-christ"
+   ]
+  },
+  {
+   "id": "reel-team",
    "kind": "reel",
    "tone": "D",
-   "src": "library-reels/reel-faith.mp4",
+   "src": "library-reels/reel-team.mp4",
    "photos": []
   },
   {
-   "id": "v2-street-polaroid",
-   "kind": "polaroid",
-   "tone": "L",
-   "src": "library-v2/v2-street-polaroid.jpg",
-   "photos": [
-    "cup-street-left"
-   ]
-  },
-  {
-   "id": "v2-pair",
+   "id": "v3-cappuccino",
    "kind": "bare",
    "tone": "D",
-   "src": "library-v2/v2-pair.jpg",
+   "src": "library-v2/v3-cappuccino.jpg",
    "photos": [
-    "cup-pair"
+    "cappuccino-foam"
    ]
   },
   {
-   "id": "v2-slogan",
-   "kind": "cutout",
-   "tone": "L",
-   "src": "library-v2/v2-slogan.jpg",
-   "photos": [
-    "cup-black"
-   ]
-  },
-  {
-   "id": "v2-polaroids",
-   "kind": "reel",
-   "tone": "D",
-   "src": "library-v2-reels/v2-polaroids.mp4",
-   "photos": []
-  },
-  {
-   "id": "v2-pair-split",
-   "kind": "split",
-   "tone": "L",
-   "src": "library-v2/v2-pair-split.jpg",
-   "photos": [
-    "cup-pair"
-   ]
-  },
-  {
-   "id": "v2-faith",
+   "id": "v3-vitrine-1",
    "kind": "bare",
    "tone": "D",
-   "src": "library-v2/v2-faith.jpg",
+   "src": "library-v2/v3-vitrine-1.jpg",
+   "carousel": "v3-vitrine",
+   "photos": [
+    "vitrine-window"
+   ]
+  },
+  {
+   "id": "v3-cup",
+   "kind": "bare",
+   "tone": "D",
+   "src": "library-v2/v3-cup.jpg",
+   "photos": [
+    "cup-counter"
+   ]
+  },
+  {
+   "id": "v3-review-korleone",
+   "kind": "quote",
+   "tone": "D",
+   "src": "library-v2/v3-review-korleone.jpg",
+   "photos": [
+    "drip-close"
+   ]
+  },
+  {
+   "id": "v3-storefront",
+   "kind": "bare",
+   "tone": "D",
+   "src": "library-v2/v3-storefront.jpg",
+   "photos": [
+    "storefront-leaves-2"
+   ]
+  },
+  {
+   "id": "v3-faith",
+   "kind": "bare",
+   "tone": "D",
+   "src": "library-v2/v3-faith.jpg",
    "photos": [
     "shutter-faith"
    ]
   },
   {
-   "id": "v2-early",
-   "kind": "card",
-   "tone": "L",
-   "src": "library-v2/v2-early.jpg",
-   "photos": []
-  },
-  {
-   "id": "v2-storefront",
+   "id": "v3-cups-1",
    "kind": "bare",
    "tone": "D",
-   "src": "library-v2/v2-storefront.jpg",
-   "photos": [
-    "storefront-day"
-   ]
-  },
-  {
-   "id": "v2-slogan-tape",
-   "kind": "cutout",
-   "tone": "L",
-   "src": "library-v2/v2-slogan-tape.jpg",
+   "src": "library-v2/v3-cups-1.jpg",
+   "carousel": "v3-cups",
    "photos": [
     "cup-black"
    ]
   },
   {
-   "id": "v2-team-machine",
+   "id": "v3-last-drop",
    "kind": "bare",
    "tone": "D",
-   "src": "library-v2/v2-team-machine.jpg",
+   "src": "library-v2/v3-last-drop.jpg",
    "photos": [
-    "staff-machine"
+    "last-drop"
    ]
   },
   {
-   "id": "v2-review-martha",
-   "kind": "card",
-   "tone": "L",
-   "src": "library-v2/v2-review-martha.jpg",
-   "photos": []
+   "id": "v3-review-martha",
+   "kind": "quote",
+   "tone": "D",
+   "src": "library-v2/v3-review-martha.jpg",
+   "photos": [
+    "vitrine-tall"
+   ]
   },
   {
-   "id": "v2-peinirli",
+   "id": "v3-beans",
    "kind": "bare",
    "tone": "D",
-   "src": "library-v2/v2-peinirli.jpg",
+   "src": "library-v2/v3-beans.jpg",
    "photos": [
-    "vitrine-peinirli"
+    "beans-pile"
    ]
-  },
-  {
-   "id": "v2-bean-carousel-1",
-   "kind": "polaroid",
-   "tone": "L",
-   "src": "library-v2/v2-bean-carousel-1.jpg",
-   "carousel": "v2-bean-carousel",
-   "photos": [
-    "beans-pour"
-   ]
-  },
-  {
-   "id": "reel-bean-to-cup",
-   "kind": "reel",
-   "tone": "D",
-   "src": "library-reels/reel-bean-to-cup.mp4",
-   "photos": []
-  },
-  {
-   "id": "v2-blend-carousel-1",
-   "kind": "cutout",
-   "tone": "L",
-   "src": "library-v2/v2-blend-carousel-1.jpg",
-   "carousel": "v2-blend-carousel",
-   "photos": []
   }
  ],
  "slides": [
-  "v2-bean-carousel-2",
-  "v2-bean-carousel-3",
-  "v2-bean-carousel-4",
-  "v2-bean-carousel-5",
-  "v2-bean-carousel-6",
-  "v2-blend-carousel-2",
-  "v2-blend-carousel-3"
+  "v3-christmas-2",
+  "v3-christmas-3",
+  "v3-christmas-4",
+  "v3-christmas-5",
+  "v3-morning-2",
+  "v3-morning-3",
+  "v3-morning-4",
+  "v3-morning-5",
+  "v3-vitrine-2",
+  "v3-vitrine-3",
+  "v3-vitrine-4",
+  "v3-vitrine-5",
+  "v3-people-2",
+  "v3-people-3",
+  "v3-space-2",
+  "v3-space-3",
+  "v3-space-4",
+  "v3-cups-2",
+  "v3-cups-3",
+  "v3-cups-4"
  ],
  "kamatero": [
   {
@@ -877,49 +367,45 @@
   }
  ],
  "uses": {
-  "cup-counter": 2,
-  "espresso-logo-cup": 1,
-  "cup-counter-2": 3,
-  "crema-double": 3,
-  "crema-double-2": 1,
-  "espresso-splash": 1,
-  "cappuccino-foam": 2,
-  "vitrine-pies": 1,
-  "pie-plate": 1,
-  "pie-macro": 1,
-  "vitrine-peinirli": 2,
-  "vitrine-window": 2,
-  "bread-sesame": 1,
-  "vitrine-tall": 2,
-  "storefront-leaves": 1,
-  "interior-wide": 1,
-  "corner-wide": 1,
-  "interior": 3,
-  "milk-steam": 2,
-  "foam-macro": 2,
-  "milk-close": 1,
+  "storefront-glass": 1,
   "cup-street": 1,
   "staff-profile": 1,
+  "espresso-splash": 1,
+  "corner-wide": 1,
   "staff-back": 1,
+  "interior": 2,
   "staff-cup": 1,
-  "staff-jacket": 1,
-  "espresso-logo-cup-wide": 1,
-  "beans-pour": 2,
-  "beans-macro": 1,
-  "beans-hopper": 1,
-  "grinder-fill": 2,
-  "drip-close": 1,
-  "last-drop": 1,
-  "snack-plate": 1,
+  "milk-steam": 1,
+  "sign-round": 1,
+  "interior-wide": 1,
+  "crema-double": 1,
   "snack-cup": 1,
-  "pastry-sesame": 2,
-  "snack-plate-2": 2,
-  "shutter-christ-2": 1,
-  "cup-pair": 3,
-  "cup-street-left": 1,
-  "cup-black": 2,
+  "shutter-christ": 1,
+  "cappuccino-foam": 2,
+  "vitrine-window": 1,
+  "cup-counter": 1,
+  "drip-close": 1,
+  "storefront-leaves-2": 1,
   "shutter-faith": 1,
+  "cup-black": 1,
+  "last-drop": 1,
+  "vitrine-tall": 1,
+  "beans-pile": 1,
+  "pastry-sesame": 1,
+  "cup-street-left": 2,
+  "staff-machine": 1,
+  "milk-close": 1,
+  "vitrine-pies": 2,
   "storefront-day": 1,
-  "staff-machine": 1
+  "pie-macro": 1,
+  "bread-sesame": 1,
+  "vitrine-peinirli": 1,
+  "apron-cup": 1,
+  "staff-wide": 1,
+  "slat-wall": 1,
+  "coffee-guide": 1,
+  "sign-spirits": 1,
+  "cup-pair": 1,
+  "cup-counter-2": 1
  }
 }

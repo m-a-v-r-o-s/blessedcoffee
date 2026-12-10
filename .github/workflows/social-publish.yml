@@ -1,7 +1,8 @@
 name: Social media publish
 
-# Feed runs every day but only posts on Mon/Thu, or on a greeting's own date
-# (Christmas, Easter, ...); stories run twice a day. What goes out is decided by
+# Feed runs every day but only posts on Thursdays, or on a greeting's own date
+# (Christmas, Easter, ...); the story job runs twice a day and one of the two runs
+# posts the day's single story (its slot changes from day to day). What goes out is decided by
 # social/publish.mjs from social/publish/{queue,schedule,state}.json.
 
 on:

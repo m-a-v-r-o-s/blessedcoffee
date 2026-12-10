@@ -1,10 +1,11 @@
-// Blessed Coffee stories for library v2 (1080x1920): the feed's treatments (cutout, polaroid, crop, split) at 9:16.
-//   node social/render-stories-v2.mjs            all, into social/library-v2-stories/
+// Blessed Coffee stories (1080x1920) into social/library-v2-stories/; the plan is v3 since 2026-12-10.
+//   node social/render-stories-v2.mjs            all
 //   node social/render-stories-v2.mjs id id      only these
+//   node social/render-stories-v2.mjs --check    plan checks only
 //
-// A copy, not a change: render-stories.mjs and library-stories/ keep publishing. Rules carried over: logo centred
-// at the top, a line only when it does a job (hours, phone, address, delivery, price, a question), no food in the
-// evening (the pies sell out by noon), a day's two stories never share a look and no look repeats within two slots.
+// One story a day (owners, 2026-12-10), mostly real photos; v2's cutouts and polaroids are out of the rotation.
+// Rules: logo centred at the top, a line only when it does a job (hours, phone, address, delivery, price, a question),
+// no food in the evening (the pies sell out by noon: food is pinned to the morning), consecutive days never share a look.
 // No "tag us" lines: those belong on posts and reels, not stories (owner, 2026-12-08).
 
 import { chromium } from 'playwright-core';
@@ -48,9 +49,26 @@ const CSS = `
   .foot { left: 84px; right: 84px; bottom: 230px; z-index: 5; display: flex; justify-content: space-between; padding-top: 22px;
     border-top: 1px solid var(--line); font-size: 24px; font-weight: 500; letter-spacing: .2em; color: var(--m); }
   .photo .foot { color: #D8CFC6; border-top-color: rgba(255,255,255,.2); }
+
+  /* The look (v3.1, 2026-12-10), same as render-v2.mjs: warm film grade and grain, no logo/footer on photos,
+     landscape shots as a print on warm paper. */
+  .photo img:not(.mark), .print .ph img { filter: sepia(.16) saturate(1.1) contrast(1.05) brightness(.97); }
+  .vig { inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 58%, rgba(0,0,0,.36) 100%); }
+  .grain { inset: 0; z-index: 9; pointer-events: none; opacity: .13; mix-blend-mode: overlay;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .paper { background: #EFE6D8; }
+  .print { z-index: 2; background: #FBF8F3; padding: 26px 26px 0; box-shadow: 0 34px 60px rgba(40,25,10,.30), 0 3px 8px rgba(40,25,10,.18); }
+  .print .ph { overflow: hidden; } .print .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .print .cap { height: 116px; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-style: italic; font-size: 46px; color: #2B1D14; }
+  .paper .txt { color: #0A0A0A; } .paper .lede { color: #6B5A4C; } .paper .kicker { color: #8A6414; } .paper h1 em { color: #8A6414; }
+  .paper .festline { color: #A87A1C; text-shadow: none; } .paper .fest { border-color: rgba(168,122,28,.8); }
   .fill { inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .shade { inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(8,8,8,.5) 0%, rgba(8,8,8,0) 18%, rgba(8,8,8,0) 50%, rgba(6,6,6,.78) 72%, rgba(6,6,6,.94) 100%); }
-  .shade.bare { background: linear-gradient(180deg, rgba(8,8,8,.45) 0%, rgba(8,8,8,0) 16%, rgba(8,8,8,0) 80%, rgba(6,6,6,.75) 100%); }
+  .shade { inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(8,8,8,.2) 0%, rgba(8,8,8,0) 14%, rgba(8,8,8,0) 50%, rgba(6,6,6,.78) 72%, rgba(6,6,6,.94) 100%); }
+  .shade.bare { background: linear-gradient(180deg, rgba(8,8,8,.2) 0%, rgba(8,8,8,0) 14%, rgba(8,8,8,0) 80%, rgba(6,6,6,.75) 100%); }
+  .fest { inset: 34px; z-index: 4; border: 2px solid rgba(201,151,42,.85); border-radius: 6px; }
+  .festline { left: 84px; right: 84px; bottom: 300px; z-index: 5; text-align: center; font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 64px; color: ${INK}; text-shadow: 0 2px 22px rgba(0,0,0,.9), 0 0 6px rgba(0,0,0,.6); }
+  .photo .festline { bottom: 260px; } .photo:has(.festline) .shade { background: linear-gradient(180deg, rgba(8,8,8,.2) 0%, rgba(8,8,8,0) 14%, rgba(8,8,8,0) 62%, rgba(6,6,6,.82) 100%); }
   .blurfill { inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(34px) brightness(.42); transform: scale(1.15); }
   .wide { left: 54px; right: 54px; overflow: hidden; border-radius: 6px; box-shadow: 0 30px 60px rgba(0,0,0,.45); z-index: 1; }
   .wide img { display: block; width: 100%; }
@@ -76,19 +94,20 @@ const CSS = `
   .partners img { max-width: 100%; max-height: 100%; object-fit: contain; }
 `;
 const vars = (g) => Object.entries({ bg: g.bg, i: g.i, m: g.m, e: g.e, line: g.line }).map(([k, v]) => `--${k}:${v}`).join(';');
+// Photos and prints go out clean (no logo, no footer); cards keep both. Christmas marks go in before the grain.
 const frame = (inner, g, shop, cls = '') => `<div class="card ${g.dark ? 'dark' : ''} ${cls}" lang="el" style="${vars(g)}">${inner}
-  <img class="mark" src="${logo}"><div class="foot"><span>${ADDR[shop]}</span><span>BLESSED.CAFE</span></div></div>`;
+  ${/photo|paper/.test(cls) ? (cls.includes('photo') ? '<div class="vig"></div>' : '') : `<img class="mark" src="${logo}"><div class="foot"><span>${ADDR[shop]}</span><span>BLESSED.CAFE</span></div>`}<div class="grain"></div></div>`;
 const rows = (items) => `<div class="rows">${items.map(([k, v]) => `<div class="row"><span>${k}</span><span class="dots"></span><span class="v">${v}</span></div>`).join('')}</div>`;
 const txt = ({ kicker = '', h = '', lede = '', extra = '' }) => (h || kicker || extra ? `<div class="txt">${kicker ? `<div class="kicker">${kicker}</div>` : ''}${h ? `<h1>${h}</h1>` : ''}${lede ? `<div class="lede">${lede}</div>` : ''}${extra}</div>` : '');
 const COFFEE = [['Espresso', '1.80€'], ['Freddo espresso', '2.30€'], ['Cappuccino', '2.60€'], ['Freddo cappuccino', '2.60€']];
 
-// A shot, full screen (portrait) or whole on a blurred copy of itself (landscape signage). zoom: a crop of it.
-const photo = (id, { pos = '50% 50%', zoom = 1, keep = 1, ...t } = {}) => (shop) => {
+// A shot, full screen (portrait) or, landscape, as a print on warm paper with the text under it. zoom: a crop of it.
+const photo = (id, { pos = '50% 50%', zoom = 1, keep = 1, cap = '', ...t } = {}) => (shop) => {
   const ar = AR[id] / keep, bare = !t.h && !t.extra;
   if (ar > 0.8) {
-    const h = Math.round((W - 108) / ar);
-    return frame(`<img class="blurfill" src="${shoot(id)}"><div class="wide" style="top:${t.h ? 430 : Math.round((H - h) / 2)}px;height:${h}px"><img src="${shoot(id)}"></div>
-      <div class="shade ${bare ? 'bare' : ''}"></div>${txt(t)}`, G.black, shop, 'photo');
+    const w = 900, h = Math.round(w / ar), top = bare ? Math.round((H - h - 142) / 2) : 330;
+    return frame(`<div class="print" style="left:${(W - w - 52) / 2}px;top:${top}px;width:${w + 52}px;transform:rotate(-1.5deg)">
+      <div class="ph" style="height:${h}px"><img src="${shoot(id)}"></div><div class="cap">${cap}</div></div>${txt(t)}`, G.cream, shop, 'paper');
   }
   return frame(`<img class="fill" src="${shoot(id)}" style="object-position:${pos};${zoom !== 1 ? `transform:scale(${zoom});transform-origin:${pos}` : ''}">
     <div class="shade ${bare ? 'bare' : ''}"></div>${txt(t)}`, G.black, shop, 'photo');
@@ -106,45 +125,54 @@ const pol = (ground, prints) => (shop) => frame(prints.map((p) => {
 const card = (ground, t) => (shop) => frame(`<div class="txt" style="top:520px;bottom:auto">${t.kicker ? `<div class="kicker">${t.kicker}</div>` : ''}<h1 style="font-size:${t.size || 140}px">${t.h}</h1>
   ${t.lede ? `<div class="lede">${t.lede}</div>` : ''}${t.extra || ''}</div>`, G[ground], shop);
 
-// [id, look, html]. Looks: cut, polaroid, coffee, food, shop, staff, card, cup.
-const S = (id, look, html, shop = 'patisia') => ({ id, look, html, shop });
-const MORNING = [
-  S('s-open', 'cut', cut({ id: 'cup-counter', ground: 'gold', word: '06:00', h: 820, wordTop: 420 })),
-  S('s-pies', 'food', photo('vitrine-pies', {})),
+// [id, look, html]. Looks: coffee, food, shop, staff, card, cup. One story a day (owners, 2026-12-10), in this order;
+// slot: 'morning' or 'evening' pins it (food sells out by noon; "till 22:00" lines are evening), else the day decides.
+const S = (id, look, html, shop = 'patisia', slot) => ({ id, look, html, shop, slot });
+const M = 'morning', E = 'evening';
+const STORIES = [
+  S('s-late', 'card', card('cream', { kicker: 'Απόψε', h: 'Ως τις<br><em>22:00.</em>', lede: 'Κάθε μέρα.' }), 'patisia', E),
+  S('s-pies', 'food', photo('vitrine-pies', {}), 'patisia', M),
   S('s-espresso-q', 'coffee', photo('crema-double', { kicker: 'Espresso · 1.80€', h: 'Σκέτος<br><em>ή γλυκός;</em>' })),
-  S('s-shop-pol', 'polaroid', pol('cream', [{ id: 'storefront-leaves', cap: 'Ρόδου 68 · Κάτω Πατήσια', y: 640 }])),
-  S('s-breakfast', 'card', card('gold', { kicker: '06:00', h: 'Πρωινό;', size: 150, extra: rows([['Μπουγάτσα κρέμα', '2.80€'], ...COFFEE]) })),
-  S('s-sesame', 'food', photo('pastry-sesame', { zoom: 1.4, pos: '50% 55%' })),
-  S('s-street', 'cup', photo('cup-street-left', { kicker: 'Take away', h: 'Ένας<br><em>για τον δρόμο;</em>', lede: 'Από τις 06:00' })),
-  S('s-peinirli', 'cut', (shop) => cut({ id: 'vitrine-peinirli', ground: 'cream', h: 560, bottom: 1340, tape: 'ΠΕΪΝΙΡΛΙ 2.80€', tapeTop: 1420 })(shop)
-    .replace('<img class="cut"', '<div class="txt" style="top:430px;bottom:auto"><div class="kicker">Η βιτρίνα</div><h1>Πεϊνιρλί,<br><em>ζεστό.</em></h1></div><img class="cut"')),
-  S('s-milk', 'coffee', photo('milk-steam', {})),
-  S('s-vitrine-pol', 'polaroid', pol('gold', [{ id: 'vitrine-window', w: 560, h: 700, x: 90, y: 430, rot: -6 }, { id: 'vitrine-window', w: 560, h: 700, x: 400, y: 760, rot: 4, zoom: 2, pos: '50% 62%', cap: 'από τις 06:00' }])),
-  S('s-staff', 'staff', photo('staff-machine', { kicker: 'Πίσω από τον πάγκο', h: 'Ο καφές σου<br><em>σε περιμένει.</em>', lede: 'Από τις 06:00' })),
-  S('s-pie-cut', 'cut', cut({ id: 'pie-plate', ground: 'gold', h: 640, bottom: 1300, tape: 'ΑΠΟ ΤΙΣ 06:00', tapeTop: 1400 })),
-  S('s-snack', 'food', photo('snack-cup', { kicker: 'Sandwiches', h: 'Για το<br><em>μεσημέρι.</em>', lede: 'Από 2.60€' })),
-  S('s-hours', 'card', card('black', { kicker: 'Ωράριο', h: '06:00 –<br>22:00.', lede: 'Κάθε μέρα, και Κυριακή.' })),
-  S('s-beans', 'coffee', photo('beans-macro', { zoom: 1.3, kicker: 'Καλημέρα', h: 'Έναν<br><em>καφέ;</em>' })),
-  S('s-bread-pol', 'polaroid', pol('cream', [{ id: 'bread-sesame', w: 560, h: 700, x: 90, y: 430, rot: -5 }, { id: 'pie-macro', w: 560, h: 700, x: 400, y: 760, rot: 5, cap: 'η βιτρίνα' }])),
-];
-const EVENING = [
-  S('s-late', 'card', card('cream', { kicker: 'Απόψε', h: 'Ως τις<br><em>22:00.</em>', lede: 'Κάθε μέρα.' })),
-  S('s-cappuccino', 'cut', cut({ id: 'cappuccino-foam', ground: 'cream', word: '2.60€', h: 820, wordTop: 420 })),
   S('s-inside', 'shop', photo('interior', { kicker: 'Μέσα', h: 'Κάτσε<br><em>λίγο.</em>', lede: '06:00 – 22:00' })),
-  S('s-drop', 'coffee', photo('last-drop', { kicker: 'Espresso', h: 'Δεύτερος<br><em>καφές;</em>', lede: 'Ως τις 22:00' })),
-  S('s-crema-pol', 'polaroid', pol('gold', [{ id: 'crema-double', cap: 'Espresso · 1.80€' }])),
+  S('s-cup', 'cup', photo('cup-counter', {})),
+  S('s-breakfast', 'card', card('gold', { kicker: '06:00', h: 'Πρωινό;', size: 150, extra: rows([['Μπουγάτσα κρέμα', '2.80€'], ...COFFEE]) }), 'patisia', M),
+  S('s-splash', 'coffee', photo('espresso-splash', {})),
+  S('s-storefront', 'shop', photo('storefront-day', {})),
+  S('s-vitrine', 'food', photo('vitrine-window', {}), 'patisia', M),
+  S('s-staff', 'staff', photo('staff-machine', { kicker: 'Πίσω από τον πάγκο', h: 'Ο καφές σου<br><em>σε περιμένει.</em>', lede: 'Από τις 06:00' })),
+  S('s-hours', 'card', card('black', { kicker: 'Ωράριο', h: '06:00 –<br>22:00.', lede: 'Κάθε μέρα, και Κυριακή.' })),
+  S('s-cup-black', 'cup', photo('cup-black', {})),
+  S('s-corner', 'shop', photo('corner-wide', {})),
+  S('s-pie', 'food', photo('pie-macro', {}), 'patisia', M),
+  S('s-team', 'staff', photo('staff-profile', {})),
+  S('s-drop', 'coffee', photo('last-drop', { zoom: 1.15, pos: '50% 100%', kicker: 'Espresso', h: 'Δεύτερος<br><em>καφές;</em>', lede: 'Ως τις 22:00' }), 'patisia', E),
+  S('s-sign', 'shop', photo('sign-round', {})),
+  S('s-thanks', 'card', card('cream', { kicker: 'Ρόδου 68', h: 'Ευχαριστούμε<br><em>που είστε εδώ.</em>', size: 112, lede: 'Κάθε μέρα, από τις 06:00.' })),
+  S('s-cappuccino', 'cup', photo('cappuccino-foam', {})),
+  S('s-snack', 'food', photo('snack-cup', { kicker: 'Sandwiches', h: 'Για το<br><em>μεσημέρι.</em>', lede: 'Από 2.60€' }), 'patisia', M),
+  S('s-jacket', 'staff', photo('staff-jacket', {})),
   S('s-delivery', 'card', card('black', { kicker: 'Delivery', h: 'Μένεις<br><em>μέσα;</em>', size: 130,
     extra: `<div class="partners"><span><img src="${asset('efood-logo.webp')}"></span><span><img src="${asset('wolt-logo.webp')}"></span><span><img src="${asset('box-logo.png')}"></span></div>` })),
+  S('s-milk', 'coffee', photo('milk-steam', {})),
   S('s-faith', 'shop', photo('shutter-faith', {})),
+  S('s-sesame', 'food', photo('pastry-sesame', { zoom: 1.4, pos: '50% 55%' }), 'patisia', M),
   S('s-phone', 'staff', photo('staff-cup', { pos: '50% 30%', kicker: 'Τηλέφωνο', h: '<em>211 218 1815</em>', lede: 'Ρόδου 68, Κάτω Πατήσια' })),
-  S('s-cup-cut', 'cut', cut({ id: 'cup-black', ground: 'gold', word: 'Ρόδου 68', wordSize: 200, wordTop: 440, h: 820 })),
-  S('s-foam', 'coffee', photo('foam-macro', { kicker: 'Cappuccino', h: 'Ζεστό<br><em>ή freddo;</em>', extra: `<div style="color:#FAF6F0">${rows(COFFEE)}</div>` })),
-  S('s-pair-pol', 'polaroid', pol('cream', [{ id: 'cup-pair', cap: 'για δυο' }])),
-  S('s-corner', 'shop', photo('corner-wide', {})),
-  S('s-blend', 'cut', cut({ cup: 'blend-front', ground: 'cream', word: '100%<br>Arabica', wordSize: 170, wordTop: 400, h: 800 })),
-  S('s-cup-pol', 'polaroid', pol('gold', [{ id: 'cup-counter-2', cap: 'Ρόδου 68' }])),
+  S('s-street', 'cup', photo('cup-street-left', { kicker: 'Take away', h: 'Ένας<br><em>για τον δρόμο;</em>', lede: 'Από τις 06:00' })),
   S('s-espresso', 'card', card('black', { kicker: 'Στο μενού', h: 'Espresso<br><em>1.80€.</em>', extra: rows(COFFEE.slice(1)) })),
-  S('s-team', 'staff', photo('staff-profile', {})),
+  S('s-foam', 'coffee', photo('foam-macro', { kicker: 'Cappuccino', h: 'Ζεστό<br><em>ή freddo;</em>', extra: `<div style="color:#FAF6F0">${rows(COFFEE)}</div>` })),
+  S('s-space', 'shop', photo('interior-wide', {})),
+  S('s-beans', 'coffee', photo('beans-macro', { zoom: 1.3, kicker: 'Καλημέρα', h: 'Έναν<br><em>καφέ;</em>' }), 'patisia', M),
+];
+// Christmas run (schedule.json season christmas, 14 Dec - 6 Jan, every third day): the winter frame, no holiday hours.
+const fest = (id, o = {}) => (shop) => photo(id, o)(shop).replace('<div class="grain"', '<div class="fest"></div><div class="festline">Καλές γιορτές</div><div class="grain"');
+const CHRISTMAS = [
+  S('x-storefront', 'shop', fest('storefront-glass')),
+  S('x-cappuccino', 'cup', fest('cappuccino-foam')),
+  S('x-interior', 'shop', fest('interior')),
+  S('x-vitrine', 'food', fest('vitrine-pies'), 'patisia', M),
+  S('x-cup', 'cup', fest('cup-street-left')),
+  S('x-wishes', 'card', (shop) => card('black', { kicker: 'Ρόδου 68', h: 'Καλές<br><em>γιορτές.</em>', size: 150, lede: 'Από όλους μας, σε όλη τη γειτονιά.' })(shop)
+    .replace('<div class="grain"', '<div class="fest"></div><div class="grain"')),
 ];
 // Kamatero's own account: coffee only, no Patisia shop or staff, the cup turned to the side with its address.
 const KAMATERO = [
@@ -157,17 +185,13 @@ const KAMATERO = [
 ];
 // ─── CHECKS ──────────────────────────────────────────────────────────────────
 const bad = [];
-if (MORNING.length !== EVENING.length) bad.push('morning and evening lists differ in length');
-if (EVENING.some((s) => s.look === 'food')) bad.push('food in the evening');
-const slots = MORNING.flatMap((m, i) => [m, EVENING[i]]);
-slots.forEach((s, i) => slots.slice(Math.max(0, i - 2), i).forEach((p) => p.look === s.look && bad.push(`${s.id} repeats look ${s.look} after ${p.id}`)));
-const wrap = [...slots.slice(-2), ...slots.slice(0, 2)]; // the rotation loops
-wrap.forEach((s, i) => wrap.slice(Math.max(0, i - 2), i).forEach((p) => p.look === s.look && bad.push(`loop: ${s.id} after ${p.id}`)));
+STORIES.forEach((s, i) => { const nb = STORIES[(i + 1) % STORIES.length]; if (s.look === nb.look) bad.push(`${s.id} and ${nb.id} share look ${s.look} on consecutive days`); });
+for (const s of [...STORIES, ...CHRISTMAS]) if (s.look === 'food' && s.slot !== 'morning') bad.push(`food not pinned to the morning: ${s.id}`);
 for (const b of bad) console.error('PLAN', b);
-const all = [...MORNING, ...EVENING, ...KAMATERO];
+const all = [...STORIES, ...CHRISTMAS, ...KAMATERO];
 mkdirSync(OUT, { recursive: true });
-writeFileSync(`${OUT}/plan.json`, JSON.stringify({ morning: MORNING.map((s) => s.id), evening: EVENING.map((s) => s.id), kamatero: KAMATERO.map((s) => s.id),
-  looks: Object.fromEntries(all.map((s) => [s.id, s.look])) }, null, 1));
+writeFileSync(`${OUT}/plan.json`, JSON.stringify({ stories: STORIES.map((s) => s.id), christmas: CHRISTMAS.map((s) => s.id), kamatero: KAMATERO.map((s) => s.id),
+  slots: Object.fromEntries(all.filter((s) => s.slot).map((s) => [s.id, s.slot])), looks: Object.fromEntries(all.map((s) => [s.id, s.look])) }, null, 1));
 if (process.argv.includes('--check')) process.exit(bad.length ? 1 : 0);
 
 // ─── RENDER ──────────────────────────────────────────────────────────────────

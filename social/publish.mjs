@@ -1,6 +1,7 @@
 // Posts Blessed Coffee content to Instagram, run by .github/workflows/social-publish.yml.
-//   node social/publish.mjs feed    daily: a greeting on its date, else the rotation on Mon/Thu
-//   node social/publish.mjs story   twice a day: the next story for the slot in SLOT (morning|evening)
+//   node social/publish.mjs feed    daily: a greeting on its date, else the rotation on Thursdays
+//   node social/publish.mjs story   twice a day (morning|evening run); one story a day goes out, in the
+//                                   day's slot, so the time changes from day to day (owners, 2026-12-10)
 // Node's native fetch, no SDK. Instagram API with Instagram Login (no Facebook Page).
 //
 // What goes out is decided by pick() from three files in social/publish/:
@@ -8,18 +9,18 @@
 //                  or a carousel when library/<id>-1, <id>-2 ... exist (each slide a .jpg, or an .mp4 video,
 //                  which wins when both exist).
 //   schedule.json  greetings (fixed "MM-DD", or "easter" / "easter±N" for Orthodox Easter),
-//                  seasons (months, extra feed posts and stories), and the story rotations: one for
-//                  the morning run, one for the evening run (no food in the evening: it sells out
-//                  by noon). A season adds one list to each rotation. overrides maps
-//                  "YYYY-MM-DD morning|evening" to a one-off story id (a closure notice). next jumps the line:
+//                  seasons (months, extra feed posts and stories), and the story rotation: one list,
+//                  one story a day. slots pins a story to "morning" or "evening" (food is morning only:
+//                  it sells out by noon); any other story goes out in the slot SLOT_PATTERN gives the day.
+//                  A season adds its stories to the list. overrides maps
+//                  "YYYY-MM-DD" to a one-off story id (a closure notice). next jumps the line:
 //                  next.feed goes out on the next feed day (before seasonal posts and the rotation), next.story
 //                  in the next story slot, each once. A reel in next.story is posted as a Reel in place of that
 //                  slot's story, and no story goes out (standing rule for every new reel, owners 2026-12-03).
 //   state.json     feed cursor plus what already went out, written back by the workflow.
-// Checkerboard: the queue alternates dark and light tiles (even index dark, odd light; publish.test.mjs checks it).
-// A greeting or seasonal post takes the slot of queue[cursor] instead of adding one, so the grid keeps alternating
-// and the 3x3 blocks stay aligned; the displaced post comes back next round. A greeting goes out in its light
-// version (greeting.light) when the slot is light; a seasonal post waits for a slot of its season's tone.
+// One post a week: a week with a greeting in it (Mon-Sun) skips its Thursday post, the greeting is that week's post.
+// A season runs in its months, or from/to ("MM-DD", may wrap the year). Its stories join the rotation, or with
+// every: N take every Nth day's slot (the Christmas run). Its feed posts replace a rotation post, 14 days apart.
 // Library v2 (2026-12-08, "one photo, many posts") lives in library-v2, library-v2-reels and
 // library-v2-stories; a path is looked up there first, then in the original folders.
 //
@@ -38,11 +39,12 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = `${ROOT}/social/publish`;
 // Bump periodically, Meta deprecates Graph API versions on a schedule.
 const GRAPH = 'https://graph.instagram.com/v26.0';
-const FEED_DAYS = [1, 4]; // Monday, Thursday
+const FEED_DAYS = [4]; // Thursday: one feed post a week (owners, 2026-12-10)
 const SEASONAL_GAP_DAYS = 14; // seasonal feed posts replace a rotation slot at most this often
-// Story rotations go by the date, not a stored cursor: a skipped or doubled run can't push morning
-// and evening out of step (the evening quiz must be followed by its answer the next morning).
-const STORY_EPOCH = '2026-10-29';
+// The story rotation goes by the date, not a stored cursor, so a skipped or doubled run can't shift it.
+const STORY_EPOCH = '2026-12-11';
+// Day k since the epoch posts in SLOT_PATTERN[k % 5] unless the story is pinned in schedule.slots.
+const SLOT_PATTERN = ['morning', 'evening', 'morning', 'morning', 'evening'];
 
 // Orthodox Easter (Julian computus + 13 days, valid 1900-2099) as a UTC date.
 export function orthodoxEaster(y) {
@@ -67,18 +69,21 @@ function greetingDate(spec, year) {
 export const slotOpen = (slot, hour) => (slot === 'morning' ? hour >= 6 && hour < 13 : hour >= 15 && hour < 23);
 
 // Pure decision: what to post for this mode on this date. Returns { id, next } or null (nothing today).
-export function pick(mode, today, { queue, schedule, state }, slot = 'morning') {
+// anySlot: a hand-picked slot on a manual run posts the day's story whatever its slot.
+export function pick(mode, today, { queue, schedule, state }, slot = 'morning', anySlot = false) {
   const year = Number(today.slice(0, 4)), month = Number(today.slice(5, 7));
   const weekday = new Date(`${today}T12:00:00Z`).getUTCDay();
-  const seasons = Object.entries(schedule.seasons).filter(([, s]) => s.months.includes(month));
+  const md = today.slice(5);
+  const inRange = (s) => (s.from <= s.to ? md >= s.from && md <= s.to : md >= s.from || md <= s.to);
+  const seasons = Object.entries(schedule.seasons).filter(([, s]) => s.months?.includes(month) || (s.from && inRange(s)));
   // Winter runs Dec-Feb, so Jan/Feb belong to the season that started the previous year.
   const seasonKey = (name) => `${name}-${month <= 2 ? year - 1 : year}`;
   const next = structuredClone(state);
 
   // One post per slot per day, so a late GitHub cron and an external trigger can both fire safely.
-  const key = mode === 'story' ? `story-${slot}` : 'feed';
+  const key = mode === 'story' ? 'story' : 'feed';
   if (state.posted?.[key] === today) return null;
-  const done = (r) => r && { ...r, next: { ...r.next, posted: { ...state.posted, [key]: today } } };
+  const done = (r) => r ? { ...r, next: { ...r.next, posted: { ...state.posted, [key]: today } } } : null;
   return done(choose());
 
   // The first id of schedule.next[mode] not posted yet; sent records when each went out.
@@ -89,37 +94,41 @@ export function pick(mode, today, { queue, schedule, state }, slot = 'morning') 
 
   function choose() {
   if (mode === 'story') {
-    // One-off notices (closures etc.): "YYYY-MM-DD slot": id replaces that slot's rotation story.
-    const override = schedule.overrides?.[`${today} ${slot}`];
-    if (override) return { id: override, next };
-    const first = upNext('story');
-    if (first) return first;
-    const pool = [...schedule.stories[slot], ...seasons.flatMap(([, s]) => s.stories[slot])];
-    delete next.storyCursor; // left over from the stored-cursor days
-    const n = pool.length;
-    return { id: pool[((days(STORY_EPOCH, today) % n) + n) % n], next };
+    const d = days(STORY_EPOCH, today);
+    const pool = [...schedule.stories, ...seasons.filter(([, s]) => !s.every).flatMap(([, s]) => s.stories)];
+    const run = seasons.find(([, s]) => s.every && s.stories.length && d % s.every === 0)?.[1];
+    const at = (list, k) => list[((k % list.length) + list.length) % list.length];
+    const r = (schedule.overrides?.[today] && { id: schedule.overrides[today], next }) || upNext('story')
+      || { id: run ? at(run.stories, Math.floor(d / run.every)) : at(pool, d), next };
+    // Not this run's slot: the other run posts it (nothing is marked as sent or posted here).
+    const daySlot = schedule.slots?.[r.id] ?? SLOT_PATTERN[((d % 5) + 5) % 5];
+    return daySlot === slot || anySlot ? r : undefined;
   }
 
   const cursor = state.cursor ?? 0;
-  const tone = cursor % 2 ? 'L' : 'D';
   const take = (id) => ({ id, next: { ...next, cursor: (cursor + 1) % queue.length } });
 
   const greeting = schedule.greetings.find((g) => greetingDate(g.date, year) === today);
   if (greeting && state.greetings?.[greeting.id] !== year) {
     next.greetings = { ...state.greetings, [greeting.id]: year };
-    return take(tone === 'L' && greeting.light ? greeting.light : greeting.id);
+    return { id: greeting.id, next };
   }
   if (!FEED_DAYS.includes(weekday)) return null;
+  // The greeting is the week's post: no Thursday post in a week (Mon-Sun) that has one.
+  const monday = Date.parse(today) - ((weekday + 6) % 7) * 864e5;
+  const greetingWeek = schedule.greetings.some((g) => [year - 1, year, year + 1].some((y) => {
+    const t = Date.parse(greetingDate(g.date, y)); return t >= monday && t < monday + 7 * 864e5; }));
+  if (greetingWeek) return null;
   const first = upNext('feed');
   if (first) return first;
 
   const gapOk = !state.lastSeasonal || days(state.lastSeasonal, today) >= SEASONAL_GAP_DAYS;
   for (const [name, s] of seasons) {
-    const id = s.feed.find((f) => state.seasonal?.[f] !== seasonKey(name));
-    if (id && gapOk && (s.tone ?? tone) === tone) {
+    const id = (s.feed ?? []).find((f) => state.seasonal?.[f] !== seasonKey(name));
+    if (id && gapOk) {
       next.seasonal = { ...state.seasonal, [id]: seasonKey(name) };
       next.lastSeasonal = today;
-      return take(id);
+      return { id, next }; // in place of this week's rotation post, which goes out next week
     }
   }
 
@@ -147,7 +156,7 @@ async function main() {
   const manual = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' && process.env.SLOT;
   if (mode === 'story' && !manual && !PUBLISH_DATE && !slotOpen(slot, hour))
     return console.log(`${today} ${slot}: ${hour}:00 Athens is outside the slot's hours, skipping.`);
-  const choice = pick(mode, today, { queue: read('queue.json'), schedule: read('schedule.json'), state }, slot);
+  const choice = pick(mode, today, { queue: read('queue.json'), schedule: read('schedule.json'), state }, slot, Boolean(manual));
   if (!choice) return console.log(`${today}${mode === 'story' ? ` ${slot}` : ''}: nothing to post (no feed day, or already posted).`);
 
   const { id } = choice;

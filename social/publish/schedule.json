@@ -1,45 +1,41 @@
 {
   "next": {
     "feed": [
-      "blend-carousel"
+      "blend-carousel",
+      "v3-christmas"
     ],
     "story": [
       "reel-blend"
     ]
   },
   "overrides": {
-    "2026-11-11 evening": "closed-2026-11-12"
+    "2026-12-25": "x-wishes",
+    "2027-01-01": "x-wishes"
   },
   "greetings": [
     {
       "id": "new-year",
-      "date": "01-01",
-      "light": "new-year-l"
+      "date": "01-01"
     },
     {
       "id": "clean-monday",
-      "date": "easter-48",
-      "light": "clean-monday-l"
+      "date": "easter-48"
     },
     {
       "id": "march-25",
-      "date": "03-25",
-      "light": "march-25-l"
+      "date": "03-25"
     },
     {
       "id": "easter",
-      "date": "easter",
-      "light": "easter-l"
+      "date": "easter"
     },
     {
       "id": "summer",
-      "date": "06-01",
-      "light": "summer-l"
+      "date": "06-01"
     },
     {
       "id": "christmas",
-      "date": "12-25",
-      "light": "christmas-l"
+      "date": "12-25"
     }
   ],
   "seasons": {
@@ -53,73 +49,67 @@
         "summer-freddo",
         "summer-freddo-cappuccino"
       ],
-      "stories": {
-        "morning": [
-          "summer-freddo"
-        ],
-        "evening": [
-          "ps-summer"
-        ]
-      },
-      "tone": "L"
+      "stories": [
+        "summer-freddo",
+        "ps-summer"
+      ]
     },
-    "winter": {
-      "months": [
-        12,
-        1,
-        2
-      ],
-      "feed": [
-        "winter-espresso",
-        "winter-cappuccino"
-      ],
-      "stories": {
-        "morning": [
-          "ps-winter-steam"
-        ],
-        "evening": [
-          "winter-hot"
-        ]
-      },
-      "tone": "D"
+    "christmas": {
+      "from": "12-14",
+      "to": "01-06",
+      "every": 3,
+      "stories": [
+        "x-storefront",
+        "x-cappuccino",
+        "x-interior",
+        "x-vitrine",
+        "x-cup"
+      ]
     }
   },
-  "stories": {
-    "morning": [
-      "s-open",
-      "s-pies",
-      "s-espresso-q",
-      "s-shop-pol",
-      "s-breakfast",
-      "s-sesame",
-      "s-street",
-      "s-peinirli",
-      "s-milk",
-      "s-vitrine-pol",
-      "s-staff",
-      "s-pie-cut",
-      "s-snack",
-      "s-hours",
-      "s-beans",
-      "s-bread-pol"
-    ],
-    "evening": [
-      "s-late",
-      "s-cappuccino",
-      "s-inside",
-      "s-drop",
-      "s-crema-pol",
-      "s-delivery",
-      "s-faith",
-      "s-phone",
-      "s-cup-cut",
-      "s-foam",
-      "s-pair-pol",
-      "s-corner",
-      "s-blend",
-      "s-cup-pol",
-      "s-espresso",
-      "s-team"
-    ]
+  "stories": [
+    "s-late",
+    "s-pies",
+    "s-espresso-q",
+    "s-inside",
+    "s-cup",
+    "s-breakfast",
+    "s-splash",
+    "s-storefront",
+    "s-vitrine",
+    "s-staff",
+    "s-hours",
+    "s-cup-black",
+    "s-corner",
+    "s-pie",
+    "s-team",
+    "s-drop",
+    "s-sign",
+    "s-thanks",
+    "s-cappuccino",
+    "s-snack",
+    "s-jacket",
+    "s-delivery",
+    "s-milk",
+    "s-faith",
+    "s-sesame",
+    "s-phone",
+    "s-street",
+    "s-espresso",
+    "s-foam",
+    "s-space",
+    "s-beans"
+  ],
+  "slots": {
+    "s-late": "evening",
+    "s-pies": "morning",
+    "s-breakfast": "morning",
+    "s-sesame": "morning",
+    "s-vitrine": "morning",
+    "s-pie": "morning",
+    "s-drop": "evening",
+    "s-snack": "morning",
+    "s-beans": "morning",
+    "x-vitrine": "morning"
   }
 }

@@ -1,16 +1,11 @@
 {
-  "cursor": 1,
+  "cursor": 0,
   "posted": {
-    "story-evening": "2026-12-09",
-    "story-morning": "2026-12-10",
+    "story": "2026-12-10",
     "feed": "2026-12-10"
   },
   "sent": {
     "reel-blend": "2026-12-03",
     "blend-carousel": "2026-12-03"
-  },
-  "seasonal": {
-    "winter-espresso": "winter-2026"
-  },
-  "lastSeasonal": "2026-12-07"
+  }
 }

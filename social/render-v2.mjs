@@ -1,15 +1,14 @@
-// Blessed Coffee social library v2 (2026-12-08): one photo, many posts.
+// Blessed Coffee social library, feed (renders into social/library-v2/; the plan is v3 since 2026-12-10).
 //   node social/render-v2.mjs              all feed posts into social/library-v2/
 //   node social/render-v2.mjs id id        only these
 //   node social/render-v2.mjs --check      plan checks only, no render
 //
-// A copy, not a change: social/render.mjs and social/library/ stay as they are and keep publishing.
-// The lesson (from an agency reel, 2026-12-08): a strong shot is worth several posts when each one treats
-// it differently: bare, a macro crop, the product cut out onto a flat ground, a polaroid, a split, a diptych.
-// The grid is planned in 3x3 blocks around one hero shot each, dark photo tiles alternating with light
-// cream/gold tiles, so the profile reads as a checkerboard. Rules kept from v1: type only where it does
-// a job (price, hours, address, a question, a review, a CTA), logo top left and footer on every post, logos
-// and signage never cropped, no Mrs Rose / Il Modo / Goppion, facts from src/data/site.js only.
+// v2 (2026-12-08) made many posts out of one photo (cutouts, polaroids, crops, price tapes) on a dark/light
+// checkerboard. The owners found it monotonous and AI-looking (voice notes, 2026-12-10), so the plan is now
+// photo first: each real shot once or twice, shown whole, carousels of real moments, one post a week.
+// The treatments below stay for Kamatero and the greetings. Rules kept from v1: type only where it does a job
+// (price, hours, address, a question, a review, a CTA), logo top left and footer on every post, logos and signage
+// never cropped, no Mrs Rose / Il Modo / Goppion, facts from src/data/site.js only.
 
 import { chromium } from 'playwright-core';
 import { execFileSync } from 'node:child_process';
@@ -72,8 +71,27 @@ const CSS = `
   .foot { left: 72px; right: 72px; bottom: 52px; z-index: 5; display: flex; justify-content: space-between; padding-top: 26px;
     border-top: 1px solid var(--line); font-size: 24px; font-weight: 500; letter-spacing: .2em; color: var(--m); }
   .photo .foot { color: #D8CFC6; border-top-color: rgba(255,255,255,.2); }
+
+  /* The look (v3.1, 2026-12-10): one warm film grade and grain on every shot, no header/footer on photos,
+     landscape shots and people moments as a print on warm paper. */
+  .photo img:not(.mark), .print .ph img { filter: sepia(.16) saturate(1.1) contrast(1.05) brightness(.97); }
+  .vig { inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 58%, rgba(0,0,0,.36) 100%); }
+  .grain { inset: 0; z-index: 9; pointer-events: none; opacity: .13; mix-blend-mode: overlay;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .paper { background: #EFE6D8; }
+  .print { z-index: 2; background: #FBF8F3; padding: 26px 26px 0; box-shadow: 0 34px 60px rgba(40,25,10,.30), 0 3px 8px rgba(40,25,10,.18); }
+  .print .ph { overflow: hidden; } .print .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .print .cap { height: 112px; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-style: italic; font-size: 42px; color: #2B1D14; }
+  .paper .festline { color: #A87A1C; text-shadow: none; bottom: 96px; }
+  .paper .fest { border-color: rgba(168,122,28,.8); }
   .fill { inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .shade { inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(8,8,8,.42) 0%, rgba(8,8,8,0) 18%, rgba(8,8,8,0) 74%, rgba(6,6,6,.8) 100%); }
+  .shade { inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(8,8,8,.14) 0%, rgba(8,8,8,0) 14%, rgba(8,8,8,0) 80%, rgba(6,6,6,.35) 100%); }
+  .shade.deep { background: linear-gradient(180deg, rgba(8,8,8,.14) 0%, rgba(8,8,8,0) 14%, rgba(8,8,8,.15) 40%, rgba(6,6,6,.88) 78%, rgba(6,6,6,.94) 100%); }
+  .quote { left: 72px; right: 72px; bottom: 96px; z-index: 3; color: ${INK}; display: flex; flex-direction: column; gap: 22px; }
+  .quote .say { font-size: 76px; line-height: 1.12; } .quote .kicker { color: ${GOLD}; } .quote .sub { color: #D8CFC6; font-size: 32px; }
+  .fest { inset: 30px; z-index: 4; border: 2px solid rgba(201,151,42,.85); border-radius: 4px; pointer-events: none; }
+  .festline { left: 72px; right: 72px; bottom: 84px; z-index: 5; text-align: center; font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 56px; color: ${GOLD}; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
   .blurfill { inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(34px) brightness(.42) saturate(.9); transform: scale(1.15); }
   /* Landscape signage: the whole shot, inset (the IG profile grid trims tiles to 3:4), never cropped. */
   .wide { left: 54px; right: 54px; overflow: hidden; border-radius: 6px; box-shadow: 0 30px 60px rgba(0,0,0,.45); z-index: 1; }
@@ -134,21 +152,31 @@ const CSS = `
 // ─── TREATMENTS ──────────────────────────────────────────────────────────────
 // Each returns { tone: 'D' | 'L', photos: [...], html(shop) }. tone drives the checkerboard check.
 const vars = (g) => Object.entries({ bg: g.bg, i: g.i, m: g.m, e: g.e, line: g.line }).map(([k, v]) => `--${k}:${v}`).join(';');
+// Photos and prints go out clean (no logo bug, no footer: the shots carry the brand); cards keep both.
 const frame = (inner, g, shop, cls = '') => `<div class="card ${g.dark ? 'dark' : ''} ${cls}" lang="el" style="${vars(g)}">${inner}
-  <img class="mark" src="${logo}"><div class="foot"><span>${SHOPS[shop].address}</span><span>BLESSED.CAFE</span></div></div>`;
+  ${/photo|paper/.test(cls) ? (cls.includes('photo') ? '<div class="vig"></div>' : '') : `<img class="mark" src="${logo}"><div class="foot"><span>${SHOPS[shop].address}</span><span>BLESSED.CAFE</span></div>`}<div class="grain"></div></div>`;
 const rows = (items) => `<div class="rows">${items.map(([k, v]) => `<div class="row"><span>${k}</span><span class="dots"></span><span class="v">${v}</span></div>`).join('')}</div>`;
 const img = (id, { pos = '50% 50%', zoom = 1 } = {}) =>
   `<img src="${shoot(id)}" style="object-position:${pos};${zoom !== 1 ? `transform:scale(${zoom});transform-origin:${pos}` : ''}">`;
 
-// The shot alone. Portrait fills the post; landscape (signage) sits whole on a blurred copy of itself.
-// keep: top share of the shot to keep, to drop a sign the photographer's frame cuts at the bottom.
-const bare = (id, { pos, keep = 1 } = {}) => ({ kind: 'bare', tone: 'D', photos: [id], html: (shop) => {
-  const ar = AR[id] / keep;
-  if (ar <= 1) return frame(`<img class="fill" src="${shoot(id)}" style="object-position:${pos || '50% 50%'}"><div class="shade"></div>`, G.black, shop, 'photo');
-  const h = Math.round((W - 108) / ar);
-  return frame(`<img class="blurfill" src="${shoot(id)}"><div class="wide" style="top:${Math.round((H - h) / 2)}px;height:${h}px"><img src="${shoot(id)}"></div>
-    <div class="shade"></div>`, G.black, shop, 'photo');
-} });
+// fest: the winter frame (a gold hairline inset; a string also sets that line low), Christmas only.
+const festive = (fest) => (fest ? `<div class="fest"></div>${typeof fest === 'string' ? `<div class="festline">${fest}</div>` : ''}` : '');
+// A shot printed on warm paper, caption on the print's strip. Landscape shots always go out this way.
+const printed = (id, { pos = '50% 50%', cap = '', fest, rot = -1.5 } = {}) => {
+  const ar = AR[id], w = ar > 1 ? 880 : Math.round(860 * ar), h = ar > 1 ? Math.round(880 / ar) : 860, total = h + 26 + 112;
+  return `<div class="print" style="left:${(W - w - 52) / 2}px;top:${Math.round((H - total) / 2) - (fest ? 30 : 0)}px;width:${w + 52}px;transform:rotate(${rot}deg)">
+    <div class="ph" style="height:${h}px"><img src="${shoot(id)}" style="object-position:${pos}"></div><div class="cap">${cap}</div></div>${festive(fest)}`;
+};
+// The shot alone, full bleed. print: on paper instead (forced for landscape).
+const bare = (id, { pos, fest, print, cap, rot } = {}) => ({ kind: AR[id] > 1 || print ? 'print' : 'bare', tone: AR[id] > 1 || print ? 'L' : 'D', photos: [id], html: (shop) =>
+  (AR[id] > 1 || print ? frame(printed(id, { pos, cap, fest, rot }), G.cream, shop, 'paper')
+    : frame(`<img class="fill" src="${shoot(id)}" style="object-position:${pos || '50% 50%'}"><div class="shade"></div>${festive(fest)}`, G.black, shop, 'photo')) });
+// A real Google review over a real shot: the quote low on a deep shade, stars and name under it.
+const quote = (id, name, text, { pos = '50% 50%' } = {}) => {
+  const r = REVIEWS.find((x) => x.name === name); if (!r) throw new Error(`no review ${name}`);
+  return { kind: 'quote', tone: 'D', photos: [id], html: (shop) => frame(`<img class="fill" src="${shoot(id)}" style="object-position:${pos}">
+    <div class="shade deep"></div><div class="quote"><div class="kicker">★★★★★ · Google</div><div class="say q">${text}</div><div class="sub">${r.name}</div></div>`, G.black, shop, 'photo') };
+};
 // A macro crop of the same shot: zoom into one part of it.
 const crop = (id, zoom, pos) => ({ kind: 'crop', tone: 'D', photos: [id], html: (shop) =>
   frame(`<div class="fill" style="overflow:hidden">${img(id, { pos, zoom }).replace('<img ', '<img class="fill" ')}</div><div class="shade"></div>`, G.black, shop, 'photo') });
@@ -202,224 +230,69 @@ const notes = ({ ground = 'cream', cup = 'blend-front' } = {}) => {
 const reel = (id, src = 'library-reels') => ({ kind: 'reel', tone: 'D', photos: [], reel: true, src });
 
 // ─── THE PLAN ────────────────────────────────────────────────────────────────
-// Posting order. Odd = dark, even = light, so every 3x3 on the profile is a checkerboard.
-// Blocks of 9, each around one hero shot. The ideas already posted from v1 (Dec 2026) come last.
+// Library v3 (2026-12-10, owners' voice notes): v2's "one photo, many posts" read as AI and monotonous.
+// Photo first: real shots shown whole, each shot once in the feed, carousels of real moments, text on the
+// image only where it does a job (a review, the prices). One post a week, so every post is a good one.
+// The message is warmer: the neighbourhood, the people, the morning, thanks. Copy rules: social-copy-tone.
 const P = (id, t, el, en, extra = {}) => ({ id, ...t, caption: el ? { el, en } : null, ...extra });
+const C = (id, shots, el, en, o = {}) => [P(`${id}-1`, bare(shots[0], o), el, en, { carousel: id })]; // cover; slides in SLIDES
 const POSTS = [
-  // ── Block 1 · Το ποτήρι (hero: cup-counter) ──
-  P('v2-popout', reel('v2-popout', 'library-v2-reels')),
-  P('v2-cup-0600', cut({ id: 'cup-counter', ground: 'gold', word: '06:00', h: 760, bottom: 1150 }),
-    `Από τις 06:00, κάθε μέρα. Ρόδου 68. ${TAG_US.el}`, `From 6am, every day. Rodou 68. ${TAG_US.en}`),
-  P('v2-pour-cup', bare('espresso-logo-cup'),
-    'Για εδώ ή για τον δρόμο; Espresso 1.80€, κάθε μέρα από τις 06:00.', 'For here or to go? Espresso €1.80, every day from 6am.'),
-  P('v2-review-mourati', review('Mourati', '«Απ\' τους καλύτερους καφέδες που έχω <em>δοκιμάσει.</em>»'),
-    `"${REVIEWS[3].el}" Mourati, στο Google Maps. Ευχαριστούμε.`, `"${REVIEWS[3].en}" From Mourati, via Google Maps. Thank you.`),
-  P('v2-cup-crop', crop('cup-counter', 1.9, '52% 44%'),
-    'Γεύση απ\' τον παράδεισο, σε κάθε ποτήρι. Ρόδου 68, κάθε μέρα 06:00 – 22:00.', 'A taste of heaven in every cup. Rodou 68, every day 06:00 – 22:00.'),
-  P('v2-alarm', series({ ground: 'gold', tag: '06:00', say: 'Ξυπνητήρι:<br>05:45.<br><em>Blessed:<br>06:00.</em>', sub: 'Κάθε μέρα. Ρόδου 68, Κάτω Πατήσια.' }),
-    `Ξυπνητήρι 05:45, Blessed 06:00. Κάθε μέρα, Ρόδου 68. ${TAG_US.el}`, `Alarm at 5:45, Blessed at 6:00. Every day, Rodou 68. ${TAG_US.en}`),
-  P('v2-espresso-price', series({ ground: 'black', tag: 'Στο μενού', say: 'Espresso.<br><em>1.80€.</em>', extra: rows(COFFEE.slice(1)) }),
-    'Espresso 1.80€. Freddo espresso 2.30€. Cappuccino 2.60€. Freddo cappuccino 2.60€. Κάθε μέρα από τις 06:00.',
-    'Espresso €1.80. Freddo espresso €2.30. Cappuccino €2.60. Freddo cappuccino €2.60. Every day from 6am.'),
-  P('v2-cup-polaroid', pol1('cup-counter-2', { ground: 'cream', cap: 'Ρόδου 68 · από τις 06:00' }),
-    'Ένας για τον δρόμο; Ρόδου 68, Κάτω Πατήσια, από τις 06:00.', 'One for the road? Rodou 68, Kato Patisia, from 6am.'),
-  P('reel-reveal', reel('reel-reveal')),
-
-  // ── Block 2 · Espresso (hero: crema-double) ──
-  P('v2-crema-polaroid', pol1('crema-double', { ground: 'gold', cap: 'Espresso · 1.80€', rot: 3 }),
-    'Espresso 1.80€, με το δικό μας Blessed Espresso Blend. Από τις 06:00.', 'Espresso €1.80, made with our own Blessed Espresso Blend. From 6am.'),
-  P('v2-crema-macro', crop('crema-double-2', 1.9, '50% 62%'),
-    'Τα πρώτα δευτερόλεπτα του espresso σου. Ρόδου 68, από τις 06:00.', 'The first seconds of your espresso. Rodou 68, from 6am.'),
-  P('v2-first', series({ ground: 'cream', tag: '06:00', say: 'Μη μου<br>μιλάς πριν<br>τον <em>πρώτο.</em>', sub: 'Εμείς καταλαβαίνουμε. Από τις 06:00.' }),
-    'Μη μου μιλάς πριν τον πρώτο καφέ. Εμείς καταλαβαίνουμε, από τις 06:00.', "Don't talk to me before the first coffee. We get it, from 6am."),
-  P('v2-splash', bare('espresso-splash'),
-    'Χρειάζεσαι έναν espresso; 1.80€, κάθε μέρα από τις 06:00.', 'Need an espresso? €1.80, every day from 6am.'),
-  P('v2-crema-split', split({ id: 'crema-double', pos: '50% 40%', ground: 'gold', say: 'Σκέτος<br><em>ή με ζάχαρη;</em>', sub: 'Espresso 1.80€ · Ρόδου 68' }),
-    'Espresso: σκέτος ή με ζάχαρη; Ψήφισε στα σχόλια. 1.80€, κάθε μέρα από τις 06:00.', 'Espresso: plain or with sugar? Vote in the comments. €1.80, every day from 6am.'),
-  P('v2-zoom', reel('v2-zoom', 'library-v2-reels')),
-  P('v2-cappuccino-260', cut({ id: 'cappuccino-foam', ground: 'cream', word: '2.60€', h: 760, bottom: 1150 }),
-    `Cappuccino 2.60€, με αφρό ως πάνω. Κάθε μέρα από τις 06:00. ${TAG_US.el}`, `Cappuccino €2.60, foam to the top. Every day from 6am. ${TAG_US.en}`),
-  P('v2-crema-diptych', diptych('crema-double', { pos: '50% 50%' }, { pos: '30% 58%', zoom: 2.2 }),
-    'Λίγη υπομονή, αξίζει. Espresso 1.80€, από τις 06:00.', 'A little patience, it is worth it. Espresso €1.80, from 6am.'),
-  P('v2-review-korleone', review('Κορλεόνε Γλυνός', '«Εξαιρετικός καφές παιδιά, <em>μπράβο σας!</em>»'),
-    `"${REVIEWS[4].el}" Έγραψε ο Κορλεόνε Γλυνός στο Google Maps. Ευχαριστούμε.`, `"${REVIEWS[4].en}" From Κορλεόνε Γλυνός, via Google Maps. Thank you.`),
-
-  // ── Block 3 · Η βιτρίνα (hero: the pies) ──
-  P('v2-pies', bare('vitrine-pies'),
-    'Τυρόπιτα 1.60€, σπανακόπιτα 2.50€, λουκανικόπιτα 2.50€. Από τις 06:00, όσο κρατήσουν.',
-    'Cheese pie €1.60, spinach pie €2.50, sausage pie €2.50. From 6am, while they last.'),
-  P('v2-pie-cut', cut({ id: 'pie-plate', ground: 'gold', h: 470, bottom: 880, tape: 'ΑΠΟ ΤΙΣ 06:00', tapeTop: 960 }),
-    'Η βιτρίνα γεμίζει από τις 06:00. Για εδώ ή για τον δρόμο.', 'The counter fills up from 6am. For here or to go.'),
-  P('v2-pie-macro', bare('pie-macro'),
-    'Δεν έφαγες πρωινό. Το ξέρουμε. Ρόδου 68, από τις 06:00.', "You skipped breakfast. We know. Rodou 68, from 6am."),
-  P('v2-vitrine-menu', cut({ id: 'vitrine-peinirli', ground: 'cream', h: 440, bottom: 1150, say: 'Τι έχει<br><em>η βιτρίνα;</em>',
-    sub: rows([['Πεϊνιρλί', '2.80€'], ['Κρουασάν', '2.50€'], ['Μπουγάτσα κρέμα', '2.80€'], ['Τυρόπιτα', '1.60€']]) }),
-    'Πεϊνιρλί 2.80€, κρουασάν 2.50€, μπουγάτσα κρέμα 2.80€, τυρόπιτα 1.60€. Εσύ τι παίρνεις;',
-    'Peinirli €2.80, croissant €2.50, cream bougatsa €2.80, cheese pie €1.60. What are you having?'),
-  P('reel-vitrine', reel('reel-vitrine')),
-  P('v2-vitrine-polaroids', pol2({ id: 'vitrine-window', pos: '50% 50%' }, { id: 'vitrine-window', pos: '50% 62%', zoom: 2, cap: 'από τις 06:00' }, { ground: 'gold' }),
-    'Ρίξε μια ματιά στη βιτρίνα και έλα να διαλέξεις. Ρόδου 68, από τις 06:00.', 'Take a look at the counter and come pick. Rodou 68, from 6am.'),
-  P('v2-sesame', bare('bread-sesame'),
-    'Καφές και κάτι αλμυρό. Το πρωινό, λυμένο, από τις 06:00.', 'Coffee and something savoury. Breakfast, sorted, from 6am.'),
-  P('v2-breakfast', series({ ground: 'cream', tag: '06:00', say: 'Μπουγάτσα<br>και freddo.<br><em>Πρωινό.</em>', extra: rows([['Μπουγάτσα κρέμα', '2.80€'], ...COFFEE]) }),
-    'Μπουγάτσα κρέμα 2.80€, espresso 1.80€, freddo espresso 2.30€, cappuccino 2.60€, freddo cappuccino 2.60€. Από τις 06:00.',
-    'Cream bougatsa €2.80, espresso €1.80, freddo espresso €2.30, cappuccino €2.60, freddo cappuccino €2.60. From 6am.'),
-  P('v2-search-breakfast', search('vitrine-tall', 'πρωινό Κάτω Πατήσια', '50% 40%'),
-    'Ψάχνεις πρωινό στα Κάτω Πατήσια; Ρόδου 68, από τις 06:00.', 'Looking for breakfast in Kato Patisia? Rodou 68, from 6am.'),
-
-  // ── Block 4 · Το μαγαζί (hero: storefront-leaves) ──
-  P('v2-shop-polaroid', pol1('storefront-leaves', { ground: 'cream', wideH: 545, pos: '50% 50%', cap: 'Ρόδου 68 · Κάτω Πατήσια', rot: -2 }),
-    'Ρόδου 68, Κάτω Πατήσια. Ανοιχτά κάθε μέρα 06:00 – 22:00.', 'Rodou 68, Kato Patisia. Open every day 06:00 – 22:00.'),
-  P('v2-inside', bare('interior-wide'),
-    'Κάτσε λίγο. Τα mail μπορούν να περιμένουν. Ρόδου 68, κάθε μέρα 06:00 – 22:00.', 'Sit for a bit. The emails can wait. Rodou 68, every day 06:00 – 22:00.'),
-  P('v2-review-chris', review('Blackoni Chris', '«Το μοναδικό μαγαζί που είδα στο ντελίβερι να σου στέλνουν <em>ποτηράκι με πάγο.</em>»'),
-    `"${REVIEWS[2].el}" Έγραψε ο Blackoni Chris στο Google Maps. Ευχαριστούμε.`, `"${REVIEWS[2].en}" From Blackoni Chris, via Google Maps. Thank you.`),
-  P('v2-corner', bare('corner-wide'),
-    'Στη γωνία, από το 2024. Ρόδου 68, Κάτω Πατήσια.', 'On the corner since 2024. Rodou 68, Kato Patisia.'),
-  P('v2-inside-split', split({ id: 'interior', pos: '50% 60%', ground: 'gold', say: 'Κάτσε<br><em>λίγο.</em>', sub: 'Κάθε μέρα 06:00 – 22:00' }),
-    'Μέσα ή έξω, κάτσε λίγο. Κάθε μέρα 06:00 – 22:00, Ρόδου 68.', 'Inside or out, sit for a bit. Every day 06:00 – 22:00, Rodou 68.'),
-  P('reel-shop', reel('reel-shop')),
-  P('v2-address', cut({ id: 'cup-counter-2', ground: 'cream', word: 'Ρόδου 68', wordSize: 200, wordTop: 210, h: 700, bottom: 1150 }),
-    `Ρόδου 68, Κάτω Πατήσια. Σε περιμένουμε κάθε μέρα 06:00 – 22:00. ${TAG_US.el}`, `Rodou 68, Kato Patisia. Every day 06:00 – 22:00. ${TAG_US.en}`),
-  P('v2-hours', series({ ground: 'black', tag: 'Ωράριο', say: '06:00 –<br>22:00.<br><em>Κάθε μέρα.</em>', sub: 'Ναι, και Κυριακή.' }),
-    'Είμαστε εδώ από τις 6 το πρωί ως τις 10 το βράδυ, κάθε μέρα. Και Κυριακή.', 'We open at 6am and close at 10pm, every day. Sundays too.'),
-  P('v2-shop-two', pol2({ id: 'interior', pos: '50% 50%' }, { id: 'interior', pos: '62% 58%', zoom: 2.2, cap: '06:00 – 22:00' }, { ground: 'gold' }),
-    'Ένα τραπέζι σε περιμένει. Ρόδου 68, κάθε μέρα 06:00 – 22:00.', 'A table is waiting for you. Rodou 68, every day 06:00 – 22:00.'),
-
-  // ── Block 5 · Cappuccino (hero: milk-steam / cappuccino-foam) ──
-  P('v2-milk', bare('milk-steam'),
-    'Cappuccino latte 2.60€. Ζεστό, από τις 06:00.', 'Cappuccino latte €2.60. Hot, from 6am.'),
-  P('v2-sunday', series({ ground: 'cream', tag: '06:00', say: 'Κυριακή;<br><em>Ανοιχτά.</em>', sub: 'Κάθε μέρα 06:00 – 22:00. Ναι, κάθε μέρα.' }),
-    'Κυριακή; Ανοιχτά. Κάθε μέρα 06:00 – 22:00, Ρόδου 68.', 'Sunday? Open. Every day 06:00 – 22:00, Rodou 68.'),
-  P('v2-foam-macro', crop('foam-macro', 1.5, '45% 50%'),
-    'Η ζωή είναι μικρή για κακό cappuccino. 2.60€, κάθε μέρα από τις 06:00.', 'Life is too short for a bad cappuccino. €2.60, every day from 6am.'),
-  P('v2-cappuccino-tape', cut({ id: 'cappuccino-foam', ground: 'gold', h: 900, bottom: 1150, rot: -4, tape: 'CAPPUCCINO 2.60€', tapeTop: 640, tapeRot: 7 }),
-    'Cappuccino 2.60€, ζεστός ή freddo. Κάθε μέρα από τις 06:00.', 'Cappuccino €2.60, hot or freddo. Every day from 6am.'),
-  P('reel-drop', reel('reel-drop')),
-  P('v2-milk-polaroids', pol2({ id: 'milk-close', pos: '50% 50%' }, { id: 'milk-steam', pos: '50% 50%', cap: 'cappuccino · 2.60€' }, { ground: 'cream' }),
-    'Γάλα, αφρός, cappuccino. 2.60€, κάθε μέρα από τις 06:00.', 'Milk, foam, cappuccino. €2.60, every day from 6am.'),
-  P('v2-cup-street', bare('cup-street'),
-    'Ένας για τον δρόμο. Ρόδου 68, κάθε μέρα από τις 06:00.', 'One for the road. Rodou 68, every day from 6am.'),
-  P('v2-foam-split', split({ id: 'foam-macro', pos: '50% 50%', ground: 'gold', say: 'Ζεστό<br><em>ή freddo;</em>', list: COFFEE }),
-    'Ζεστό ή freddo; Espresso 1.80€, freddo espresso 2.30€, cappuccino 2.60€, freddo cappuccino 2.60€.',
-    'Hot or freddo? Espresso €1.80, freddo espresso €2.30, cappuccino €2.60, freddo cappuccino €2.60.'),
-  P('reel-hours', reel('reel-hours')),
-  // ── Block 6 · Πίσω από τον πάγκο (hero: staff-profile) ──
-  P('v2-team-polaroid', pol1('staff-profile', { ground: 'cream', cap: 'πίσω από τον πάγκο', rot: 2 }),
-    'Πίσω από τον πάγκο, από τον πρώτο espresso ως το τελευταίο ποτήρι. Κάθε μέρα 06:00 – 22:00.',
-    'Behind the counter, from the first espresso to the last cup. Every day 06:00 – 22:00.'),
-  P('v2-team-back', bare('staff-back'),
-    'Ο καφές σου έρχεται. Ρόδου 68, από τις 06:00.', 'Your coffee is on its way. Rodou 68, from 6am.'),
-  P('v2-review-ninaki', review('Ninaki Euangelou', '«Τα παιδιά είναι <em>καταπληκτικά.</em>»'),
-    `"${REVIEWS[1].el}" Έγραψε η Ninaki Euangelou στο Google Maps. Ευχαριστούμε.`, `"${REVIEWS[1].en}" From Ninaki Euangelou, via Google Maps. Thank you.`),
-  P('reel-team', reel('reel-team')),
-  P('v2-team-split', split({ id: 'staff-cup', pos: '50% 35%', ground: 'gold', say: 'Τι θα<br><em>πάρεις;</em>', sub: 'Πες μας στα σχόλια.' }),
-    'Τι θα πάρεις σήμερα; Πες μας στα σχόλια.', 'What are you having today? Tell us in the comments.'),
-  P('v2-phone', bare('staff-jacket'),
-    'Για παραγγελίες: 211 218 1815. Ρόδου 68, κάθε μέρα 06:00 – 22:00.', 'Orders: 211 218 1815. Rodou 68, every day 06:00 – 22:00.'),
-  P('v2-late', series({ ground: 'cream', tag: '22:00', say: 'Άργησες;<br>Είμαστε εδώ<br>ως τις <em>22:00.</em>', sub: 'Για τον δεύτερο. Ή τον τρίτο.' }),
-    'Άργησες; Είμαστε εδώ ως τις 22:00. Για τον δεύτερο, ή τον τρίτο.', "Running late? We're here until 10pm. For the second one, or the third."),
-  P('v2-pour-wide', bare('espresso-logo-cup-wide'),
-    'Ένα cappuccino; Έρχεται. 2.60€, κάθε μέρα από τις 06:00.', 'A cappuccino? Coming up. €2.60, every day from 6am.'),
-  P('v2-classics', cut({ id: 'cup-counter-2', ground: 'gold', h: 560, bottom: 1150, say: 'Οι <em>κλασικοί.</em>',
-    sub: rows([['Ελληνικός', '1.80€'], ['Φίλτρου', '2€'], ['NES', '1.80€'], ['Frappe', '1.80€'], ['Americano', '2€']]) }),
-    'Ελληνικός 1.80€, φίλτρου 2€, νες 1.80€, frappe 1.80€, americano 2€. Οι κλασικοί.', 'Greek coffee €1.80, filter €2, NES €1.80, frappe €1.80, americano €2. The classics.'),
-
-  // ── Block 7 · Blessed Espresso Blend (hero: the beans) ──
-  P('v2-beans-pour', bare('beans-pour'),
-    'Blessed Espresso Blend: 100% Arabica από πέντε χώρες. Στα Πατήσια και στο Καματερό.', 'Blessed Espresso Blend: 100% Arabica from five countries. At Patisia and Kamatero.'),
-  P('v2-blend-notes', notes({ ground: 'cream' }),
-    'Βερίκοκο, μαύρο φραγκοστάφυλο, βανίλια, μέλι: οι νότες του Blessed Espresso Blend. 100% Arabica.',
-    'Apricot, black currant, vanilla, honey: the notes of the Blessed Espresso Blend. 100% Arabica.'),
-  P('v2-beans-macro', crop('beans-macro', 1.5, '50% 50%'),
-    'Πριν γίνει η καλημέρα σου. Blessed Espresso Blend, 100% Arabica.', 'Before it becomes your good morning. Blessed Espresso Blend, 100% Arabica.'),
-  P('v2-beans-polaroids', pol2({ id: 'beans-hopper', pos: '50% 50%' }, { id: 'grinder-fill', pos: '50% 40%', cap: 'φρέσκο άλεσμα' }, { ground: 'gold' }),
-    'Αλέθουμε για κάθε καφέ. Blessed Espresso Blend, από τις 06:00.', 'Ground fresh for every coffee. Blessed Espresso Blend, from 6am.'),
-  P('reel-panels', reel('reel-panels')),
-  P('v2-origins', cut({ cup: 'blend-front', ground: 'cream', h: 740, bottom: 1150, tape: 'ΒΡΑΖΙΛΙΑ · ΓΟΥΑΤΕΜΑΛΑ · ΚΟΣΤΑ ΡΙΚΑ · ΚΟΛΟΜΒΙΑ · ΑΙΘΙΟΠΙΑ', tapeTop: 250, tapeRot: -4 }),
-    `Πέντε προελεύσεις, ένα χαρμάνι: ${BLEND.origins.el.join(', ')}. Blessed Espresso Blend, 100% Arabica.`,
-    `Five origins, one blend: ${BLEND.origins.en.join(', ')}. Blessed Espresso Blend, 100% Arabica.`),
-  P('v2-drip', bare('drip-close'),
-    'Μέχρι την τελευταία σταγόνα. Espresso 1.80€.', 'To the last drop. Espresso €1.80.'),
-  P('v2-lastdrop-split', split({ id: 'last-drop', pos: '50% 45%', ground: 'cream', say: 'Δεύτερος<br><em>καφές;</em>', sub: 'Ως τις 22:00, κάθε μέρα.' }),
-    'Δεύτερος καφές; Είμαστε εδώ ως τις 22:00, κάθε μέρα.', "Second coffee? We're here until 10pm, every day."),
-  P('v2-grinder', bare('grinder-fill'),
-    'Εμείς ξεκινάμε πριν από σένα. Από τις 06:00.', 'We start before you do. From 6am.'),
-
-  // ── Block 8 · Μεσημέρι (hero: snack-plate) ──
-  P('v2-sandwich-cut', cut({ id: 'snack-plate', ground: 'gold', h: 640, bottom: 1060, rot: -3, tape: 'SANDWICHES ΑΠΟ 2.60€', tapeTop: 300, tapeRot: -5 }),
-    'Sandwiches από 2.60€, για το μεσημέρι. Μόνο στη Ρόδου 68.', 'Sandwiches from €2.60, for lunch. At Rodou 68.'),
-  P('v2-snack-cup', bare('snack-cup'),
-    `Καφές και sandwich, για το μεσημέρι. Ρόδου 68. ${TAG_US.el}`, `Coffee and a sandwich, for lunch. Rodou 68. ${TAG_US.en}`),
-  P('v2-sesame-polaroid', pol1('pastry-sesame', { ground: 'cream', cap: 'η βιτρίνα · από τις 06:00', rot: -2 }),
-    'Κάτι για τη λιγούρα. Η βιτρίνα γεμίζει από τις 06:00.', 'Something for the craving. The counter fills up from 6am.'),
+  // ── Christmas (cover and slides in the winter frame, no holiday hours: not confirmed) ──
+  ...C('v3-christmas', ['storefront-glass'], 'Καλές γιορτές από όλους μας στη Ρόδου 68. Ευχαριστούμε που είστε εδώ κάθε μέρα, για τον πρώτο καφέ και για τον τελευταίο.',
+    'Happy holidays from all of us at Rodou 68. Thank you for being here every day, for the first coffee and the last one.', { fest: 'Καλές γιορτές', cap: 'Ρόδου 68' }),
+  // ── From January ──
+  // Order (2026-12-10): shots and lines already near the top of the live grid (cup, Faith, beans, drip, Martha,
+  // peinirli) come last; a cream print about every third post.
+  ...C('v3-morning', ['cup-street'], 'Η μέρα στη Ρόδου 68 ξεκινάει στις 06:00: ο πρώτος espresso, οι πίτες στη βιτρίνα, ένας καφές για τον δρόμο. Σύρε.',
+    'The day at Rodou 68 starts at 6am: the first espresso, pies in the counter, a coffee for the road. Swipe.'),
+  P('v3-team', bare('staff-profile'), 'Από τις 06:00 ως τις 22:00, κάθε μέρα, η ομάδα μας είναι εδώ. Ευχαριστούμε όσους περνάτε να πείτε καλημέρα.',
+    'From 6am to 10pm, every day, our team is here. Thank you to everyone who stops by to say good morning.'),
+  P('v3-splash', bare('espresso-splash'), 'Espresso 1.80€ με το Blessed Espresso Blend. Κάθε μέρα από τις 06:00.', 'Espresso €1.80 with the Blessed Espresso Blend. Every day from 6am.'),
+  P('v3-corner', bare('corner-wide', { cap: 'Η γωνία μας.', rot: 1.5 }), 'Στη γωνία της Ρόδου 68, στα Κάτω Πατήσια. Σε περιμένουμε.', 'On the corner of Rodou 68, Kato Patisia. See you there.'),
+  P('v3-review-ninaki', quote('staff-back', 'Ninaki Euangelou', '«Τα παιδιά είναι <em>καταπληκτικά.</em>»'),
+    `"${REVIEWS[1].el}" Η Ninaki Euangelou στο Google Maps. Ευχαριστούμε πολύ.`, `"${REVIEWS[1].en}" Ninaki Euangelou, on Google Maps. Thank you so much.`),
+  P('v3-inside', bare('interior'), 'Τραπέζια μέσα και έξω, κάθε μέρα 06:00 – 22:00. Ρόδου 68, Κάτω Πατήσια.', 'Tables inside and out, every day 06:00 – 22:00. Rodou 68, Kato Patisia.'),
   P('reel-day', reel('reel-day')),
-  P('v2-savory-split', split({ id: 'vitrine-tall', pos: '50% 50%', ground: 'gold', say: 'Αλμυρό;',
-    list: [['Τυρόπιτα Κουρού', '1.90€'], ['Ζαμπονοτυρόπιτα', '2.90€'], ['Λουκανικόπιτα', '2.50€'], ['Σπανακόπιτα με τυρί', '2.50€']] }),
-    'Τυρόπιτα κουρού 1.90€, ζαμπονοτυρόπιτα 2.90€, λουκανικόπιτα 2.50€, σπανακόπιτα με τυρί 2.50€.',
-    'Kourou cheese pie €1.90, ham and cheese pie €2.90, sausage pie €2.50, spinach and cheese pie €2.50.'),
-  P('v2-sesame-macro', crop('pastry-sesame', 1.6, '50% 55%'),
-    'Πείνασες; Ρόδου 68, από τις 06:00.', 'Hungry? Rodou 68, from 6am.'),
-  P('v2-sweets', series({ ground: 'cream', tag: 'Στο μενού', say: 'Γλυκό;<br><em>Ναι.</em>', extra: rows([['Cheesecake', '2.90€'], ['Banoffee', '2.90€'], ['Προφιτερόλ', '2.90€'], ['Sweet Dubai', '3.20€'], ['Black Forest', '3.20€']]) }),
-    'Cheesecake 2.90€, banoffee 2.90€, προφιτερόλ 2.90€, Sweet Dubai 3.20€, Black Forest 3.20€.',
-    'Cheesecake €2.90, banoffee €2.90, profiterole €2.90, Sweet Dubai €3.20, Black Forest €3.20.'),
-  P('v2-delivery', { ...series({ ground: 'black', tag: 'Delivery', say: 'Βαριέσαι<br>να κατέβεις;<br><em>Ερχόμαστε.</em>',
-    extra: `<div class="partners"><span><img src="${asset('efood-logo.webp')}"></span><span><img src="${asset('wolt-logo.webp')}"></span><span><img src="${asset('box-logo.png')}"></span></div>` }) },
-    'Βαριέσαι να κατέβεις; Ερχόμαστε εμείς. e-food, Wolt και Box.', "Can't be bothered to come down? We'll come to you. e-food, Wolt and Box."),
-  P('v2-snack-polaroids', pol2({ id: 'snack-plate-2', pos: '50% 50%' }, { id: 'snack-plate-2', pos: '30% 55%', zoom: 1.9, cap: 'για το μεσημέρι' }, { ground: 'gold' }),
-    'Για το μεσημέρι: sandwiches από 2.60€. Ρόδου 68.', 'For lunch: sandwiches from €2.60. Rodou 68.'),
-
-  // ── Block 9 · Για δυο (hero: cup-pair) ──
-  P('v2-shutter', bare('shutter-christ-2', { keep: 0.76 }),
-    'Αν βλέπεις το ρολό, είναι πριν τις 06:00 ή μετά τις 22:00. Όλες τις άλλες ώρες, ελάτε μέσα.',
-    'If you can see the shutter, it is before 06:00 or after 22:00. Any other time, come on in.'),
-  P('v2-pair-cut', cut({ id: 'cup-pair', ground: 'cream', h: 600, bottom: 1130, say: 'Κερνάς<br><em>ή κερνάω;</em>' }),
-    'Κερνάς ή κερνάω; Ρόδου 68, κάθε μέρα από τις 06:00.', 'Your round or mine? Rodou 68, every day from 6am.'),
-  P('reel-faith', reel('reel-faith')),
-  P('v2-street-polaroid', pol1('cup-street-left', { ground: 'gold', pos: '50% 30%', cap: '@blessedcoffee2024', rot: 3 }),
-    'Το ποτήρι στη γειτονιά. Τράβα κι εσύ το δικό σου και κάνε tag @blessedcoffee2024.', 'The cup around the neighbourhood. Snap yours and tag @blessedcoffee2024.'),
-  P('v2-pair', bare('cup-pair'),
-    'Κερνάς ή κερνάω; Κάνε tag αυτόν που σου χρωστάει καφέ.', 'Your round or mine? Tag the one who owes you a coffee.'),
-  P('v2-slogan', cut({ id: 'cup-black', ground: 'cream', h: 640, bottom: 1150, say: 'Γεύση απ\' τον<br><em>παράδεισο.</em>' }),
-    'Γεύση απ\' τον παράδεισο, σε κάθε ποτήρι. Το γράφει και το ποτήρι.', 'A taste of heaven in every cup. It says so on the cup.'),
-  P('v2-polaroids', reel('v2-polaroids', 'library-v2-reels')),
-  P('v2-pair-split', split({ id: 'cup-pair', pos: '50% 45%', ground: 'gold', say: 'Έρχεσαι<br><em>με παρέα;</em>', sub: 'Ρόδου 68 · 06:00 – 22:00' }),
-    'Έρχεσαι με παρέα; Ρόδου 68, κάθε μέρα 06:00 – 22:00.', 'Coming with friends? Rodou 68, every day 06:00 – 22:00.'),
-  P('v2-faith', bare('shutter-faith'),
-    'Faith over fear. Το ρολό μας, Ρόδου 68.', 'Faith over fear. Our shutter, Rodou 68.'),
-
-  // ── Block 10 · Already posted from v1 (Dec 2026), new treatments, last on purpose ──
-  P('v2-early', series({ ground: 'gold', tag: '06:00', say: 'Πρώτα<br>ο καφές.<br><em>Μετά όλα<br>τα άλλα.</em>', sub: 'Ανοιχτά κάθε μέρα από τις 06:00.' }),
-    `Πρώτα ο καφές, μετά όλα τα άλλα. Ανοιχτά κάθε μέρα από τις 06:00, Ρόδου 68. ${TAG_US.el}`, `Coffee first, everything else after. Open every day from 6am, Rodou 68. ${TAG_US.en}`),
-  P('v2-storefront', bare('storefront-day', { keep: 0.62 }),
-    'Εδώ ξεκινάει η μέρα. Ρόδου 68, Κάτω Πατήσια, κάθε μέρα από τις 06:00.', 'This is where the day starts. Rodou 68, Kato Patisia, every day from 6am.'),
-  P('v2-slogan-tape', cut({ id: 'cup-black', ground: 'cream', h: 860, bottom: 1150, rot: 3, tape: 'A TASTE OF HEAVEN IN EVERY CUP', tapeTop: 560, tapeRot: -7 }),
-    `Ένας καφές για τον δρόμο; Ρόδου 68, κάθε μέρα από τις 06:00. ${TAG_US.el}`, `A coffee for the road? Rodou 68, every day from 6am. ${TAG_US.en}`),
-  P('v2-team-machine', bare('staff-machine'),
-    'Από τις 06:00 πίσω από τη μηχανή. Ρόδου 68.', 'At the machine from 6am. Rodou 68.'),
-  P('v2-review-martha', review('Martha Grigoriou', '«Ωραίος καφές και κάτι για τη λιγούρα, είναι <em>ό,τι πρέπει.</em>»'),
-    `"${REVIEWS[0].el}" Έγραψε η Martha Grigoriou στο Google Maps.`, `"${REVIEWS[0].en}" From Martha Grigoriou, via Google Maps.`),
-  P('v2-peinirli', bare('vitrine-peinirli'),
-    'Πεϊνιρλί 2.80€, ζεστό στη βιτρίνα από τις 06:00.', 'Peinirli €2.80, warm in the counter from 6am.'),
-  P('v2-bean-carousel-1', pol1('beans-pour', { ground: 'gold', cap: 'σύρε →' }),
-    'Πώς γίνεται ο καφές σου: κόκκος, άλεσμα, espresso, γάλα. Σύρε. Ρόδου 68, από τις 06:00.',
-    'How your coffee is made: beans, grind, espresso, milk. Swipe. Rodou 68, from 6am.', { carousel: 'v2-bean-carousel' }),
-  P('reel-bean-to-cup', reel('reel-bean-to-cup')),
-  P('v2-blend-carousel-1', cut({ cup: 'blend-front', ground: 'gold', word: '100%<br>Arabica', wordSize: 170, wordTop: 190, h: 660, bottom: 1150 }),
-    'Blessed Espresso Blend, το δικό μας χαρμάνι: 100% Arabica, νότες από βερίκοκο, μαύρο φραγκοστάφυλο, βανίλια και μέλι. Σύρε. Στα Πατήσια και στο Καματερό.',
-    'Blessed Espresso Blend, our own blend: 100% Arabica, notes of apricot, black currant, vanilla and honey. Swipe. At Patisia and Kamatero.',
-    { carousel: 'v2-blend-carousel' }),
+  ...C('v3-people', ['staff-cup'], 'Αυτοί που σου φτιάχνουν τον καφέ κάθε πρωί. Σύρε και πες τους καλημέρα την επόμενη φορά.',
+    'The people who make your coffee every morning. Swipe, and say good morning to them next time.', { print: true, cap: 'Η ομάδα μας.', rot: 1.5 }),
+  P('v3-milk', bare('milk-steam'), 'Cappuccino 2.60€, ζεστό ή freddo. Κάθε μέρα από τις 06:00, Ρόδου 68.', 'Cappuccino €2.60, hot or freddo. Every day from 6am, Rodou 68.'),
+  P('v3-sign', bare('sign-round'), 'Blessed, από το 2024 στη Ρόδου 68. Ευχαριστούμε τη γειτονιά που μας έκανε στέκι της.',
+    'Blessed, at Rodou 68 since 2024. Thank you to the neighbourhood for making us a regular stop.'),
+  ...C('v3-space', ['interior-wide'], 'Ο χώρος μας στη Ρόδου 68: για έναν καφέ στα γρήγορα ή για λίγη ώρα παραπάνω. Σύρε.',
+    'Our place at Rodou 68: for a quick coffee or for a little longer. Swipe.', { cap: 'Για λίγη ώρα παραπάνω.' }),
+  P('v3-menu', series({ ground: 'black', tag: 'Στο μενού', say: 'Espresso.<br><em>1.80€.</em>', extra: rows(COFFEE.slice(1)) }),
+    'Espresso 1.80€, freddo espresso 2.30€, cappuccino 2.60€, freddo cappuccino 2.60€. Κάθε μέρα από τις 06:00.',
+    'Espresso €1.80, freddo espresso €2.30, cappuccino €2.60, freddo cappuccino €2.60. Every day from 6am.'),
+  P('v3-review-mourati', quote('crema-double', 'Mourati', '«Απ\' τους καλύτερους καφέδες που έχω <em>δοκιμάσει.</em>»'),
+    `"${REVIEWS[3].el}" Mourati, στο Google Maps. Ευχαριστούμε.`, `"${REVIEWS[3].en}" Mourati, on Google Maps. Thank you.`),
+  P('v3-snack', bare('snack-cup'), 'Sandwiches από 2.60€, για το μεσημέρι ή για τον δρόμο. Ρόδου 68.', 'Sandwiches from €2.60, for lunch or for the road. Rodou 68.'),
+  P('v3-christ', bare('shutter-christ', { cap: 'Πριν τις 06:00.', rot: 1.5 }), 'Ρόδου 68, Κάτω Πατήσια. Έτσι μας βρίσκεις πριν τις 06:00.', 'Rodou 68, Kato Patisia. How you find us before 6am.'),
+  P('reel-team', reel('reel-team')),
+  P('v3-cappuccino', bare('cappuccino-foam'), `Ο cappuccino σου, όπως τον θες. ${TAG_US.el}`, `Your cappuccino, the way you like it. ${TAG_US.en}`),
+  ...C('v3-vitrine', ['vitrine-window'], 'Η βιτρίνα γεμίζει από νωρίς: τυρόπιτα 1.60€, σπανακόπιτα 2.50€, κρουασάν 2.50€, πεϊνιρλί 2.80€, μπουγάτσα κρέμα 2.80€. Όσο κρατήσουν.',
+    'The counter fills up early: cheese pie €1.60, spinach pie €2.50, croissant €2.50, peinirli €2.80, cream bougatsa €2.80. While they last.'),
+  P('v3-cup', bare('cup-counter'), `Για εδώ ή για τον δρόμο, ο καφές σου είναι έτοιμος από τις 06:00. ${TAG_US.el}`, `For here or to go, your coffee is ready from 6am. ${TAG_US.en}`),
+  P('v3-review-korleone', quote('drip-close', 'Κορλεόνε Γλυνός', '«Εξαιρετικός καφές παιδιά, <em>μπράβο σας!</em>»', { pos: '50% 100%' }),
+    `"${REVIEWS[4].el}" Ο Κορλεόνε Γλυνός στο Google Maps. Ευχαριστούμε.`, `"${REVIEWS[4].en}" Κορλεόνε Γλυνός, on Google Maps. Thank you.`),
+  P('v3-storefront', bare('storefront-leaves-2'), 'Ρόδου 68. Περάστε να σας γνωρίσουμε.', 'Rodou 68. Come in and say hello.'),
+  P('v3-faith', bare('shutter-faith'), 'Faith over fear. Το ρολό μας, λίγο πριν ανοίξουμε. Ρόδου 68, Κάτω Πατήσια.', 'Faith over fear. Our shutter, just before we open. Rodou 68, Kato Patisia.'),
+  ...C('v3-cups', ['cup-black'], 'Πάρε και έναν για κάποιον που αγαπάς. Ρόδου 68, από τις 06:00. Σύρε.', 'Get one for someone you love, too. Rodou 68, from 6am. Swipe.'),
+  P('v3-last-drop', bare('last-drop', { pos: '50% 100%' }), 'Δεύτερος καφές; Είμαστε ανοιχτά ως τις 22:00, κάθε μέρα.', 'Second coffee? We are open until 10pm, every day.'),
+  P('v3-review-martha', quote('vitrine-tall', 'Martha Grigoriou', '«Ωραίος καφές και κάτι για τη λιγούρα, είναι <em>ό,τι πρέπει.</em>»'),
+    `"${REVIEWS[0].el}" Η Martha Grigoriou στο Google Maps. Ευχαριστούμε.`, `"${REVIEWS[0].en}" Martha Grigoriou, on Google Maps. Thank you.`),
+  P('v3-beans', bare('beans-pile'), 'Blessed Espresso Blend, το δικό μας χαρμάνι: 100% Arabica από πέντε χώρες. Στα Πατήσια και στο Καματερό.',
+    'Blessed Espresso Blend, our own blend: 100% Arabica from five countries. In Patisia and Kamatero.'),
 ];
 
 // Carousel slides after the cover (no caption: the cover carries it). Not grid tiles.
+const SL = (id, shots, o = {}) => shots.map((s, k) => P(`${id}-${k + 2}`, bare(s, o)));
 const SLIDES = [
-  P('v2-bean-carousel-2', crop('beans-macro', 1.3, '50% 50%')),
-  P('v2-bean-carousel-3', bare('grinder-fill')),
-  P('v2-bean-carousel-4', crop('crema-double-2', 1.4, '50% 55%')),
-  P('v2-bean-carousel-5', bare('milk-close')),
-  P('v2-bean-carousel-6', cut({ id: 'cappuccino-foam', ground: 'cream', h: 620, bottom: 1150, say: 'Ο <em>δικός σου.</em>', sub: rows(COFFEE) })),
-  P('v2-blend-carousel-2', notes({ ground: 'cream' })),
-  P('v2-blend-carousel-3', pol2({ id: 'beans-hopper', pos: '50% 50%' }, { id: 'beans-macro', pos: '50% 50%', zoom: 1.6, cap: '100% Arabica' }, { ground: 'gold' })),
+  ...SL('v3-christmas', ['interior', 'cappuccino-foam', 'pastry-sesame', 'cup-street-left'], { fest: true }),
+  ...SL('v3-morning', ['staff-machine', 'milk-close', 'vitrine-pies', 'storefront-day']),
+  ...SL('v3-vitrine', ['vitrine-pies', 'pie-macro', 'bread-sesame', 'vitrine-peinirli']),
+  ...SL('v3-people', ['apron-cup', 'staff-wide']),
+  ...SL('v3-space', ['slat-wall', 'coffee-guide', 'sign-spirits']),
+  ...SL('v3-cups', ['cup-pair', 'cup-counter-2', 'cup-street-left']),
 ];
 
 // Kamatero: its own account, its own block. Coffee only (its food differs and isn't known yet), no shot that
@@ -465,22 +338,19 @@ const GREETINGS = [
 ];
 
 // ─── CHECKS ──────────────────────────────────────────────────────────────────
-function check(list, name) {
+function check(list, name, slides = []) {
   const bad = [];
-  list.forEach((p, i) => {
-    if ((i % 2 === 0) !== (p.tone === 'D')) bad.push(`${name} #${i + 1} ${p.id} is ${p.tone}, wants ${i % 2 ? 'L' : 'D'}`);
-    const prev = list.slice(Math.max(0, i - 2), i).flatMap((q) => q.photos);
-    p.photos.forEach((ph) => prev.includes(ph) && bad.push(`${name} #${i + 1} ${p.id}: ${ph} within 2 posts`));
-    if (p.reel && list.slice(Math.max(0, i - 2), i).some((q) => q.reel)) bad.push(`${name} #${i + 1} ${p.id}: reels closer than 3`);
-  });
-  if (new Set(list.map((p) => p.id)).size !== list.length) bad.push(`${name}: duplicate ids`);
+  list.forEach((p, i) => { if (p.reel && list.slice(Math.max(0, i - 2), i).some((q) => q.reel)) bad.push(`${name} #${i + 1} ${p.id}: reels closer than 3`); });
+  if (new Set([...list, ...slides].map((p) => p.id)).size !== list.length + slides.length) bad.push(`${name}: duplicate ids`);
   const uses = {};
-  list.forEach((p) => p.photos.forEach((ph) => (uses[ph] = (uses[ph] || 0) + 1)));
+  [...list, ...slides].forEach((p) => p.photos.forEach((ph) => (uses[ph] = (uses[ph] || 0) + 1)));
+  for (const [ph, n] of Object.entries(uses)) if (n > 2) bad.push(`${name}: ${ph} used ${n} times`);
   return { bad, uses };
 }
-const c1 = check(POSTS, 'feed'), c2 = check(KAMATERO, 'kamatero');
+const c1 = check(POSTS, 'feed', SLIDES), c2 = check(KAMATERO, 'kamatero');
 for (const b of [...c1.bad, ...c2.bad]) console.error('PLAN', b);
-const BANNED = ['dolce-bags', 'dolce-hand', 'grinder-pour', 'staff-smile', 'staff-apron'];
+// grinder-pour: old supplier's bag; espresso-logo-cup-wide: blur seams; beans-hopper: scratched (scan, 2026-12-10).
+const BANNED = ['dolce-bags', 'dolce-hand', 'grinder-pour', 'staff-smile', 'staff-apron', 'espresso-logo-cup-wide', 'beans-hopper'];
 for (const p of [...POSTS, ...SLIDES, ...KAMATERO, ...GREETINGS]) for (const ph of p.photos || []) if (BANNED.includes(ph)) throw new Error(`${p.id} uses banned ${ph}`);
 const PATISIA_ONLY = ['storefront', 'shutter', 'interior', 'corner', 'sign-', 'staff-', 'apron', 'cappuccino-foam', 'espresso-logo', 'cup-street', 'snack', 'vitrine', 'pie', 'pastry', 'bread'];
 for (const p of KAMATERO) for (const ph of p.photos) if (PATISIA_ONLY.some((s) => ph.startsWith(s))) throw new Error(`kamatero ${p.id} shows Patisia: ${ph}`);
