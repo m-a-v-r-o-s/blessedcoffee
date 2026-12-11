@@ -1,13 +1,17 @@
 ---
 import { T } from '../i18n.js';
+import { dayText } from '../data/site.js';
 const { shop, lang } = Astro.props;
 const t = T[lang];
 const h = shop.hours;
+// Before the opening day the pill says when we open (shop.js keeps it true after the build date).
+const soonText = shop.opening && `${t.openingOn} ${dayText(shop.opening, lang)}`;
+const soon = shop.opening && new Date().toISOString().slice(0, 10) < shop.opening;
 ---
 {h ? (
-  <span class="pill" data-opens={h.opens} data-closes={h.closes}
+  <span class="pill" data-opens={h.opens} data-closes={h.closes} data-from={shop.opening} data-soon-text={soonText} data-state={soon ? 'soon' : undefined}
     data-open-text={`${t.openNow} · ${t.until} ${h.closes}`} data-closed-text={`${t.closedNow} · ${t.opensAt} ${h.opens}`}>
-    {t.everyDay} {h.opens} – {h.closes}
+    {soon ? soonText : `${t.everyDay} ${h.opens} – ${h.closes}`}
   </span>
 ) : (
   <span class="pill">{t.hoursSoon}</span>

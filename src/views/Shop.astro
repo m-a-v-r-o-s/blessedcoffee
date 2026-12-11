@@ -10,16 +10,16 @@ import { graph } from '../data/schema.js';
 import apron_cup from '../../social/photos/shoot/apron-cup.jpg';
 import corner_wide from '../../social/photos/shoot/corner-wide.jpg';
 import crema_double from '../../social/photos/shoot/crema-double.jpg';
-import cup_pair from '../../social/photos/shoot/cup-pair.jpg';
-import espresso_logo_cup from '../../social/photos/shoot/espresso-logo-cup.jpg';
+import cup_black from '../../social/photos/shoot/cup-black.jpg';
+import cup_counter from '../../social/photos/shoot/cup-counter.jpg';
+import drip_close from '../../social/photos/shoot/drip-close.jpg';
+import last_drop from '../../social/photos/shoot/last-drop.jpg';
 import espresso_splash from '../../social/photos/shoot/espresso-splash.jpg';
 import foam_macro from '../../social/photos/shoot/foam-macro.jpg';
 import interior_wide from '../../social/photos/shoot/interior-wide.jpg';
 import milk_steam from '../../social/photos/shoot/milk-steam.jpg';
-import pie_plate from '../../social/photos/shoot/pie-plate.jpg';
 import shutter_faith_wide from '../../social/photos/shoot/shutter-faith-wide.jpg';
 import sign_round from '../../social/photos/shoot/sign-round.jpg';
-import cappuccino_foam from '../../social/photos/shoot/cappuccino-foam.jpg';
 import beans_pour from '../../social/photos/shoot/beans-pour.jpg';
 import staff_machine from '../../social/photos/shoot/staff-machine.jpg';
 import staff_jacket from '../../social/photos/shoot/staff-jacket.jpg';
@@ -27,11 +27,11 @@ import storefront_day from '../../social/photos/shoot/storefront-day.jpg';
 import vitrine_pies from '../../social/photos/shoot/vitrine-pies.jpg';
 import vitrine_window from '../../social/photos/shoot/vitrine-window.jpg';
 
-// Kamatero uses only shots that don't show the Patisia shop (no storefront, shutters or jackets
-// with the Rodou address). TODO: swap in real Kamatero photos when they exist.
+// Kamatero uses only shots that don't show the Patisia shop (no storefront, shutters or jackets, no cup
+// turned to the side printed with the Rodou address and phone) and no food (its food differs). TODO: swap in real Kamatero photos when they exist.
 const SETS = {
   patisia: { hero: storefront_day, card: storefront_day, gallery: [interior_wide, vitrine_window, staff_jacket, sign_round, staff_machine, vitrine_pies, corner_wide, shutter_faith_wide] },
-  kamatero: { hero: espresso_logo_cup, card: cup_pair, gallery: [crema_double, milk_steam, foam_macro, pie_plate, beans_pour, espresso_splash, apron_cup, cappuccino_foam] },
+  kamatero: { hero: cup_counter, card: cup_black, gallery: [crema_double, milk_steam, foam_macro, last_drop, beans_pour, espresso_splash, apron_cup, drip_close] },
 };
 
 const { lang, id } = Astro.props;

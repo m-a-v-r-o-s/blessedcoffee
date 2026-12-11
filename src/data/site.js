@@ -42,6 +42,7 @@ export const SHOPS = [
     postal: '134 51',
     phones: ['+302102388812'],
     hours: { opens: '06:00', closes: '22:00' },
+    opening: '2026-12-14', // opening day (Athens date): until then pills and the home hero say so, see shop.js
     geo: null,
     query: 'Κωστή Παλαμά 17Α, Καματερό 134 51',
     embed: `https://www.google.com/maps?q=${encodeURIComponent('Κωστή Παλαμά 17Α, Καματερό 134 51')}&output=embed`,
@@ -96,6 +97,9 @@ export const phoneText = (p) => p.replace('+30', '').replace(/(\d{3})(\d{3})(\d{
 export const address = (s, lang) => `${s.street[lang]}, ${s.locality[lang]} ${s.postal}`;
 
 export const directions = (s) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.query)}`;
+
+// '2026-12-14' -> 'Δευτέρα 14 Δεκεμβρίου' / 'Monday 14 December'
+export const dayText = (iso, lang) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang === 'el' ? 'el-GR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
 
 export const price = (n) => (n == null ? '' : `${n.toFixed(2)}€`);
 

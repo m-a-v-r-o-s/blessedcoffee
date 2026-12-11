@@ -112,6 +112,8 @@ html[data-shop='kamatero'] [data-only='patisia'] { display: none !important; }
 .pill[data-state='closed'] { color: var(--closed); }
 .paper .pill[data-state='open'] { color: #1d7a45; }
 .paper .pill[data-state='closed'] { color: #a8432a; }
+.pill[data-state='soon'] { color: var(--amber); }
+.paper .pill[data-state='soon'] { color: var(--amber-ink); }
 
 /* Scroll-driven entrances. Content is fully visible without support or with reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
