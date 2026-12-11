@@ -276,6 +276,15 @@
    "photos": []
   },
   {
+   "id": "k-opening",
+   "kind": "opening",
+   "tone": "L",
+   "src": "library-v2/k-opening.jpg",
+   "photos": [
+    "cup-black"
+   ]
+  },
+  {
    "id": "k-0600",
    "kind": "cutout",
    "tone": "L",

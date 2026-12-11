@@ -227,6 +227,12 @@ const notes = ({ ground = 'cream', cup = 'blend-front' } = {}) => {
         <div class="hair" style="position:relative;width:120px;margin-top:18px;${right ? 'margin-left:auto' : ''}"></div></div>`; }).join('')}
     <div class="kicker" style="left:72px;right:72px;bottom:150px;text-align:center;color:var(--i);font-size:30px">100% Arabica · 5 προελεύσεις</div>`, G[ground], shop) };
 };
+// Opening: the line on warm paper, one real shot as a print under it, the date on the print's strip.
+const opening = ({ id, say, cap, pos = '50% 50%' }) => ({ kind: 'opening', tone: 'L', photos: [id], html: (shop) => frame(`
+  <div class="head" style="top:230px"><div class="say" style="font-size:100px">${say}</div></div>
+  <div class="print" style="left:${(W - 652) / 2}px;top:500px;width:652px;transform:rotate(-1.5deg)">
+    <div class="ph" style="height:560px"><img src="${shoot(id)}" style="object-position:${pos}"></div><div class="cap" style="font-size:38px">${cap}</div></div>`,
+  { ...G.cream, bg: '#EFE6D8' }, shop) });
 const reel = (id, src = 'library-reels') => ({ kind: 'reel', tone: 'D', photos: [], reel: true, src });
 
 // ─── THE PLAN ────────────────────────────────────────────────────────────────
@@ -300,6 +306,10 @@ const SLIDES = [
 const K = (id, t, el, en) => P(id, t, el, en, { shop: 'kamatero' });
 const KAMATERO = [
   K('k-popout', reel('k-popout', 'library-v2-reels')),
+  // Opening day, Monday 14 Dec 2026: the post goes out the weekend before.
+  K('k-opening', opening({ id: 'cup-black', pos: '50% 46%', say: 'Ανοίγουμε<br><em>στο Καματερό.</em>', cap: 'Δευτέρα 14 Δεκεμβρίου · 06:00' }),
+    'Τη Δευτέρα 14 Δεκεμβρίου ανοίγουμε στο Καματερό, στην Κωστή Παλαμά 17Α με το Blessed Espresso Blend που αγαπήσατε στα Πατήσια, κάθε μέρα 06:00 – 22:00. Σας περιμένουμε.',
+    'On Monday 14 December we open in Kamatero, at Kosti Palama 17A with the Blessed Espresso Blend that you loved in our Patisia cafe, every day 06:00 – 22:00. See you there.'),
   K('k-0600', cut({ cup: 'kamatero-front', ground: 'gold', word: '06:00', h: 720, bottom: 1150 }),
     'Καματερό, Κωστή Παλαμά 17Α. Ανοιχτά κάθε μέρα 06:00 – 22:00.', 'Kamatero, Kosti Palama 17A. Open every day 06:00 – 22:00.'),
   K('k-crema', bare('crema-double'),
