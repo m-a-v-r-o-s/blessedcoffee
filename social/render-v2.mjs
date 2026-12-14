@@ -310,6 +310,18 @@ const KAMATERO = [
   K('k-opening', opening({ id: 'cup-black', pos: '50% 46%', say: 'Ανοίγουμε<br><em>στο Καματερό.</em>', cap: 'Δευτέρα 14 Δεκεμβρίου · 06:00' }),
     'Τη Δευτέρα 14 Δεκεμβρίου ανοίγουμε στο Καματερό, στην Κωστή Παλαμά 17Α με το Blessed Espresso Blend που αγαπήσατε στα Πατήσια, κάθε μέρα 06:00 – 22:00. Σας περιμένουμε.',
     'On Monday 14 December we open in Kamatero, at Kosti Palama 17A with the Blessed Espresso Blend that you loved in our Patisia cafe, every day 06:00 – 22:00. See you there.'),
+  // First three after the opening, posted the evening of opening day 2026-12-14 (v3 look): shots the teaser and
+  // opening did not use, and no Blessed logo cup (it prints the Patisia phone and Ρόδου 68).
+  K('k-thanks', bare('espresso-splash'),
+    'Ευχαριστούμε όσους περάσατε σήμερα, στην πρώτη μας μέρα στην Κωστή Παλαμά 17Α. Σας περιμένουμε κάθε μέρα, 06:00 – 22:00.',
+    'Thank you to everyone who came by today, our first day at Kosti Palama 17A. See you every day, 06:00 – 22:00.'),
+  { ...K('k-blend-1', bare('beans-pile'),
+    'Blessed Espresso Blend, το δικό μας χαρμάνι: 100% Arabica από πέντε χώρες. Το ίδιο που πίνετε στα Πατήσια, τώρα και στο Καματερό. Σύρε.',
+    'Blessed Espresso Blend, our own blend: 100% Arabica from five countries. The same one you drink in Patisia, now in Kamatero too. Swipe.'), carousel: 'k-blend' },
+  ...['grinder-fill', 'crema-double'].map((s, k) => P(`k-blend-${k + 2}`, bare(s), null, null, { shop: 'kamatero', carousel: 'k-blend' })),
+  K('k-menu', split({ id: 'foam-macro', ground: 'black', say: 'Ο καφές <em>μας.</em>', list: COFFEE }),
+    'Espresso 1.80€, freddo espresso 2.30€, cappuccino 2.60€, freddo cappuccino 2.60€. Κωστή Παλαμά 17Α, κάθε μέρα από τις 06:00.',
+    'Espresso €1.80, freddo espresso €2.30, cappuccino €2.60, freddo cappuccino €2.60. Kosti Palama 17A, every day from 6am.'),
   K('k-0600', cut({ cup: 'kamatero-front', ground: 'gold', word: '06:00', h: 720, bottom: 1150 }),
     'Καματερό, Κωστή Παλαμά 17Α. Ανοιχτά κάθε μέρα 06:00 – 22:00.', 'Kamatero, Kosti Palama 17A. Open every day 06:00 – 22:00.'),
   K('k-crema', bare('crema-double'),

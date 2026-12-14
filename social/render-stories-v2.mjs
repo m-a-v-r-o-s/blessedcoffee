@@ -176,6 +176,10 @@ const CHRISTMAS = [
 ];
 // Kamatero's own account: coffee only, no Patisia shop or staff, the cup turned to the side with its address.
 const KAMATERO = [
+  // Opening week (v3 look, 2026-12-14): real shots, a line only for news, address and hours.
+  S('ks-opened', 'coffee', photo('milk-steam', { kicker: 'Καματερό', h: '<em>Ανοίξαμε.</em>', lede: 'Κάθε μέρα 06:00 – 22:00' }), 'kamatero'),
+  S('ks-where', 'cup', photo('cup-counter', { keep: 0.55, cap: 'Τηλ. 210 238 8812', h: 'Κωστή Παλαμά<br><em>17Α.</em>', lede: 'Καματερό' }), 'kamatero'),
+  S('ks-late', 'coffee', photo('last-drop', { zoom: 1.15, pos: '50% 100%', kicker: 'Απόψε', h: 'Ως τις<br><em>22:00.</em>', lede: 'Κάθε μέρα.' }), 'kamatero', E),
   S('ks-open', 'cut', cut({ cup: 'kamatero-front', ground: 'gold', word: '06:00', h: 820, wordTop: 420 }), 'kamatero'),
   S('ks-crema', 'coffee', photo('crema-double', { kicker: 'Espresso · 1.80€', h: 'Σκέτος<br><em>ή γλυκός;</em>' }), 'kamatero'),
   S('ks-address', 'card', card('cream', { kicker: 'Καματερό', h: 'Κωστή Παλαμά<br><em>17Α.</em>', size: 120, lede: 'Κάθε μέρα 06:00 – 22:00' }), 'kamatero'),

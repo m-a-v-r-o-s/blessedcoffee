@@ -285,6 +285,51 @@
    ]
   },
   {
+   "id": "k-thanks",
+   "kind": "bare",
+   "tone": "D",
+   "src": "library-v2/k-thanks.jpg",
+   "photos": [
+    "espresso-splash"
+   ]
+  },
+  {
+   "id": "k-blend-1",
+   "kind": "bare",
+   "tone": "D",
+   "src": "library-v2/k-blend-1.jpg",
+   "photos": [
+    "beans-pile"
+   ]
+  },
+  {
+   "id": "k-blend-2",
+   "kind": "bare",
+   "tone": "D",
+   "src": "library-v2/k-blend-2.jpg",
+   "photos": [
+    "grinder-fill"
+   ]
+  },
+  {
+   "id": "k-blend-3",
+   "kind": "bare",
+   "tone": "D",
+   "src": "library-v2/k-blend-3.jpg",
+   "photos": [
+    "crema-double"
+   ]
+  },
+  {
+   "id": "k-menu",
+   "kind": "split",
+   "tone": "D",
+   "src": "library-v2/k-menu.jpg",
+   "photos": [
+    "foam-macro"
+   ]
+  },
+  {
    "id": "k-0600",
    "kind": "cutout",
    "tone": "L",

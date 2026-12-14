@@ -41,6 +41,9 @@
   "x-wishes"
  ],
  "kamatero": [
+  "ks-opened",
+  "ks-where",
+  "ks-late",
   "ks-open",
   "ks-crema",
   "ks-address",
@@ -58,7 +61,8 @@
   "s-snack": "morning",
   "s-sesame": "morning",
   "s-beans": "morning",
-  "x-vitrine": "morning"
+  "x-vitrine": "morning",
+  "ks-late": "evening"
  },
  "looks": {
   "s-late": "card",
@@ -98,6 +102,9 @@
   "x-vitrine": "food",
   "x-cup": "cup",
   "x-wishes": "card",
+  "ks-opened": "coffee",
+  "ks-where": "cup",
+  "ks-late": "coffee",
   "ks-open": "cut",
   "ks-crema": "coffee",
   "ks-address": "card",
