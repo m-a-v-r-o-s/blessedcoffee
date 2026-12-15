@@ -69,7 +69,8 @@ function greetingDate(spec, year) {
 export const slotOpen = (slot, hour) => (slot === 'morning' ? hour >= 6 && hour < 13 : hour >= 15 && hour < 23);
 
 // Pure decision: what to post for this mode on this date. Returns { id, next } or null (nothing today).
-// anySlot: a hand-picked slot on a manual run posts the day's story whatever its slot.
+// anySlot: a hand-picked slot on a manual run posts the day's story whatever its slot; a manual feed run
+// posts on any day (no Thursday or greeting-week check), for a one-off like a reel that must go out today.
 export function pick(mode, today, { queue, schedule, state }, slot = 'morning', anySlot = false) {
   const year = Number(today.slice(0, 4)), month = Number(today.slice(5, 7));
   const weekday = new Date(`${today}T12:00:00Z`).getUTCDay();
@@ -113,12 +114,12 @@ export function pick(mode, today, { queue, schedule, state }, slot = 'morning', 
     next.greetings = { ...state.greetings, [greeting.id]: year };
     return { id: greeting.id, next };
   }
-  if (!FEED_DAYS.includes(weekday)) return null;
+  if (!FEED_DAYS.includes(weekday) && !anySlot) return null;
   // The greeting is the week's post: no Thursday post in a week (Mon-Sun) that has one.
   const monday = Date.parse(today) - ((weekday + 6) % 7) * 864e5;
   const greetingWeek = schedule.greetings.some((g) => [year - 1, year, year + 1].some((y) => {
     const t = Date.parse(greetingDate(g.date, y)); return t >= monday && t < monday + 7 * 864e5; }));
-  if (greetingWeek) return null;
+  if (greetingWeek && !anySlot) return null;
   const first = upNext('feed');
   if (first) return first;
 
@@ -153,7 +154,8 @@ async function main() {
   const slot = process.env.SLOT || (hour < 14 ? 'morning' : 'evening');
   // A slot picked by hand on a manual run always posts; otherwise a run outside its slot's hours
   // (a GitHub cron delayed past midnight) would spend the next day's slot.
-  const manual = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' && process.env.SLOT;
+  const dispatched = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch';
+  const manual = dispatched && (mode === 'feed' || process.env.SLOT);
   if (mode === 'story' && !manual && !PUBLISH_DATE && !slotOpen(slot, hour))
     return console.log(`${today} ${slot}: ${hour}:00 Athens is outside the slot's hours, skipping.`);
   const choice = pick(mode, today, { queue: read('queue.json'), schedule: read('schedule.json'), state }, slot, Boolean(manual));

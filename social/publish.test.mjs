@@ -32,6 +32,7 @@ assert.equal(pick('feed', '2027-01-07', cfg()).id, read('queue.json')[0]);
 
 // Off days post nothing; rotation days advance the cursor.
 assert.equal(pick('feed', '2026-10-02', cfg()), null); // Friday
+assert.ok(pick('feed', '2026-10-02', cfg(), 'morning', true)); // a manual feed run posts on any day
 const r = pick('feed', '2026-10-01', cfg({ cursor: 3 })); // Thursday, October: no season
 assert.equal(r.id, read('queue.json')[3]);
 assert.equal(r.next.cursor, 4);
