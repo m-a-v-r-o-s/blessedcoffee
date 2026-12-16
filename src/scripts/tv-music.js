@@ -24,6 +24,10 @@ export const musicPlaying = () => playing;
 
 const WANTED = 'bc_tv_music';
 const STATION = 'bc_tv_station';
+// A screen is set up once, from the screen: open it with ?list=... and it keeps that playlist for
+// good, so the plain menu URL has music on it from then on and nobody touches a link again.
+const KEPT = 'bc_tv_list';
+const KEPT_NAME = 'bc_tv_list_name';
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
 const load = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 
@@ -33,10 +37,13 @@ function start() {
   const q = new URLSearchParams(location.search);
   let stations = [];
   try { stations = JSON.parse(panel.dataset.stations || '[]'); } catch { stations = []; }
-  // ?list= wins over the configured stations, so a playlist can be tried on a screen without
-  // waiting for a deploy.
+  // What this screen plays, in order: the playlist in the URL, then the one it was given last
+  // time, then the stations from site.js. ?list=off forgets and hands the screen back to site.js.
   const one = q.get('list');
-  if (one) stations = [{ name: q.get('name') || 'Λίστα', list: one }];
+  if (one === 'off') { save(KEPT, ''); save(KEPT_NAME, ''); }
+  else if (one) { save(KEPT, one); save(KEPT_NAME, q.get('name') || ''); }
+  const kept = one && one !== 'off' ? one : load(KEPT);
+  if (kept) stations = [{ name: (one ? q.get('name') : load(KEPT_NAME)) || 'Μουσική', list: kept }];
   if (!stations.length) return; // Nothing set up yet: no panel, no dead buttons.
 
   panel.hidden = false;
@@ -55,7 +62,9 @@ function start() {
     panel.classList.toggle('is-on', playing);
     if (stationName) stationName.textContent = stations[at].name;
     if (toggle) {
-      toggle.textContent = playing ? '⏸' : '▶';
+      // Stopped, it is the one thing on the screen to press, so it says so in full. Playing, it
+      // shrinks back to an icon and gets out of the way with the rest of the panel.
+      toggle.textContent = playing ? '⏸' : '▶ Μουσική';
       toggle.setAttribute('aria-label', playing ? 'Παύση μουσικής' : 'Έναρξη μουσικής');
     }
     if (hint) hint.hidden = playing;
@@ -75,10 +84,14 @@ function start() {
           paint();
           // Only works where the kiosk app allows autoplay; harmless where it does not.
           if (load(WANTED) === '1') play();
+          // So the first press of OK on the remote starts the music, with nothing to aim at first.
+          if (!playing) toggle?.focus();
         },
         onStateChange: (e) => {
           playing = e.data === YT.PlayerState.PLAYING;
-          if (playing) say(player.getVideoData?.().title || 'Μουσική');
+          // Hand the d-pad back to the boards once the music is going and the panel has left.
+          if (playing) { say(player.getVideoData?.().title || 'Μουσική'); toggle?.blur(); }
+          else if (!wanted) toggle?.focus();
           // An unasked-for pause is YouTube asking whether anyone is still there. Answer yes.
           if (e.data === YT.PlayerState.PAUSED && wanted) setTimeout(() => wanted && player.playVideo(), 1500);
           paint();

@@ -196,8 +196,13 @@ const BUILD = Date.now().toString(36);
   .music .yt { width: 9cqw; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.5cqw; background: #000; }
   .music .yt :global(iframe) { width: 100%; height: 100%; border: 0; }
   .mrow { display: flex; align-items: center; gap: 0.9cqw; }
+  /* `display` on .mrow would otherwise beat the UA rule for the hidden attribute, and the station
+     picker would stay on screen on a screen that has only one playlist to play. */
+  .music [hidden] { display: none; }
   .music button { display: grid; place-items: center; width: 2.2cqw; height: 2.2cqw; flex: none; padding: 0; border: 0.07cqw solid var(--line-ink); border-radius: 50%; background: transparent; font-size: 1.1cqw; line-height: 1; cursor: pointer; }
   .music button:hover { border-color: var(--on-ink); }
+  /* Before the music starts the one button worth pressing is a labelled pill, not an icon. */
+  .music:not(.is-on) [data-music-toggle] { width: auto; gap: 0.5cqw; grid-auto-flow: column; padding: 0 1.3cqw; border-radius: 999px; border-color: var(--amber); color: var(--amber); font-weight: 700; }
   .mtext { flex: 1; min-width: 0; }
   .mnow { font-size: 1.05cqw; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mhint { font: 500 0.8cqw/1.3 var(--mono); letter-spacing: 0.06em; color: var(--on-ink-muted); }
