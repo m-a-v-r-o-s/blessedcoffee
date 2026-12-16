@@ -28,7 +28,6 @@ const row = (r) => ({ name: r[0], prices: r.filter((v) => typeof v === 'number')
       </div>
       <div class="pick">
         <ShopSwitch lang={lang} />
-        <p class="note" data-only="kamatero">{t.menuKamateroNote}</p>
       </div>
     </div>
     <div class="wrap strip" aria-hidden="true">
@@ -76,7 +75,6 @@ const row = (r) => ({ name: r[0], prices: r.filter((v) => typeof v === 'number')
   @media (min-width: 900px) { .head { grid-template-columns: 1fr auto; } }
   h1 { font-size: clamp(88px, 16vw, 200px); }
   .pick { display: grid; gap: 12px; justify-items: start; max-width: 380px; }
-  .note { font-size: 14px; color: var(--on-ink-muted); }
   .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 40px; }
   .strip :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
   @media (max-width: 600px) { .strip { grid-template-columns: 1fr 1fr; } .strip :global(picture:last-child) { display: none; } }
