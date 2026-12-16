@@ -6,7 +6,7 @@
 // The whole menu does not fit on one readable 1080p screen, so it is split into boards that the
 // screen cycles through (src/scripts/tv.js). Sizes are in cqw against the 1920x1080 stage.
 import Tv from '../../layouts/Tv.astro';
-import { MENU, SHOPS, shop as findShop, address, phoneText, price } from '../../data/site.js';
+import { MENU, MUSIC, SHOPS, shop as findShop, address, phoneText, price } from '../../data/site.js';
 
 export function getStaticPaths() {
   return SHOPS.map((s) => ({ params: { shop: s.id } }));
@@ -104,6 +104,19 @@ const BUILD = Date.now().toString(36);
           </div>
         </section>
       ))}
+
+  <aside class="music" data-music data-list={MUSIC.playlist ?? ''} data-shuffle={MUSIC.shuffle ? '' : undefined} hidden aria-label="Μουσική">
+        <div class="yt"><div data-music-mount></div></div>
+        <div class="mrow">
+          <button type="button" data-music-toggle aria-label="Έναρξη μουσικής">▶</button>
+          <div class="mtext">
+            <p class="mnow" data-music-title></p>
+            <p class="mhint" data-music-hint>OK παίζει · ↑↓ ένταση · N επόμενο</p>
+          </div>
+          <button type="button" data-music-prev aria-label="Προηγούμενο">⏮</button>
+          <button type="button" data-music-next aria-label="Επόμενο">⏭</button>
+        </div>
+      </aside>
     </div>
 
     <footer class="foot">
@@ -113,6 +126,7 @@ const BUILD = Date.now().toString(36);
     </footer>
   </div>
   <div class="prog" aria-hidden="true"><i data-prog></i></div>
+
 </Tv>
 
 <style>
@@ -169,6 +183,20 @@ const BUILD = Date.now().toString(36);
   .foot { display: flex; align-items: baseline; gap: 1.6cqw; padding-top: 1cqh; border-top: 0.07cqw solid var(--line-ink); font-size: 1.05cqw; line-height: 1.2; color: var(--on-ink-muted); }
   .legal { flex: 1; font-size: 0.85cqw; }
   .site { font: 500 1.05cqw/1.2 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
+
+  /* The music panel. It waits to be pressed, then gets out of the way of the menu until the next
+     touch of the remote. Fading it leaves the player running; hiding it would stop the sound. */
+  .music { position: absolute; right: 0; bottom: 0; z-index: 5; display: grid; gap: 0.8cqh; padding: 1.2cqh 1.4cqw; border: 0.07cqw solid var(--line-ink); border-radius: 0.8cqw; background: rgb(11 11 11 / 0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: opacity 600ms var(--ease-out); }
+  .music.is-idle { opacity: 0; pointer-events: none; }
+  .music .yt { width: 9cqw; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.5cqw; background: #000; }
+  .music .yt :global(iframe) { width: 100%; height: 100%; border: 0; }
+  .mrow { display: flex; align-items: center; gap: 0.9cqw; }
+  .music button { display: grid; place-items: center; width: 2.2cqw; height: 2.2cqw; flex: none; padding: 0; border: 0.07cqw solid var(--line-ink); border-radius: 50%; background: transparent; font-size: 1.1cqw; line-height: 1; cursor: pointer; }
+  .music button:hover { border-color: var(--on-ink); }
+  .mtext { flex: 1; min-width: 0; }
+  .mnow { font-size: 1.05cqw; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mhint { font: 500 0.8cqw/1.3 var(--mono); letter-spacing: 0.06em; color: var(--on-ink-muted); }
+  .music.is-on .mnow { color: var(--amber); }
 
   /* How long is left on this board. */
   .prog { position: absolute; left: 0; right: 0; bottom: 0; height: 0.28cqw; background: var(--line-ink); }

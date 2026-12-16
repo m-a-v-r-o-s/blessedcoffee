@@ -32,6 +32,12 @@ npm run lint
   noindex and out of the sitemap. `?board=2` freezes one, `?safe=5` pulls the content further from
   the edges on a TV that overscans, `?s=20` sets the seconds per board; arrows step, space holds,
   F goes fullscreen. How the sections are split across boards is the `PLAN` in `src/pages/tv/`.
+- The screens also play the shop's background music from its YouTube playlist (`MUSIC` in
+  `src/data/site.js`, or `?list=` for one evening). The panel asks to be pressed, then fades out
+  until the remote is touched: OK plays and pauses, up and down are volume, N skips. The browser on
+  the TV must be signed in to the shop's YouTube account for Premium to apply, and the kiosk app
+  must allow autoplay for the music to come back by itself after a power cut. Only `/tv/*` is
+  allowed to reach YouTube, in the `Caddyfile`.
 - The visitor's chosen shop (`html[data-shop]`) drives the order and call buttons on every page.
 - The 3D cup (`src/scripts/cup.js`) is lazy-loaded with three.js when it scrolls into view. It is the one
   cup model: `social/cup/cup.html` imports its `studioScene()` for every social still, reel and the GLB.

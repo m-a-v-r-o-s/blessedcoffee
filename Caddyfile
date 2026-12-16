@@ -22,10 +22,15 @@
 		# The sha256 is the inline shop script in src/layouts/Base.astro (sets html[data-shop] before
 		# paint): if it changes, recompute it. Everything else is a file (astro.config.mjs turns
 		# inlining off). frame-src is the Google map, which only loads when a visitor asks for it.
-		Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-z/aUk3dnsa3hneF7+6Ps6tsQkytaEdZoB8JTAFqkadY='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		?Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-z/aUk3dnsa3hneF7+6Ps6tsQkytaEdZoB8JTAFqkadY='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 		?Cache-Control "public, max-age=300"
 		-Server
 	}
+	# Only the screens inside the shops reach YouTube, for the background music, and the rest of the
+	# site keeps the policy above. They have no inline script of their own, so no hash either. Both
+	# are set with `?` / plain so it does not matter which of the two header directives runs first.
+	header /tv/* Content-Security-Policy "default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://i.ytimg.com; connect-src 'self'; frame-src https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+
 	# Hashed build assets never change under the same name.
 	header /_astro/* Cache-Control "public, max-age=31536000, immutable"
 

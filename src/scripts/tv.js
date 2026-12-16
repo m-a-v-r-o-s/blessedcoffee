@@ -5,6 +5,8 @@
 //   ?safe=5    percent of the board kept clear of the edges, for a TV that overscans
 //   ?board=3   freeze on one board instead of cycling
 //   ?s=20      seconds per board, overriding the per-board dwell
+import { musicPlaying } from './tv-music.js';
+
 const q = new URLSearchParams(location.search);
 const stage = document.querySelector('.stage');
 const boards = [...document.querySelectorAll('[data-board]')];
@@ -87,7 +89,8 @@ function run() {
   if (paused) return;
   prog.style.transition = `width ${ms}ms linear`;
   prog.style.width = '100%';
-  timer = setTimeout(() => (stale ? location.reload() : show(at + 1)), ms);
+  // A new deploy is picked up between boards, but never while it would cut the music off.
+  timer = setTimeout(() => (stale && !musicPlaying() ? location.reload() : show(at + 1)), ms);
 }
 
 function show(n) {

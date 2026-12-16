@@ -10,6 +10,15 @@ export const SOCIAL = {
 
 export const RATING = { score: 4.8, count: '100+', url: 'https://maps.app.goo.gl/LaRvUkWyq7bKAcDt5' };
 
+// Background music for the screens in the shops (/tv/...), from the shop's own YouTube playlist:
+// `playlist` is the id after "list=" in the playlist's URL. The browser on the TV has to be signed
+// in to the shop's YouTube account for Premium to apply and the music to run without ads. A screen
+// can also be sent a playlist for the evening with ?list=... , without a deploy.
+export const MUSIC = {
+  playlist: null, // TODO: the shop's YouTube playlist id (PL...)
+  shuffle: true,
+};
+
 // hours: null = not published yet, delivery: [] = no delivery links yet. Both render as "coming soon".
 export const SHOPS = [
   {
