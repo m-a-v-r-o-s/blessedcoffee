@@ -10,7 +10,6 @@ import { T, url } from '../i18n.js';
 import { SHOPS, REVIEWS, RATING, BLEND, shop, dayText } from '../data/site.js';
 import { graph } from '../data/schema.js';
 import logo from '../assets/blessed-logo.webp';
-import coinMask from '../assets/blessed-coin-mask.png';
 import shutter from '../../social/photos/shoot/shutter-christ.jpg';
 import c0 from '../../social/photos/shoot/vitrine-window.jpg';
 import c1 from '../../social/photos/shoot/espresso-splash.jpg';
@@ -64,8 +63,8 @@ const rim = Array.from({ length: 16 }, (_, i) => i + 1);
       <div class="shade" aria-hidden="true"></div>
       <div class="copy wrap">
         <h1 id="hero-title">
-          <span class="coin" style={`--mask: url(${coinMask.src})`}>
-            {rim.map((i) => <span class="rim" style={`--i: ${i}`} aria-hidden="true"></span>)}
+          <span class="coin">
+            {rim.map((i) => <span class="rim" data-i={i} aria-hidden="true"></span>)}
             <Picture src={logo} alt="Blessed Coffee & Spirits" widths={[360, 720, 1024]} sizes="(min-width: 700px) 720px, 92vw" formats={['avif', 'webp']} loading="eager" />
           </span>
           <span class="sr-only">{t.slogan.a} {t.slogan.b} {t.slogan.c}</span>
@@ -268,11 +267,18 @@ const rim = Array.from({ length: 16 }, (_, i) => i + 1);
   .hem { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: linear-gradient(#3a3a3a, #121212); border-top: 2px solid #6b6b6b; z-index: 1; }
   /* The sticker logo is the headline. Negative margins trim its transparent padding so it lines up. */
   h1 { perspective: 1100px; filter: drop-shadow(0 16px 34px rgb(0 0 0 / 0.55)); }
-  .coin { --w: min(92vw, 60svh, 720px); --d: calc(var(--w) * 0.0028); position: relative; display: block; width: var(--w); margin: calc(var(--w) * -0.025) 0 calc(var(--w) * -0.05) calc(var(--w) * -0.11); transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .coin { --mask: url('../assets/blessed-coin-mask.png'); --w: min(92vw, 60svh, 720px); --d: calc(var(--w) * 0.0028); position: relative; display: block; width: var(--w); margin: calc(var(--w) * -0.025) 0 calc(var(--w) * -0.05) calc(var(--w) * -0.11); transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
   /* Phones: logo centred; trimming the 8.6% right padding too keeps the artwork optically centred. */
   @media (max-width: 699px) { h1 { justify-self: center; } .coin { margin-right: calc(var(--w) * -0.086); } }
   .coin :global(picture), .coin :global(img) { display: block; width: 100%; height: auto; }
   .rim { position: absolute; inset: 0; -webkit-mask: var(--mask) center / 100% 100% no-repeat; mask: var(--mask) center / 100% 100% no-repeat; background: color-mix(in oklab, #b9b3a7, #3b3832 calc(var(--i) * 6%)); transform: translateZ(calc(var(--i) * var(--d) * -1)); }
+  /* How deep each silhouette sits. A rule each rather than a style attribute on the element, which
+     the site's CSP (style-src 'self') blocks. Keep these in step with `rim` in the frontmatter. */
+  .rim[data-i='1'] { --i: 1; } .rim[data-i='2'] { --i: 2; } .rim[data-i='3'] { --i: 3; } .rim[data-i='4'] { --i: 4; }
+  .rim[data-i='5'] { --i: 5; } .rim[data-i='6'] { --i: 6; } .rim[data-i='7'] { --i: 7; } .rim[data-i='8'] { --i: 8; }
+  .rim[data-i='9'] { --i: 9; } .rim[data-i='10'] { --i: 10; } .rim[data-i='11'] { --i: 11; } .rim[data-i='12'] { --i: 12; }
+  .rim[data-i='13'] { --i: 13; } .rim[data-i='14'] { --i: 14; } .rim[data-i='15'] { --i: 15; } .rim[data-i='16'] { --i: 16; }
+
   /* Touch screens have no pointer to follow: a slow sway shows off the rim instead. */
   @media (prefers-reduced-motion: no-preference) and (hover: none) { .coin { animation: sway 5s ease-in-out infinite alternate; } }
   @keyframes sway { from { transform: rotateX(5deg) rotateY(-16deg); } to { transform: rotateX(-5deg) rotateY(16deg); } }
