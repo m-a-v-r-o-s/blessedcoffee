@@ -88,9 +88,11 @@ const row = (r) => ({ name: r[0], prices: r.filter((v) => typeof v === 'number')
   .chips a:active { transform: scale(var(--press-scale)); }
   @media (hover: hover) and (pointer: fine) { .chips a:hover { border-color: var(--on-ink); } }
 
-  .sections { display: grid; gap: 56px 64px; }
-  @media (min-width: 900px) { .sections { grid-template-columns: 1fr 1fr; } }
-  .sec { scroll-margin-top: calc(var(--header-h) + 80px); }
+  /* Columns, not a 2-up grid: a grid row is as tall as its tallest section, so a one-line
+     section next to the crepe list left ~2000px of empty space under it. */
+  @media (min-width: 900px) { .sections { columns: 2; column-gap: 64px; } }
+  .sec { scroll-margin-top: calc(var(--header-h) + 80px); break-inside: avoid; }
+  .sec:not(:last-child) { margin-bottom: 56px; }
   .sec h2 { font-size: clamp(44px, 6vw, 64px); margin-bottom: 12px; padding-bottom: 10px; border-bottom: 3px solid var(--on-paper); }
   .grp { font: 500 12px/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-paper-muted); margin: 22px 0 6px; }
   .grp:first-of-type { margin-top: 14px; }
