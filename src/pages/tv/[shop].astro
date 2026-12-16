@@ -105,7 +105,7 @@ const BUILD = Date.now().toString(36);
         </section>
       ))}
 
-  <aside class="music" data-music data-stations={JSON.stringify(MUSIC.stations)} data-shuffle={MUSIC.shuffle ? '' : undefined} hidden aria-label="Μουσική">
+  <aside class="music" data-music data-stations={JSON.stringify(MUSIC.stations[shop] ?? [])} data-shuffle={MUSIC.shuffle ? '' : undefined} hidden aria-label="Μουσική">
         <div class="yt"><div data-music-mount></div></div>
         <div class="mrow">
           <button type="button" data-music-toggle aria-label="Έναρξη μουσικής">▶</button>

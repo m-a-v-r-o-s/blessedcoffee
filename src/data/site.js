@@ -10,19 +10,22 @@ export const SOCIAL = {
 
 export const RATING = { score: 4.8, count: '100+', url: 'https://maps.app.goo.gl/LaRvUkWyq7bKAcDt5' };
 
-// Background music for the screens in the shops (/tv/...). Each station is a YouTube playlist the
-// staff can pick from the panel on screen; `list` is the id after "list=" in the playlist's URL.
+// Background music for the screens in the shops (/tv/...), per shop: only the Kamatero screen
+// plays, so Patisia has no play button at all. `list` is the id after "list=" in a playlist's URL,
+// and more than one station for a shop puts a picker on its panel.
 //
-// Two things to know before filling these in. Save the mix you want into the shop's own account
-// first ("Save playlist" on YouTube) and use the saved PL... id: YouTube's auto-generated mixes
-// (RD...) are built for its own apps and usually refuse to play in an embed. And the browser on the
-// TV has to be signed in to that account, or Premium does not apply and the ads come back.
+// The one below is a public cafe playlist, so the button works out of the box. Swap it for a
+// playlist saved in the shop's own YouTube account and sign that account in on the TV, or Premium
+// does not apply and the ads come back. Save the mix you want rather than linking it: YouTube's
+// auto-generated mixes (RD...) are built for its own apps and usually refuse to play in an embed.
 //
-// ?list=... plays any playlist on a screen for one evening, without a deploy.
+// A screen can also be set up from the screen: open it once with ?list=... and it keeps that
+// playlist for good, and ?list=off hands it back to this file.
 export const MUSIC = {
-  stations: [
-    // TODO: the shop's playlists, e.g. { name: 'Deep House', list: 'PL...' }
-  ],
+  stations: {
+    kamatero: [{ name: 'Deep House', list: 'PLf9EfwAHBK3Sjq9iT2j1fsVciUsfUT3Wn' }],
+    patisia: [],
+  },
   shuffle: true,
 };
 
