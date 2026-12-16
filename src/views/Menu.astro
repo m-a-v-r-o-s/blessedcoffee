@@ -11,6 +11,12 @@ import p3 from '../../social/photos/shoot/beans-pile.jpg';
 const { lang } = Astro.props;
 const t = T[lang];
 const cols = (sec) => (Array.isArray(sec.cols) ? sec.cols : sec.cols?.[lang]);
+// A name or description is a plain string when it reads the same in both languages, or { el, en }.
+const txt = (v) => (typeof v === 'string' ? v : v[lang]);
+// Sections without printed sub-groups render as one untitled group.
+const groups = (sec) => sec.groups ?? [{ items: sec.items }];
+// [name, price] / [name, price, price] / [name, price, description].
+const row = (r) => ({ name: r[0], prices: r.filter((v) => typeof v === 'number'), desc: r.slice(1).find((v) => typeof v !== 'number') });
 ---
 <Base lang={lang} page="menu" slug="menu">
   <section class="top band">
@@ -39,20 +45,25 @@ const cols = (sec) => (Array.isArray(sec.cols) ? sec.cols : sec.cols?.[lang]);
       {MENU.map((sec) => (
         <section id={sec.id} class="sec" aria-labelledby={`${sec.id}-h`} data-only={sec.only}>
           <h2 id={`${sec.id}-h`} class="display">{sec.title[lang]}</h2>
-          <table>
-            {cols(sec) && (
-              <thead><tr><th scope="col"><span class="sr-only">{sec.title[lang]}</span></th>{cols(sec).map((c) => <th scope="col">{c}</th>)}</tr></thead>
-            )}
-            <tbody>
-              {sec.items.map(([name, ...prices]) => (
-                <tr>
-                  <th scope="row">{name}</th>
-                  {prices.map((p) => <td class="mono">{price(p)}</td>)}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {sec.note && <p class="addons">{sec.note[lang]}</p>}
+          {groups(sec).map((g) => (
+            <>
+              {g.title && <h3 class="grp">{txt(g.title)}</h3>}
+              <table>
+                {cols(sec) && (
+                  <thead><tr><th scope="col"><span class="sr-only">{sec.title[lang]}</span></th>{cols(sec).map((c) => <th scope="col">{c}</th>)}</tr></thead>
+                )}
+                <tbody>
+                  {g.items.map(row).map(({ name, prices, desc }) => (
+                    <tr>
+                      <th scope="row">{txt(name)}{desc && <span class="desc">{txt(desc)}</span>}</th>
+                      {prices.map((p) => <td class="mono">{price(p)}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          ))}
+          {sec.note?.map((n) => <p class="addons">{txt(n)}</p>)}
         </section>
       ))}
     </div>
@@ -81,10 +92,14 @@ const cols = (sec) => (Array.isArray(sec.cols) ? sec.cols : sec.cols?.[lang]);
   @media (min-width: 900px) { .sections { grid-template-columns: 1fr 1fr; } }
   .sec { scroll-margin-top: calc(var(--header-h) + 80px); }
   .sec h2 { font-size: clamp(44px, 6vw, 64px); margin-bottom: 12px; padding-bottom: 10px; border-bottom: 3px solid var(--on-paper); }
+  .grp { font: 500 12px/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-paper-muted); margin: 22px 0 6px; }
+  .grp:first-of-type { margin-top: 14px; }
   table { width: 100%; border-collapse: collapse; }
   th, td { padding: 11px 0; border-bottom: 1px solid var(--line-paper); vertical-align: baseline; }
   tbody th { text-align: left; font-weight: 500; padding-right: 16px; }
   thead th { font: 500 12px/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-paper-muted); text-align: right; padding-top: 0; }
   .addons { margin-top: 12px; font-size: 14px; color: var(--on-paper-muted); }
+  .addons + .addons { margin-top: 6px; }
+  .desc { display: block; margin-top: 3px; font-weight: 400; font-size: 13px; line-height: 1.4; color: var(--on-paper-muted); text-wrap: pretty; }
   td { text-align: right; white-space: nowrap; font-weight: 500; padding-left: 16px; width: 1%; }
 </style>

@@ -103,65 +103,179 @@ export const dayText = (iso, lang) => new Date(`${iso}T12:00:00Z`).toLocaleDateS
 
 export const price = (n) => (n == null ? '' : `${n.toFixed(2)}€`);
 
-// Menu. Rows are [name, price] or [name, price, price] when the section has two price columns.
-// only: shop id, the section is shown for that shop only (hidden by the shop switch).
+// Menu, from the printed menus of the two shops (2026-12-16). Both shops pour the same coffee and
+// drinks; the food differs, so a section with `only: <shop id>` is shown for that shop alone
+// (hidden by the shop switch). A section holds `items`, or `groups` when the printed menu splits it.
+// A row is [name, price] — or [name, price, price] when the section has two price columns, and the
+// last element may be a description. Names and descriptions are a plain string when they read the
+// same in both languages, or L(greek, english).
+const L = (el, en) => ({ el, en });
+
 export const MENU = [
   {
-    id: 'coffee', title: { el: 'Καφές', en: 'Coffee' },
-    note: BLEND.live ? { el: 'Τα espresso με το δικό μας Blessed Espresso Blend, 100% Arabica.', en: 'Espresso drinks made with our own Blessed Espresso Blend, 100% Arabica.' } : undefined,
-    items: [
-      ['Freddo Espresso', 2.3], ['Freddo Cappuccino', 2.6], ['Cappuccino', 2.6],
-      ['Espresso', 1.8], ['Cappuccino Latte', 2.6], ['Macchiato', 2], ['NES', 1.8],
-      ['Frappe', 1.8], ['Φίλτρου', 2], ['Ελληνικός', 1.8], ['Americano', 2],
+    id: 'morning', title: L('Morning pack', 'Morning pack'),
+    note: [L('Κάθε μέρα από τις 06:00 ως τις 10:00.', 'Every day from 6am to 10am.')],
+    items: [[L('Καφές της επιλογής σου, τυρόπιτα και νερό', 'Coffee of your choice, a cheese pie and water'), 3.5]],
+  },
+  {
+    id: 'coffee', title: L('Καφές', 'Coffee'),
+    note: [
+      ...(BLEND.live ? [L('Τα espresso με το δικό μας Blessed Espresso Blend, 100% Arabica.', 'Espresso drinks made with our own Blessed Espresso Blend, 100% Arabica.')] : []),
+      L('Γάλα 0.50€ · φυτική κρέμα +0.80€ · σιρόπι, φυτικό γάλα +0.50€', 'Milk €0.50 · plant cream +€0.80 · syrup, plant milk +€0.50'),
+    ],
+    groups: [
+      {
+        title: L('Ζεστά', 'Hot'),
+        items: [
+          ['Espresso', 2], ['Espresso Macchiato', 2.1], ['Cappuccino', 2.6], ['Cappuccino Latte', 2.8],
+          ['Flat White', 2.6], ['Americano', 2], ['Nes Café', 2],
+          [L('Καφές φίλτρου V60', 'Filter coffee V60'), 2.2], [L('Ελληνικός καφές', 'Greek coffee'), 1.8],
+        ],
+      },
+      {
+        title: L('Κρύα', 'Cold'),
+        items: [
+          ['Freddo Espresso', 2.3], ['Freddo Espresso XL', 3.5], ['Freddo Cappuccino', 2.6],
+          ['Freddo Cappuccino Latte', 2.8], ['Flat White', 2.6], ['Frappé', 2],
+        ],
+      },
     ],
   },
   {
-    id: 'hot', title: { el: 'Ροφήματα', en: 'Hot drinks & juice' },
-    note: { el: 'Σιρόπια +0.30€, κρέμα +0.60€, σαντιγί +0.80€', en: 'Syrups +€0.30, cream +€0.60, whipped cream +€0.80' },
-    items: [
-      ['Φυσικός χυμός', 3], ['Σοκολάτα λευκή', 2.8], ['Σοκολάτα γάλακτος', 2.6], ['Σοκολάτα premium', 2.5],
-      ['Σοκολάτα stevia', 2.5], ['Σοκολάτα πραλίνα', 2.6], ['Τσάι, όλες οι γεύσεις', 1.5],
+    id: 'hot', title: L('Ροφήματα', 'Hot & cold drinks'),
+    groups: [
+      {
+        title: L('Σοκολάτα, ζεστή ή κρύα', 'Chocolate, hot or cold'),
+        items: [['Milk Chocolate', 2.6], ['White Chocolate', 2.6], [L('Chocolulu salted caramel', 'Chocolulu salted caramel'), 3.2]],
+      },
+      {
+        title: L('Τσάι', 'Tea'),
+        items: [[L('Μαύρο', 'Black'), 1.7], [L('Πράσινο', 'Green'), 1.7], [L('Rooibos, βοτάνων, φρούτων', 'Rooibos, herbal, fruit'), 1.7]],
+      },
+      {
+        title: L('Χυμοί', 'Juice'),
+        items: [[L('Φυσικός χυμός πορτοκάλι', 'Fresh orange juice'), 3]],
+      },
+      {
+        title: L('Special', 'Special'),
+        items: [['Matcha Latte', 3.4], [L('Signature Blessed, εποχικό', 'Signature Blessed, seasonal'), 3.4]],
+      },
     ],
   },
   {
-    id: 'pastries', title: { el: 'Σφολιάτες', en: 'Pastries' },
+    id: 'pastries', title: L('Σφολιάτες', 'Pastries'),
     items: [
-      ['Τυρόπιτα', 1.6], ['Τυρόπιτα Κουρού', 1.9], ['Φλογέρα Philadelphia', 2.8], ['Μπουγάτσα Κρέμα', 2.8],
-      ['Πίτσα', 2.8], ['Ζαμπονοτυρόπιτα', 2.9], ['Πεϊνιρλί', 2.8], ['Κρουασάν', 2.5], ['Λουκανικόπιτα', 2.5],
-      ['Σπανακόπιτα με Τυρί', 2.5],
+      [L('Τυρόπιτα', 'Cheese pie'), 1.6], [L('Τυρόπιτα Κουρού', 'Kourou cheese pie'), 1.9],
+      [L('Φλογέρα Philadelphia', 'Philadelphia cheese roll'), 2.8], [L('Μπουγάτσα Κρέμα', 'Cream bougatsa'), 2.8],
+      [L('Πίτσα', 'Pizza'), 2.8], [L('Ζαμπονοτυρόπιτα', 'Ham and cheese pie'), 2.9], [L('Πεϊνιρλί', 'Peinirli'), 2.8],
+      [L('Κρουασάν', 'Croissant'), 2.5], [L('Λουκανικόπιτα', 'Sausage pie'), 2.5],
+      [L('Σπανακόπιτα με Τυρί', 'Spinach and cheese pie'), 2.5],
     ],
   },
   {
-    id: 'sandwiches', title: { el: 'Sandwiches', en: 'Sandwiches' }, only: 'patisia',
+    id: 'sandwiches', title: L('Sandwiches', 'Sandwiches'), only: 'patisia',
     items: [
-      ['Γαλλική μπαγκέτα φιλέτο κοτόπουλο', 2.9], ['Γαλλική μπαγκέτα γαλοπούλα', 2.6],
-      ['Σικάλεως με γαλοπούλα', 2.6], ['Βιεννέζικο με ζαμπόν', 2.9], ['Αραβική πίτα με ζαμπόν', 2.7],
-      ['Αραβική με γαλοπούλα', 2.7], ['Αραβική με κοτόπουλο', 2.9], ['Hamburger με μπιφτέκι', 3],
-      ['Τριπλό τοστ σικάλεως', 3],
+      [L('Γαλλική μπαγκέτα φιλέτο κοτόπουλο', 'French baguette with chicken fillet'), 2.9],
+      [L('Γαλλική μπαγκέτα γαλοπούλα', 'French baguette with turkey'), 2.6],
+      [L('Σικάλεως με γαλοπούλα', 'Rye bread with turkey'), 2.6],
+      [L('Βιεννέζικο με ζαμπόν', 'Vienna roll with ham'), 2.9],
+      [L('Αραβική πίτα με ζαμπόν', 'Pita wrap with ham'), 2.7],
+      [L('Αραβική με γαλοπούλα', 'Pita wrap with turkey'), 2.7],
+      [L('Αραβική με κοτόπουλο', 'Pita wrap with chicken'), 2.9],
+      [L('Hamburger με μπιφτέκι', 'Hamburger with beef patty'), 3],
+      [L('Τριπλό τοστ σικάλεως', 'Triple rye toastie'), 3],
     ],
   },
   {
-    id: 'sweets', title: { el: 'Γλυκά (Ζάγκας)', en: 'Desserts (Zagkas)' },
-    items: [['Banoffee', 2.9], ['Cheesecake', 2.9], ['Προφιτερόλ', 2.9], ['Sweet Dubai', 3.2], ['Black Forest', 3.2]],
-  },
-  {
-    id: 'snacks', title: { el: 'Γλυκά snacks (Red Almond)', en: 'Sweet snacks (Red Almond)' },
+    id: 'baguettes', title: L('Sandwiches', 'Sandwiches'), only: 'kamatero',
     items: [
-      ['Mini Soft Cookies Βανίλια 100γρ', 2.7], ['Mini Brownies Σοκολάτα 100γρ', 2.7],
-      ['Mini Γκοφρετάκια 100γρ', 2.7], ['Mini Γκοφρετάκια Φράουλα 100γρ', 2.7],
-      ['Κριτσινοκούλουρο Ηλιόσπορος 100γρ', 2.7], ['Κριτσινάκι με Επικάλυψη Σοκολάτας', 2.7],
+      [L('Μπαγκέτα γαλοπούλα', 'Turkey baguette'), 3.2, L('Τυρί gouda, μαγιονέζα, λόλα, ντομάτα', 'Gouda, mayonnaise, lollo, tomato')],
+      [L('Μπαγκέτα ζαμπόν', 'Ham baguette'), 3.2, L('Τυρί gouda, μαγιονέζα, λόλα, ντομάτα', 'Gouda, mayonnaise, lollo, tomato')],
+      [L('Μπαγκέτα σαλάμι αέρος', 'Air-dried salami baguette'), 3.9, L('Γραβιέρα, μαγιονέζα, ντομάτα, λόλα', 'Graviera, mayonnaise, tomato, lollo')],
+      [L('Μπαγκέτα σαλάμι αέρος', 'Air-dried salami baguette'), 3.9, L('Ρόκα, βαλσάμικο, φιλαδέλφεια, ντομάτα', 'Rocket, balsamic, Philadelphia, tomato')],
+      [L('Μπαγκέτα κοτομπουκιές', 'Chicken strip baguette'), 4.1, L("Παρμεζάνα, λόλα, καλαμπόκι, Caesar's sauce", "Parmesan, lollo, corn, Caesar's sauce")],
+      [L('Μπαγκέτα μορταδέλα', 'Mortadella baguette'), 4.6, L('Πέστο βασιλικού, παρμεζάνα, ντομάτα, λόλα', 'Basil pesto, parmesan, tomato, lollo')],
+      [L('Αραβική πίτα', 'Pita wrap'), 3.2],
     ],
   },
   {
-    id: 'drinks', title: { el: 'Αναψυκτικά', en: 'Soft drinks' },
+    id: 'club', title: L('Club sandwich', 'Club sandwich'), only: 'kamatero',
+    note: [L('Όλα συνοδεύονται από πατάτες τηγανητές.', 'All served with fries.')],
     items: [
-      ['Coca Cola Κουτί 330ml', 1.5], ['Λουξ', 1.5], ['Monster', 2.5], ['Amita', 1.4], ['Amita Motion', 1.8],
-      ['Hell', 1.5], ['Red Bull', 2.5], ['Σόδα Schweppes Κουτί 330ml', 1.5], ['Sprite Κουτί 330ml', 1.5],
-      ['Fanta 330ml', 1.5], ['Τσάι Λεμόνι', 1.5], ['Τσάι Ροδάκινο', 1.5], ['Νερό', 0.5],
+      [L('Club sandwich ζαμπόν', 'Ham club sandwich'), 7, L('Ψωμί brioche με gouda, κοτόπουλο, μπέικον, ντομάτα, μαρούλι και μαγιονέζα', 'Brioche bread with gouda, chicken, bacon, tomato, lettuce and mayonnaise')],
+      [L('Club sandwich γαλοπούλα', 'Turkey club sandwich'), 7, L('Ψωμί brioche με gouda, κοτόπουλο, μπέικον, ντομάτα, μαρούλι και μαγιονέζα', 'Brioche bread with gouda, chicken, bacon, tomato, lettuce and mayonnaise')],
+      [L('Club sandwich κοτόπουλο', 'Chicken club sandwich'), 8, L("Ψωμί brioche με gouda, κοτόπουλο, μπέικον, ντομάτα, μαρούλι και Caesar's sauce", "Brioche bread with gouda, chicken, bacon, tomato, lettuce and Caesar's sauce")],
+      [L('Club sandwich κοτομπουκιές', 'Chicken strip club sandwich'), 8, L("Ψωμί brioche με gouda, κοτόπουλο παναρισμένο, μπέικον, ντομάτα, λόλα και Caesar's sauce", "Brioche bread with gouda, breaded chicken, bacon, tomato, lollo and Caesar's sauce")],
     ],
   },
   {
-    id: 'beer', title: { el: 'Μπύρες', en: 'Beer' }, cols: { el: ['Τραπέζι', 'Take away'], en: ['Table', 'Take away'] },
+    id: 'burger', title: L('Burger', 'Burger'), only: 'kamatero',
+    items: [
+      [L('Smash Burger', 'Smash Burger'), 8.5, L('Διπλό smash 100% μπιφτέκι μοσχαρίσιο, cheddar, μαγιονέζα, πίκλες και λόλα. Συνοδεύεται από πατάτες τηγανητές.', 'Double smash 100% beef patty, cheddar, mayonnaise, pickles and lollo. Served with fries.')],
+    ],
+  },
+  {
+    id: 'crepes', title: L('My Crepa', 'My Crepa'), only: 'kamatero',
+    note: [L('Φτιάξε τη δική σου κρέπα: φύλλο και όσα υλικά θέλεις.', 'Build your own crepe: the crepe plus any fillings you like.')],
+    groups: [
+      { title: L('Φύλλο', 'Crepe'), items: [[L('Φύλλο κρέπας, γλυκιά ή αλμυρή', 'Crepe, sweet or savoury'), 2.6]] },
+      {
+        title: L('Πραλίνες', 'Spreads'),
+        items: [
+          [L('Σοκολάτα γάλακτος', 'Milk chocolate'), 1.2], [L('Σοκολάτα λευκή', 'White chocolate'), 1.2],
+          [L('Πραλίνα Bueno', 'Bueno praline'), 1.6],
+        ],
+      },
+      {
+        title: L('Γλυκά υλικά', 'Sweet fillings'),
+        items: [
+          [L('Μπισκότο', 'Biscuit'), 0.8], [L('Μπισκότο Oreo', 'Oreo'), 0.9], [L('Αμύγδαλο', 'Almond'), 0.9],
+          [L('Φουντούκι', 'Hazelnut'), 0.9], [L('Καρύδι', 'Walnut'), 0.9], ['Caprice', 1.1],
+          [L('Τρούφα σοκολάτα', 'Chocolate truffle'), 0.9], [L('Μπανάνα', 'Banana'), 0.7],
+          ['Lila Pause', 1.3], ['Kinder Bueno', 1.3], [L('Σοκοφρέτα γάλακτος', 'Milk chocolate wafer'), 1.2],
+        ],
+      },
+      {
+        title: L('Αλμυρά υλικά', 'Savoury fillings'),
+        items: [
+          [L('Τυρί gouda', 'Gouda'), 1.3], [L('Τυρί edam', 'Edam'), 1.3], ['Cheddar', 1.4], ['Philadelphia', 1.4],
+          [L('Ζαμπόν', 'Ham'), 0.8], [L('Γαλοπούλα', 'Turkey'), 0.9], [L('Μπέικον', 'Bacon'), 0.9],
+          [L('Σαλάμι αέρος', 'Air-dried salami'), 0.9], [L('Φιλέτο κοτόπουλο', 'Chicken fillet'), 1.5],
+          [L('Κοτομπουκιές', 'Breaded chicken strips'), 1.6], [L('Μπιφτέκι μοσχαρίσιο 100%', '100% beef patty'), 1.9],
+          [L('Ντομάτα', 'Tomato'), 0.6], [L('Λόλα', 'Lollo'), 0.6], [L('Ελιά ροδέλα', 'Sliced olives'), 0.5],
+          [L('Καλαμπόκι', 'Corn'), 0.6], [L('Πιπεριά', 'Pepper'), 0.6], [L('Μαγιονέζα', 'Mayonnaise'), 0.5],
+          [L('Κέτσαπ', 'Ketchup'), 0.2], [L('Μουστάρδα', 'Mustard'), 0.2], ["Caesar's sauce", 0.9],
+          ['Rose sauce', 0.9], [L('Πατάτες τηγανητές', 'Fries'), 1],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sweets', title: L('Γλυκά (Ζάγκας)', 'Desserts (Zagkas)'),
+    items: [['Banoffee', 2.9], ['Cheesecake', 2.9], [L('Προφιτερόλ', 'Profiterole'), 2.9], ['Sweet Dubai', 3.2], ['Black Forest', 3.2]],
+  },
+  {
+    id: 'snacks', title: L('Γλυκά snacks (Red Almond)', 'Sweet snacks (Red Almond)'),
+    items: [
+      [L('Mini Soft Cookies Βανίλια 100γρ', 'Mini Soft Cookies, vanilla, 100g'), 2.7],
+      [L('Mini Brownies Σοκολάτα 100γρ', 'Mini Brownies, chocolate, 100g'), 2.7],
+      [L('Mini Γκοφρετάκια 100γρ', 'Mini wafers, 100g'), 2.7],
+      [L('Mini Γκοφρετάκια Φράουλα 100γρ', 'Mini wafers, strawberry, 100g'), 2.7],
+      [L('Κριτσινοκούλουρο Ηλιόσπορος 100γρ', 'Sunflower seed breadstick ring, 100g'), 2.7],
+      [L('Κριτσινάκι με Επικάλυψη Σοκολάτας', 'Chocolate-coated breadstick'), 2.7],
+    ],
+  },
+  {
+    id: 'drinks', title: L('Αναψυκτικά', 'Soft drinks'),
+    items: [
+      [L('Λουξ', 'Loux'), 1.5], ['Monster', 2.5], ['Red Bull', 2.5], ['Hell', 1.5], ['Amita Motion', 1.8],
+      ['Coca Cola', 1.5], [L('Σόδα Schweppes', 'Schweppes soda'), 1.5], ['Sprite', 1.5], ['Fanta', 1.5],
+      [L('Τσάι Λεμόνι', 'Iced tea, lemon'), 1.5], [L('Τσάι Ροδάκινο', 'Iced tea, peach'), 1.5], [L('Νερό', 'Water'), 0.5],
+    ],
+  },
+  {
+    id: 'beer', title: L('Μπύρες', 'Beer'), cols: L(['Τραπέζι', 'Take away'], ['Table', 'Take away']),
+    note: [L('Μπουκάλι 500ml.', 'Bottle, 500ml.')],
     items: [['Amstel', 4, 3], ['Alfa', 4, 3], ['Heineken', 4, 3.5], ['Corona', 4, 3.5], ['Kaiser', 4, 3.5], ['Fischer', 4, 3.5]],
   },
 ];

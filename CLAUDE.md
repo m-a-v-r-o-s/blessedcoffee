@@ -23,4 +23,4 @@ from there. Kamatero gaps are `TODO`s in that file.
 - [x] Lighthouse mobile, local: home perf 96, a11y 100, CLS 0, LCP 2.5s; menu/shop pages 100 perf
 - [ ] PageSpeed Insights on the live site after deploy
 - [ ] Search Console: resubmit `https://www.blessed.cafe/sitemap.xml` (new URLs, manual step)
-- [ ] Kamatero: hours, delivery links, menu, photos, Google Business Profile
+- [ ] Kamatero: delivery links, photos, Google Business Profile
