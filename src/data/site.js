@@ -10,12 +10,19 @@ export const SOCIAL = {
 
 export const RATING = { score: 4.8, count: '100+', url: 'https://maps.app.goo.gl/LaRvUkWyq7bKAcDt5' };
 
-// Background music for the screens in the shops (/tv/...), from the shop's own YouTube playlist:
-// `playlist` is the id after "list=" in the playlist's URL. The browser on the TV has to be signed
-// in to the shop's YouTube account for Premium to apply and the music to run without ads. A screen
-// can also be sent a playlist for the evening with ?list=... , without a deploy.
+// Background music for the screens in the shops (/tv/...). Each station is a YouTube playlist the
+// staff can pick from the panel on screen; `list` is the id after "list=" in the playlist's URL.
+//
+// Two things to know before filling these in. Save the mix you want into the shop's own account
+// first ("Save playlist" on YouTube) and use the saved PL... id: YouTube's auto-generated mixes
+// (RD...) are built for its own apps and usually refuse to play in an embed. And the browser on the
+// TV has to be signed in to that account, or Premium does not apply and the ads come back.
+//
+// ?list=... plays any playlist on a screen for one evening, without a deploy.
 export const MUSIC = {
-  playlist: null, // TODO: the shop's YouTube playlist id (PL...)
+  stations: [
+    // TODO: the shop's playlists, e.g. { name: 'Deep House', list: 'PL...' }
+  ],
   shuffle: true,
 };
 

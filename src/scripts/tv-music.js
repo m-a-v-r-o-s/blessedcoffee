@@ -1,16 +1,18 @@
 /* global YT */ // the player API, from the script this file loads
-// Background music for the in-shop screen, played from the shop's own YouTube playlist through the
-// TV's speakers. The panel is how staff start and steer it; once music is playing it fades out and
-// comes back on the first touch of the remote.
+// Background music for the in-shop screen, played from the shop's YouTube playlists through the
+// TV's speakers. The panel is how staff start it and switch between stations; once music is
+// playing it fades out, and comes back on the first touch of the remote.
 //
-// Three things make this work unattended, and all three are easy to lose:
+// Four things make this work unattended, and all four are easy to lose:
 //   - Autoplay. A browser will not start audible playback without someone pressing something, so
-//     the panel opens asking to be pressed. Turn autoplay on in the kiosk app and `wanted` below
-//     starts the music by itself after a reboot instead.
+//     the panel opens asking to be pressed. Turn autoplay on in the kiosk app and the station the
+//     shop last chose starts by itself after a reboot instead.
 //   - YouTube stops a long session nobody is watching ("Video paused. Continue watching?"). That
 //     arrives as an unasked-for pause, so an unasked-for pause is resumed.
 //   - A video can go private or region-blocked overnight. An error skips to the next one rather
 //     than leaving the room silent.
+//   - A TV remote is a d-pad. While the panel has focus the arrows and OK belong to it, so the
+//     shortcuts below stand aside and let the browser move focus between the buttons as usual.
 const panel = document.querySelector('[data-music]');
 
 let player = null;
@@ -20,26 +22,38 @@ let wanted = false;
 
 export const musicPlaying = () => playing;
 
-const REMEMBER = 'bc_tv_music';
-const remember = (v) => { try { localStorage.setItem(REMEMBER, v ? '1' : '0'); } catch { /* private mode */ } };
-const remembered = () => { try { return localStorage.getItem(REMEMBER) === '1'; } catch { return false; } };
+const WANTED = 'bc_tv_music';
+const STATION = 'bc_tv_station';
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
+const load = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 
 if (panel) start();
 
 function start() {
   const q = new URLSearchParams(location.search);
-  // ?list= wins, so a playlist can be tried on the TV without waiting for a deploy.
-  const list = q.get('list') || panel.dataset.list;
-  if (!list) return; // No playlist set yet: no panel, no dead buttons.
+  let stations = [];
+  try { stations = JSON.parse(panel.dataset.stations || '[]'); } catch { stations = []; }
+  // ?list= wins over the configured stations, so a playlist can be tried on a screen without
+  // waiting for a deploy.
+  const one = q.get('list');
+  if (one) stations = [{ name: q.get('name') || 'Λίστα', list: one }];
+  if (!stations.length) return; // Nothing set up yet: no panel, no dead buttons.
 
   panel.hidden = false;
   const title = panel.querySelector('[data-music-title]');
   const toggle = panel.querySelector('[data-music-toggle]');
   const hint = panel.querySelector('[data-music-hint]');
+  const stationName = panel.querySelector('[data-music-station]');
+  const stationsRow = panel.querySelector('[data-music-stations-row]');
+  if (stationsRow) stationsRow.hidden = stations.length < 2;
+
+  const saved = stations.findIndex((s) => s.list === load(STATION));
+  let at = saved === -1 ? 0 : saved;
 
   const say = (text) => { if (title) title.textContent = text; };
   const paint = () => {
     panel.classList.toggle('is-on', playing);
+    if (stationName) stationName.textContent = stations[at].name;
     if (toggle) {
       toggle.textContent = playing ? '⏸' : '▶';
       toggle.setAttribute('aria-label', playing ? 'Παύση μουσικής' : 'Έναρξη μουσικής');
@@ -51,7 +65,7 @@ function start() {
     player = new YT.Player(panel.querySelector('[data-music-mount]'), {
       host: 'https://www.youtube.com', // not the nocookie host: Premium needs the signed-in session
       playerVars: {
-        listType: 'playlist', list, loop: 1, autoplay: 0,
+        listType: 'playlist', list: stations[at].list, loop: 1, autoplay: 0,
         controls: 0, disablekb: 1, modestbranding: 1, rel: 0, playsinline: 1, iv_load_policy: 3,
       },
       events: {
@@ -60,7 +74,7 @@ function start() {
           say('Έτοιμο');
           paint();
           // Only works where the kiosk app allows autoplay; harmless where it does not.
-          if (remembered()) play();
+          if (load(WANTED) === '1') play();
         },
         onStateChange: (e) => {
           playing = e.data === YT.PlayerState.PLAYING;
@@ -80,23 +94,37 @@ function start() {
   api.src = 'https://www.youtube.com/iframe_api';
   document.head.append(api);
 
-  const play = () => { wanted = true; remember(true); player?.playVideo(); };
-  const pause = () => { wanted = false; remember(false); player?.pauseVideo(); };
+  const play = () => { wanted = true; save(WANTED, '1'); player?.playVideo(); };
+  const pause = () => { wanted = false; save(WANTED, '0'); player?.pauseVideo(); };
+
+  const station = (step) => {
+    at = (at + step + stations.length) % stations.length;
+    save(STATION, stations[at].list);
+    say(stations[at].name);
+    paint();
+    if (!player) return;
+    // Switching while the room is listening should keep the room listening.
+    if (wanted) player.loadPlaylist({ listType: 'playlist', list: stations[at].list });
+    else player.cuePlaylist({ listType: 'playlist', list: stations[at].list });
+    if (panel.dataset.shuffle === '') player.setShuffle(true);
+  };
 
   toggle?.addEventListener('click', () => { if (playing) pause(); else play(); });
-  panel.querySelector('[data-music-next]')?.addEventListener('click', () => player?.nextVideo());
   panel.querySelector('[data-music-prev]')?.addEventListener('click', () => player?.previousVideo());
+  panel.querySelector('[data-music-next]')?.addEventListener('click', () => player?.nextVideo());
+  panel.querySelector('[data-music-station-prev]')?.addEventListener('click', () => station(-1));
+  panel.querySelector('[data-music-station-next]')?.addEventListener('click', () => station(1));
 
-  // A TV remote is a d-pad: left and right already step the boards (src/scripts/tv.js), so music
-  // takes OK, up, down and N. Volume here rather than the TV's own, so the shop can nudge it
-  // without leaving the page.
+  // Shortcuts for a remote held in front of the screen, but only while the panel does not have
+  // focus: with focus inside it, the d-pad is moving between its buttons and OK is pressing one.
   addEventListener('keydown', (e) => {
-    if (!player) return;
+    if (!player || panel.contains(document.activeElement)) return;
     const k = e.key.toLowerCase();
     if (e.key === 'Enter') { e.preventDefault(); if (playing) pause(); else play(); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); player.setVolume(Math.min(100, player.getVolume() + 5)); }
     else if (e.key === 'ArrowDown') { e.preventDefault(); player.setVolume(Math.max(0, player.getVolume() - 5)); }
     else if (k === 'n') player.nextVideo();
+    else if (k === 's') station(1);
   });
 
   paint();
