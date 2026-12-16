@@ -26,6 +26,12 @@ npm run lint
 
 - Kamatero facts still missing are marked `TODO` in `src/data/site.js` (delivery links)
   and show as "coming soon" on the site. Fill them in there.
+- `/tv/patisia` and `/tv/kamatero` are the menu boards for the screens inside the shops: the same
+  `MENU`, dealt onto boards the screen cycles through, on a 16:9 stage that fits whatever it is
+  given. Change a price in `src/data/site.js` and the screens have it on the next deploy. They are
+  noindex and out of the sitemap. `?board=2` freezes one, `?safe=5` pulls the content further from
+  the edges on a TV that overscans, `?s=20` sets the seconds per board; arrows step, space holds,
+  F goes fullscreen. How the sections are split across boards is the `PLAN` in `src/pages/tv/`.
 - The visitor's chosen shop (`html[data-shop]`) drives the order and call buttons on every page.
 - The 3D cup (`src/scripts/cup.js`) is lazy-loaded with three.js when it scrolls into view. It is the one
   cup model: `social/cup/cup.html` imports its `studioScene()` for every social still, reel and the GLB.

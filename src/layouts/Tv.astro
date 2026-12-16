@@ -1,0 +1,52 @@
+---
+// Shell for the screens inside the shops. Nothing from the website's chrome: no header, footer,
+// cookie banner or order sheet, and noindex, because nobody browses here.
+//
+// The page is one 16:9 stage that fits whatever it is given — the TV over HDMI, or a browser
+// window while you work on it. The stage is a size container, so every length below and in the
+// pages is written in cqw/cqh against that one board and scales with it. 1cqw = 19.2px at 1080p.
+import '@fontsource/fira-sans-extra-condensed/800.css';
+import '@fontsource-variable/commissioner';
+import '@fontsource/fira-mono/400.css';
+import '@fontsource/fira-mono/500.css';
+import '../styles/global.css';
+import dispEl from '@fontsource/fira-sans-extra-condensed/files/fira-sans-extra-condensed-greek-800-normal.woff2?url';
+import dispEn from '@fontsource/fira-sans-extra-condensed/files/fira-sans-extra-condensed-latin-800-normal.woff2?url';
+import textEl from '@fontsource-variable/commissioner/files/commissioner-greek-wght-normal.woff2?url';
+
+// Stamped at build time. The screen polls it to notice a deploy (src/scripts/tv.js).
+const { title, build } = Astro.props;
+---
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="build" content={build} />
+  <meta name="theme-color" content="#0b0b0b" />
+  <meta name="color-scheme" content="dark" />
+  <title>{title}</title>
+  {[dispEl, dispEn, textEl].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+</head>
+<body>
+  <div class="stage"><slot /></div>
+  <script>import '../scripts/tv.js';</script>
+  <style>
+    html, body { height: 100%; }
+    /* Black around the board, so a screen that is not exactly 16:9 letterboxes instead of stretching. */
+    body { margin: 0; background: #000; overflow: hidden; display: grid; place-items: center; }
+    body[data-idle] { cursor: none; }
+
+    .stage {
+      position: relative; overflow: hidden;
+      width: min(100vw, calc(100dvh * 16 / 9));
+      height: min(100dvh, calc(100vw * 9 / 16));
+      container-type: size;
+      background: var(--ink); color: var(--on-ink);
+      /* Percent of the board kept clear of content, for TVs that overscan. ?safe=N overrides it. */
+      --safe: 3.4;
+    }
+  </style>
+</body>
+</html>

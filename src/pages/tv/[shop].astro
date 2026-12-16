@@ -1,0 +1,176 @@
+---
+// The menu board for the screen hanging in a shop. One page per shop: /tv/kamatero, /tv/patisia.
+// Same prices as the website because it is the same MENU in src/data/site.js — change a price there
+// and the screen has it on its next deploy, with nothing to unplug.
+//
+// The whole menu does not fit on one readable 1080p screen, so it is split into boards that the
+// screen cycles through (src/scripts/tv.js). Sizes are in cqw against the 1920x1080 stage.
+import Tv from '../../layouts/Tv.astro';
+import { MENU, SHOPS, shop as findShop, address, phoneText, price } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return SHOPS.map((s) => ({ params: { shop: s.id } }));
+}
+
+const lang = 'el';
+const { shop } = Astro.params;
+const s = findShop(shop);
+
+// The sections this shop actually serves (a section with `only` belongs to one shop).
+const secs = MENU.filter((m) => !m.only || m.only === shop);
+
+// How the sections are dealt onto boards, in order. `cols` is the column count and `feature` lifts a
+// section out as the banner across the top. Sections named here that this shop does not serve are
+// skipped; anything not named gets a board of its own at the end, so nothing can quietly fall off
+// the menu. A board left holding one section spreads that section across its columns instead, and
+// `tight` then keeps each of its groups whole in one column — right where the groups are short
+// enough to fall that way, wrong for a group longer than a column, which needs to break.
+const PLAN = [
+  { ids: ['coffee'], cols: 2, feature: 'morning', tight: true },
+  { ids: ['hot', 'drinks', 'beer'], cols: 3 },
+  { ids: ['pastries', 'sandwiches', 'baguettes'], cols: 2 },
+  { ids: ['club', 'burger', 'sweets', 'snacks'], cols: 2 },
+  { ids: ['crepes'], cols: 4 },
+];
+
+const groups = (sec) => sec.groups ?? [{ items: sec.items }];
+// Roughly how much there is to read on a board, to give a dense one longer on screen.
+const weight = (sec) => groups(sec).reduce((n, g) => n + g.items.length + (g.title ? 1 : 0), 0) + (sec.note?.length ?? 0) + 2;
+
+const planned = new Set(PLAN.flatMap((b) => [...b.ids, b.feature]));
+const boards = [
+  ...PLAN.map((b) => ({ ...b, feature: secs.find((m) => m.id === b.feature), secs: b.ids.map((id) => secs.find((m) => m.id === id)).filter(Boolean) })),
+  // Anything the plan above forgot, so a new section in site.js still reaches the screen.
+  ...secs.filter((m) => !planned.has(m.id)).map((m) => ({ cols: 2, secs: [m] })),
+]
+  .filter((b) => b.secs.length)
+  .map((b) => ({ ...b, solo: b.secs.length === 1, dwell: Math.min(24, Math.max(10, Math.round(5 + b.secs.reduce((n, m) => n + weight(m), 0) * 0.4))) }));
+
+const cols = (sec) => (Array.isArray(sec.cols) ? sec.cols : sec.cols?.[lang]);
+// A name or description is a plain string when it reads the same in both languages, or { el, en }.
+const txt = (v) => (typeof v === 'string' ? v : v[lang]);
+// [name, price] / [name, price, price] / [name, price, description].
+const row = (r) => ({ name: r[0], prices: r.filter((v) => typeof v === 'number'), desc: r.slice(1).find((v) => typeof v !== 'number') });
+const BUILD = Date.now().toString(36);
+---
+<Tv title={`${s.name} — οθόνη μενού`} build={BUILD}>
+  <div class="frame">
+    <header class="bar">
+      <p class="mark">Blessed Coffee <span>&</span> Spirits</p>
+      <p class="where">{s.area[lang]}</p>
+      <p class="clock mono" data-clock></p>
+    </header>
+
+    <div class="deck">
+      {boards.map((b, i) => (
+        <section
+          class:list={['board', { 'is-on': i === 0 }]}
+          data-board
+          data-dwell={b.dwell}
+          data-cols={b.cols}
+          data-solo={b.solo ? '' : undefined}
+          data-tight={b.tight ? '' : undefined}
+          aria-hidden={i > 0 ? 'true' : undefined}
+        >
+          {b.feature && (
+            <div class="deal">
+              <p class="deal-t display">{b.feature.title[lang]}</p>
+              <p class="deal-n">{txt(b.feature.items[0][0])}</p>
+              <p class="deal-p mono">{price(b.feature.items[0][1])}</p>
+              {b.feature.note?.map((n) => <p class="deal-note">{txt(n)}</p>)}
+            </div>
+          )}
+          <div class="cols">
+            {b.secs.map((sec) => (
+              <section class="sec">
+                <h2 class="display">{sec.title[lang]}</h2>
+                {cols(sec) && <p class="heads">{cols(sec).map((c) => <span>{c}</span>)}</p>}
+                {groups(sec).map((g) => (
+                  <>
+                    {g.title && <h3 class="grp">{txt(g.title)}</h3>}
+                    <ul>
+                      {g.items.map(row).map(({ name, prices, desc }) => (
+                        <li>
+                          <span class="n"><span class="t">{txt(name)}</span>{desc && <span class="d">{txt(desc)}</span>}</span>
+                          <span class="p">{prices.map((p) => <span class="mono">{price(p)}</span>)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ))}
+                {sec.note?.map((n) => <p class="note">{txt(n)}</p>)}
+              </section>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <footer class="foot">
+      <p>{address(s, lang)} · {phoneText(s.phones[0])}</p>
+      <p class="legal">Ο καταναλωτής δεν έχει υποχρέωση να πληρώσει εάν δεν λάβει το νόμιμο παραστατικό στοιχείο (απόδειξη – τιμολόγιο).</p>
+      <p class="site">blessed.cafe</p>
+    </footer>
+  </div>
+  <div class="prog" aria-hidden="true"><i data-prog></i></div>
+</Tv>
+
+<style>
+  .frame { position: absolute; inset: calc(var(--safe) * 1cqh) calc(var(--safe) * 1cqw); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 1.6cqh; }
+
+  /* Top and bottom strips stay put; only the deck between them changes. */
+  .bar { display: flex; align-items: baseline; gap: 1.6cqw; padding-bottom: 1.1cqh; border-bottom: 0.18cqw solid var(--on-ink); }
+  .mark { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 2.3cqw; line-height: 1; letter-spacing: 0.01em; }
+  .mark span { color: var(--amber); }
+  .where { margin-left: auto; font: 500 1.15cqw/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); }
+  .clock { font-size: 1.15cqw; line-height: 1; color: var(--on-ink-muted); font-variant-numeric: tabular-nums; }
+
+  .deck { position: relative; }
+  .board { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 1.8cqh; opacity: 0; visibility: hidden; transform: translateY(1.2cqh); transition: opacity 560ms var(--ease-out), transform 640ms var(--spring-smooth), visibility 0s linear 640ms; --t: 1; }
+  .board.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  @media (prefers-reduced-motion: reduce) { .board { transition-duration: 200ms; transform: none; } }
+
+  /* --t scales every word on a board at once. It is 1 here, which always fits; the screen then
+     grows each board's own to fill the space it has (the fit() in src/scripts/tv.js). */
+
+  .deal { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.4cqh 1.4cqw; padding: 1.5cqh 1.8cqw; border: 0.14cqw solid var(--amber); border-radius: 0.9cqw; background: rgb(214 145 63 / 0.08); }
+  .deal-t { font-size: 2.4cqw; line-height: 0.9; color: var(--amber); grid-row: span 2; }
+  .deal-n { font-size: 1.8cqw; line-height: 1.15; }
+  .deal-p { font-size: 2.6cqw; line-height: 1; font-weight: 500; grid-row: span 2; }
+  .deal-note { grid-column: 2; font-size: 1.15cqw; line-height: 1.2; color: var(--on-ink-muted); }
+
+  .cols { flex: 1; min-height: 0; column-gap: 3cqw; column-fill: balance; columns: var(--n, 2); }
+  .board[data-cols='3'] .cols { --n: 3; }
+  .board[data-cols='4'] .cols { --n: 4; }
+    /* Several sections to a board: each keeps to its own column. One section: it spreads over all of
+     them, under a heading and above a note that run the full width. */
+  .sec { break-inside: avoid; }
+  .sec + .sec { margin-top: 2.4cqh; }
+  .board[data-solo] .sec { break-inside: auto; }
+  .board[data-solo] h2, .board[data-solo] .note { column-span: all; }
+  /* On a tight board no item is stranded at the top of a column under another group's heading. */
+  .board[data-tight] ul { break-inside: avoid; }
+
+  .sec h2 { font-size: calc(2.3cqw * var(--t)); line-height: 0.95; margin-bottom: 0.9cqh; padding-bottom: 0.5cqh; border-bottom: 0.14cqw solid var(--on-ink); break-after: avoid; }
+  .grp { font: 500 calc(1.05cqw * var(--t))/1.2 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); margin: 1.5cqh 0 0.5cqh; break-after: avoid; }
+  .sec h2 + .grp, .heads + .grp { margin-top: 0.8cqh; }
+
+  /* Column headings (the two beer prices). Width matches .p span below so they line up. */
+  .heads { display: flex; justify-content: flex-end; gap: 1.4cqw; font: 500 0.95cqw/1.2 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-ink-muted); margin-top: -0.3cqh; }
+  .heads span { min-width: 5cqw; text-align: right; }
+
+  li { display: flex; align-items: baseline; gap: 1.4cqw; padding: 0.75cqh 0; border-bottom: 0.07cqw solid var(--line-ink); break-inside: avoid; }
+  .n { flex: 1; font-size: calc(1.5cqw * var(--t)); line-height: 1.2; font-weight: 500; }
+  .d { display: block; margin-top: 0.25cqh; font-size: calc(1.02cqw * var(--t)); line-height: 1.25; font-weight: 400; color: var(--on-ink-muted); text-wrap: pretty; }
+  .p { display: flex; gap: 1.4cqw; font-size: calc(1.5cqw * var(--t)); line-height: 1.2; font-weight: 500; color: var(--amber); white-space: nowrap; }
+  .p span { min-width: 5cqw; text-align: right; }
+  .note { margin-top: 0.9cqh; font-size: calc(1.05cqw * var(--t)); line-height: 1.3; color: var(--on-ink-muted); }
+
+  .foot { display: flex; align-items: baseline; gap: 1.6cqw; padding-top: 1cqh; border-top: 0.07cqw solid var(--line-ink); font-size: 1.05cqw; line-height: 1.2; color: var(--on-ink-muted); }
+  .legal { flex: 1; font-size: 0.85cqw; }
+  .site { font: 500 1.05cqw/1.2 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
+
+  /* How long is left on this board. */
+  .prog { position: absolute; left: 0; right: 0; bottom: 0; height: 0.28cqw; background: var(--line-ink); }
+  .prog i { display: block; height: 100%; width: 0; background: var(--amber); }
+</style>
