@@ -58,7 +58,7 @@ const popout = (id, shop, caption) => {
   const pw = H * ar, px = (W - pw) / 2; // the photo covers the frame by height
   const from = { l: px + m.x * pw, t: m.y * H, w: m.w * pw, h: m.h * H };
   const toH = 780, toW = toH * from.w / from.h, to = { l: (W - toW) / 2, t: 1440 - toH, w: toW, h: toH };
-  const prices = 'ESPRESSO 1.80€ · FREDDO ESPRESSO 2.30€ · CAPPUCCINO 2.60€ · FREDDO CAPPUCCINO 2.60€ · ';
+  const prices = 'ESPRESSO 2€ · FREDDO ESPRESSO 2.30€ · CAPPUCCINO 2.60€ · FREDDO CAPPUCCINO 2.60€ · ';
   return {
     id, shop, seconds: 9, caption,
     html: `<div class="abs" style="inset:0;background:${GOLD}"></div>
@@ -90,12 +90,12 @@ const popout = (id, shop, caption) => {
 
 const REELS = [
   popout('v2-popout', 'patisia', {
-    el: 'Ένα ποτήρι, βγαλμένο από τη φωτογραφία του. Espresso 1.80€, freddo espresso 2.30€, cappuccino 2.60€, freddo cappuccino 2.60€. Ρόδου 68, κάθε μέρα από τις 06:00.',
-    en: 'One cup, lifted out of its photo. Espresso €1.80, freddo espresso €2.30, cappuccino €2.60, freddo cappuccino €2.60. Rodou 68, every day from 6am.',
+    el: 'Ένα ποτήρι, βγαλμένο από τη φωτογραφία του. Espresso 2€, freddo espresso 2.30€, cappuccino 2.60€, freddo cappuccino 2.60€. Ρόδου 68, κάθε μέρα από τις 06:00.',
+    en: 'One cup, lifted out of its photo. Espresso €2, freddo espresso €2.30, cappuccino €2.60, freddo cappuccino €2.60. Rodou 68, every day from 6am.',
   }),
   popout('k-popout', 'kamatero', {
-    el: 'Espresso 1.80€, freddo espresso 2.30€, cappuccino 2.60€, freddo cappuccino 2.60€. Καματερό, Κωστή Παλαμά 17Α, κάθε μέρα από τις 06:00.',
-    en: 'Espresso €1.80, freddo espresso €2.30, cappuccino €2.60, freddo cappuccino €2.60. Kamatero, Kosti Palama 17A, every day from 6am.',
+    el: 'Espresso 2€, freddo espresso 2.30€, cappuccino 2.60€, freddo cappuccino 2.60€. Καματερό, Κωστή Παλαμά 17Α, κάθε μέρα από τις 06:00.',
+    en: 'Espresso €2, freddo espresso €2.30, cappuccino €2.60, freddo cappuccino €2.60. Kamatero, Kosti Palama 17A, every day from 6am.',
   }),
   // Zoom: starts inside the crema, pulls back to the whole shot, then the price.
   {
@@ -104,7 +104,7 @@ const REELS = [
       <div class="abs" id="shade" style="inset:0;opacity:0;background:linear-gradient(180deg,rgba(8,8,8,.55) 0%,rgba(8,8,8,0) 22%,rgba(8,8,8,0) 45%,rgba(6,6,6,.8) 64%,rgba(6,6,6,.95) 84%)"></div>
       <img class="abs mark" id="mk" src="${logo}" style="filter:invert(1);opacity:0">
       <div class="abs kicker" id="k" style="bottom:640px;opacity:0">Ρόδου 68 · από τις 06:00</div>
-      <div class="abs say" id="t" style="bottom:450px;color:${INK};opacity:0">Espresso<br><em>1.80€.</em></div>
+      <div class="abs say" id="t" style="bottom:450px;color:${INK};opacity:0">Espresso<br><em>2€.</em></div>
       ${foot('patisia', 'dark')}`,
     frame: `(s, $) => {
       $.q('#ph').style.transform = 'scale(' + $.lerp(2.2, 1, $.io($.seg(s, 0.2, 6))) + ')';
@@ -112,8 +112,8 @@ const REELS = [
       $.show('#mk', $.seg(s, 6, 6.6), 0); $.show('#k', $.out($.seg(s, 6.1, 6.7)), 30); $.show('#t', $.out($.seg(s, 6.3, 7)), 40); $.show('#foot', $.seg(s, 6.4, 7), 0);
     }`,
     caption: {
-      el: 'Από τη σταγόνα ως το ποτήρι. Espresso 1.80€ με το δικό μας Blessed Espresso Blend. Ρόδου 68, από τις 06:00.',
-      en: 'From the drop to the cup. Espresso €1.80 with our own Blessed Espresso Blend. Rodou 68, from 6am.',
+      el: 'Από τη σταγόνα ως το ποτήρι. Espresso 2€ με το δικό μας Blessed Espresso Blend. Ρόδου 68, από τις 06:00.',
+      en: 'From the drop to the cup. Espresso €2 with our own Blessed Espresso Blend. Rodou 68, from 6am.',
     },
   },
   // Polaroids: six prints land on the table one after another, the shop last.

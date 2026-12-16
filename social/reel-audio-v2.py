@@ -19,7 +19,7 @@ V2 = {
     'v2-zoom': dict(gain_db=-2.4, drive=1.3, sec=9, bpm=84, prog='morning', groove='brush', chords='organ', arp=None,
         cues=[('run', 0.4, .3, 'vibes', (63, 67, 70, 74, 75), 1.1), ('chord', 6.3, .32, 'piano', (63, 67, 70, 74)), ('note', 6.3, .3, 'bell', 82)],
         what='Warm organ in E flat, 84 BPM, with a soft shaker. A slow vibraphone line climbs one note at a time as the camera '
-             'pulls back from the crema, then a piano chord and a bell when "Espresso 1.80€" appears.'),
+             'pulls back from the crema, then a piano chord and a bell when "Espresso 2€" appears.'),
     'v2-polaroids': dict(gain_db=-1.8, drive=1.3, sec=10, bpm=104, prog='bossa', groove='bossa', chords='pluck', arp=None,
         cues=[('knock', .5 + i * 1.05 + .45, .32, 105 + 10 * i) for i in range(6)] + [('note', 7.05, .4, 'bell', 81)],
         what='Easy bossa in A minor, 104 BPM, nylon guitar and shaker. A wood knock as each photo lands on the table, '

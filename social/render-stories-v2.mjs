@@ -99,7 +99,7 @@ const frame = (inner, g, shop, cls = '') => `<div class="card ${g.dark ? 'dark' 
   ${/photo|paper/.test(cls) ? (cls.includes('photo') ? '<div class="vig"></div>' : '') : `<img class="mark" src="${logo}"><div class="foot"><span>${ADDR[shop]}</span><span>BLESSED.CAFE</span></div>`}<div class="grain"></div></div>`;
 const rows = (items) => `<div class="rows">${items.map(([k, v]) => `<div class="row"><span>${k}</span><span class="dots"></span><span class="v">${v}</span></div>`).join('')}</div>`;
 const txt = ({ kicker = '', h = '', lede = '', extra = '' }) => (h || kicker || extra ? `<div class="txt">${kicker ? `<div class="kicker">${kicker}</div>` : ''}${h ? `<h1>${h}</h1>` : ''}${lede ? `<div class="lede">${lede}</div>` : ''}${extra}</div>` : '');
-const COFFEE = [['Espresso', '1.80€'], ['Freddo espresso', '2.30€'], ['Cappuccino', '2.60€'], ['Freddo cappuccino', '2.60€']];
+const COFFEE = [['Espresso', '2€'], ['Freddo espresso', '2.30€'], ['Cappuccino', '2.60€'], ['Freddo cappuccino', '2.60€']];
 
 // A shot, full screen (portrait) or, landscape, as a print on warm paper with the text under it. zoom: a crop of it.
 const photo = (id, { pos = '50% 50%', zoom = 1, keep = 1, cap = '', ...t } = {}) => (shop) => {
@@ -132,7 +132,7 @@ const M = 'morning', E = 'evening';
 const STORIES = [
   S('s-late', 'card', card('cream', { kicker: 'Απόψε', h: 'Ως τις<br><em>22:00.</em>', lede: 'Κάθε μέρα.' }), 'patisia', E),
   S('s-pies', 'food', photo('vitrine-pies', {}), 'patisia', M),
-  S('s-espresso-q', 'coffee', photo('crema-double', { kicker: 'Espresso · 1.80€', h: 'Σκέτος<br><em>ή γλυκός;</em>' })),
+  S('s-espresso-q', 'coffee', photo('crema-double', { kicker: 'Espresso · 2€', h: 'Σκέτος<br><em>ή γλυκός;</em>' })),
   S('s-inside', 'shop', photo('interior', { kicker: 'Μέσα', h: 'Κάτσε<br><em>λίγο.</em>', lede: '06:00 – 22:00' })),
   S('s-cup', 'cup', photo('cup-counter', {})),
   S('s-breakfast', 'card', card('gold', { kicker: '06:00', h: 'Πρωινό;', size: 150, extra: rows([['Μπουγάτσα κρέμα', '2.80€'], ...COFFEE]) }), 'patisia', M),
@@ -158,7 +158,7 @@ const STORIES = [
   S('s-sesame', 'food', photo('pastry-sesame', { zoom: 1.4, pos: '50% 55%' }), 'patisia', M),
   S('s-phone', 'staff', photo('staff-cup', { pos: '50% 30%', kicker: 'Τηλέφωνο', h: '<em>211 218 1815</em>', lede: 'Ρόδου 68, Κάτω Πατήσια' })),
   S('s-street', 'cup', photo('cup-street-left', { kicker: 'Take away', h: 'Ένας<br><em>για τον δρόμο;</em>', lede: 'Από τις 06:00' })),
-  S('s-espresso', 'card', card('black', { kicker: 'Στο μενού', h: 'Espresso<br><em>1.80€.</em>', extra: rows(COFFEE.slice(1)) })),
+  S('s-espresso', 'card', card('black', { kicker: 'Στο μενού', h: 'Espresso<br><em>2€.</em>', extra: rows(COFFEE.slice(1)) })),
   S('s-foam', 'coffee', photo('foam-macro', { kicker: 'Cappuccino', h: 'Ζεστό<br><em>ή freddo;</em>', extra: `<div style="color:#FAF6F0">${rows(COFFEE)}</div>` })),
   S('s-space', 'shop', photo('interior-wide', {})),
   S('s-beans', 'coffee', photo('beans-macro', { zoom: 1.3, kicker: 'Καλημέρα', h: 'Έναν<br><em>καφέ;</em>' }), 'patisia', M),
@@ -181,10 +181,10 @@ const KAMATERO = [
   S('ks-where', 'cup', photo('cup-counter', { keep: 0.55, cap: 'Τηλ. 210 238 8812', h: 'Κωστή Παλαμά<br><em>17Α.</em>', lede: 'Καματερό' }), 'kamatero'),
   S('ks-late', 'coffee', photo('last-drop', { zoom: 1.15, pos: '50% 100%', kicker: 'Απόψε', h: 'Ως τις<br><em>22:00.</em>', lede: 'Κάθε μέρα.' }), 'kamatero', E),
   S('ks-open', 'cut', cut({ cup: 'kamatero-front', ground: 'gold', word: '06:00', h: 820, wordTop: 420 }), 'kamatero'),
-  S('ks-crema', 'coffee', photo('crema-double', { kicker: 'Espresso · 1.80€', h: 'Σκέτος<br><em>ή γλυκός;</em>' }), 'kamatero'),
+  S('ks-crema', 'coffee', photo('crema-double', { kicker: 'Espresso · 2€', h: 'Σκέτος<br><em>ή γλυκός;</em>' }), 'kamatero'),
   S('ks-address', 'card', card('cream', { kicker: 'Καματερό', h: 'Κωστή Παλαμά<br><em>17Α.</em>', size: 120, lede: 'Κάθε μέρα 06:00 – 22:00' }), 'kamatero'),
   S('ks-phone', 'card', card('black', { kicker: 'Τηλέφωνο', h: '<em>210 238 8812</em>', size: 110, lede: 'Κωστή Παλαμά 17Α, Καματερό' }), 'kamatero'),
-  S('ks-coffee', 'cut', cut({ id: 'cup-black', ground: 'cream', h: 900, tape: 'ESPRESSO 1.80€ · FREDDO ESPRESSO 2.30€ · CAPPUCCINO 2.60€ · FREDDO CAPPUCCINO 2.60€' }), 'kamatero'),
+  S('ks-coffee', 'cut', cut({ id: 'cup-black', ground: 'cream', h: 900, tape: 'ESPRESSO 2€ · FREDDO ESPRESSO 2.30€ · CAPPUCCINO 2.60€ · FREDDO CAPPUCCINO 2.60€' }), 'kamatero'),
   S('ks-beans', 'coffee', photo('beans-macro', { zoom: 1.3, kicker: 'Καλημέρα', h: 'Έναν<br><em>καφέ;</em>' }), 'kamatero'),
 ];
 // ─── CHECKS ──────────────────────────────────────────────────────────────────

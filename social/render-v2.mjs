@@ -57,7 +57,7 @@ import glob, json, os
 from PIL import Image, ImageOps
 print(json.dumps({os.path.basename(f)[:-4]: (lambda s: s[0] / s[1])(ImageOps.exif_transpose(Image.open(f)).size) for f in glob.glob('${ROOT}/social/photos/shoot/*.jpg')}))`]).toString());
 
-const COFFEE = [['Espresso', '1.80€'], ['Freddo espresso', '2.30€'], ['Cappuccino', '2.60€'], ['Freddo cappuccino', '2.60€']];
+const COFFEE = [['Espresso', '2€'], ['Freddo espresso', '2.30€'], ['Cappuccino', '2.60€'], ['Freddo cappuccino', '2.60€']];
 const TAG_US = { el: 'Τράβα το ποτήρι σου και κάνε tag @blessedcoffee2024.', en: 'Snap your cup and tag @blessedcoffee2024.' };
 
 const CSS = `
@@ -253,7 +253,7 @@ const POSTS = [
     'The day at Rodou 68 starts at 6am: the first espresso, pies in the counter, a coffee for the road. Swipe.'),
   P('v3-team', bare('staff-profile'), 'Από τις 06:00 ως τις 22:00, κάθε μέρα, η ομάδα μας είναι εδώ. Ευχαριστούμε όσους περνάτε να πείτε καλημέρα.',
     'From 6am to 10pm, every day, our team is here. Thank you to everyone who stops by to say good morning.'),
-  P('v3-splash', bare('espresso-splash'), 'Espresso 1.80€ με το Blessed Espresso Blend. Κάθε μέρα από τις 06:00.', 'Espresso €1.80 with the Blessed Espresso Blend. Every day from 6am.'),
+  P('v3-splash', bare('espresso-splash'), 'Espresso 2€ με το Blessed Espresso Blend. Κάθε μέρα από τις 06:00.', 'Espresso €2 with the Blessed Espresso Blend. Every day from 6am.'),
   P('v3-corner', bare('corner-wide', { cap: 'Η γωνία μας.', rot: 1.5 }), 'Στη γωνία της Ρόδου 68, στα Κάτω Πατήσια. Σε περιμένουμε.', 'On the corner of Rodou 68, Kato Patisia. See you there.'),
   P('v3-review-ninaki', quote('staff-back', 'Ninaki Euangelou', '«Τα παιδιά είναι <em>καταπληκτικά.</em>»'),
     `"${REVIEWS[1].el}" Η Ninaki Euangelou στο Google Maps. Ευχαριστούμε πολύ.`, `"${REVIEWS[1].en}" Ninaki Euangelou, on Google Maps. Thank you so much.`),
@@ -266,9 +266,9 @@ const POSTS = [
     'Blessed, at Rodou 68 since 2024. Thank you to the neighbourhood for making us a regular stop.'),
   ...C('v3-space', ['interior-wide'], 'Ο χώρος μας στη Ρόδου 68: για έναν καφέ στα γρήγορα ή για λίγη ώρα παραπάνω. Σύρε.',
     'Our place at Rodou 68: for a quick coffee or for a little longer. Swipe.', { cap: 'Για λίγη ώρα παραπάνω.' }),
-  P('v3-menu', series({ ground: 'black', tag: 'Στο μενού', say: 'Espresso.<br><em>1.80€.</em>', extra: rows(COFFEE.slice(1)) }),
-    'Espresso 1.80€, freddo espresso 2.30€, cappuccino 2.60€, freddo cappuccino 2.60€. Κάθε μέρα από τις 06:00.',
-    'Espresso €1.80, freddo espresso €2.30, cappuccino €2.60, freddo cappuccino €2.60. Every day from 6am.'),
+  P('v3-menu', series({ ground: 'black', tag: 'Στο μενού', say: 'Espresso.<br><em>2€.</em>', extra: rows(COFFEE.slice(1)) }),
+    'Espresso 2€, freddo espresso 2.30€, cappuccino 2.60€, freddo cappuccino 2.60€. Κάθε μέρα από τις 06:00.',
+    'Espresso €2, freddo espresso €2.30, cappuccino €2.60, freddo cappuccino €2.60. Every day from 6am.'),
   P('v3-review-mourati', quote('crema-double', 'Mourati', '«Απ\' τους καλύτερους καφέδες που έχω <em>δοκιμάσει.</em>»'),
     `"${REVIEWS[3].el}" Mourati, στο Google Maps. Ευχαριστούμε.`, `"${REVIEWS[3].en}" Mourati, on Google Maps. Thank you.`),
   P('v3-snack', bare('snack-cup'), 'Sandwiches από 2.60€, για το μεσημέρι ή για τον δρόμο. Ρόδου 68.', 'Sandwiches from €2.60, for lunch or for the road. Rodou 68.'),
@@ -320,19 +320,19 @@ const KAMATERO = [
     'Blessed Espresso Blend, our own blend: 100% Arabica from five countries. The same one you drink in Patisia, now in Kamatero too. Swipe.'), carousel: 'k-blend' },
   ...['grinder-fill', 'crema-double'].map((s, k) => P(`k-blend-${k + 2}`, bare(s), null, null, { shop: 'kamatero', carousel: 'k-blend' })),
   K('k-menu', split({ id: 'foam-macro', ground: 'black', say: 'Ο καφές <em>μας.</em>', list: COFFEE }),
-    'Espresso 1.80€, freddo espresso 2.30€, cappuccino 2.60€, freddo cappuccino 2.60€. Κωστή Παλαμά 17Α, κάθε μέρα από τις 06:00.',
-    'Espresso €1.80, freddo espresso €2.30, cappuccino €2.60, freddo cappuccino €2.60. Kosti Palama 17A, every day from 6am.'),
+    'Espresso 2€, freddo espresso 2.30€, cappuccino 2.60€, freddo cappuccino 2.60€. Κωστή Παλαμά 17Α, κάθε μέρα από τις 06:00.',
+    'Espresso €2, freddo espresso €2.30, cappuccino €2.60, freddo cappuccino €2.60. Kosti Palama 17A, every day from 6am.'),
   K('k-0600', cut({ cup: 'kamatero-front', ground: 'gold', word: '06:00', h: 720, bottom: 1150 }),
     'Καματερό, Κωστή Παλαμά 17Α. Ανοιχτά κάθε μέρα 06:00 – 22:00.', 'Kamatero, Kosti Palama 17A. Open every day 06:00 – 22:00.'),
   K('k-crema', bare('crema-double'),
-    'Espresso 1.80€ με το Blessed Espresso Blend. Κωστή Παλαμά 17Α, από τις 06:00.', 'Espresso €1.80 with the Blessed Espresso Blend. Kosti Palama 17A, from 6am.'),
+    'Espresso 2€ με το Blessed Espresso Blend. Κωστή Παλαμά 17Α, από τις 06:00.', 'Espresso €2 with the Blessed Espresso Blend. Kosti Palama 17A, from 6am.'),
   K('k-hello', series({ ground: 'cream', tag: 'Καματερό', say: 'Κωστή<br>Παλαμά<br><em>17Α.</em>', sub: 'Κάθε μέρα 06:00 – 22:00.' }),
     'Το Blessed και στο Καματερό: Κωστή Παλαμά 17Α, κάθε μέρα 06:00 – 22:00.', 'Blessed in Kamatero too: Kosti Palama 17A, every day 06:00 – 22:00.'),
   K('k-cup-crop', crop('cup-counter', 1.9, '52% 44%'),
     'Γεύση απ\' τον παράδεισο, σε κάθε ποτήρι. Καματερό, από τις 06:00.', 'A taste of heaven in every cup. Kamatero, from 6am.'),
-  K('k-coffee-tape', cut({ id: 'cup-black', ground: 'gold', h: 820, bottom: 1150, rot: 3, tape: 'ESPRESSO 1.80€ · FREDDO ESPRESSO 2.30€ · CAPPUCCINO 2.60€ · FREDDO CAPPUCCINO 2.60€', tapeTop: 560, tapeRot: -7 }),
-    'Espresso 1.80€, freddo espresso 2.30€, cappuccino 2.60€, freddo cappuccino 2.60€. Καματερό, κάθε μέρα από τις 06:00.',
-    'Espresso €1.80, freddo espresso €2.30, cappuccino €2.60, freddo cappuccino €2.60. Kamatero, every day from 6am.'),
+  K('k-coffee-tape', cut({ id: 'cup-black', ground: 'gold', h: 820, bottom: 1150, rot: 3, tape: 'ESPRESSO 2€ · FREDDO ESPRESSO 2.30€ · CAPPUCCINO 2.60€ · FREDDO CAPPUCCINO 2.60€', tapeTop: 560, tapeRot: -7 }),
+    'Espresso 2€, freddo espresso 2.30€, cappuccino 2.60€, freddo cappuccino 2.60€. Καματερό, κάθε μέρα από τις 06:00.',
+    'Espresso €2, freddo espresso €2.30, cappuccino €2.60, freddo cappuccino €2.60. Kamatero, every day from 6am.'),
   K('k-beans', crop('beans-macro', 1.5, '50% 50%'),
     'Blessed Espresso Blend, 100% Arabica από πέντε χώρες. Και στο Καματερό.', 'Blessed Espresso Blend, 100% Arabica from five countries. In Kamatero too.'),
   K('k-notes', notes({ ground: 'cream', cup: 'kamatero-front' }),
