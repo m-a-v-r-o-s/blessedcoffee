@@ -90,8 +90,18 @@ function run() {
   prog.style.transition = `width ${ms}ms linear`;
   prog.style.width = '100%';
   // A new deploy is picked up between boards, but never while it would cut the music off.
-  timer = setTimeout(() => (stale && !musicPlaying() ? location.reload() : show(at + 1)), ms);
+  timer = setTimeout(() => (stale && !musicPlaying() ? reload() : show(at + 1)), ms);
 }
+
+// A deploy reload carries on from the next board instead of starting over at the first, so two
+// screens in one shop that were started apart stay apart after every deploy.
+const RESUME = 'bc_tv_resume';
+function reload() {
+  try { sessionStorage.setItem(RESUME, String(at + 1)); } catch { /* private mode */ }
+  location.reload();
+}
+let resume = NaN;
+try { resume = Number(sessionStorage.getItem(RESUME) ?? NaN); sessionStorage.removeItem(RESUME); } catch { /* private mode */ }
 
 function show(n) {
   boards[at].classList.remove('is-on');
@@ -105,7 +115,7 @@ function show(n) {
 if (boards.length) {
   // After the fonts land, so the measurements are of the type people will actually read.
   (document.fonts?.ready ?? Promise.resolve()).then(() => boards.forEach(fit));
-  show(Math.min(Math.max(Number(q.get('board')) || 1, 1), boards.length) - 1);
+  show(Number.isInteger(resume) && !frozen ? resume : Math.min(Math.max(Number(q.get('board')) || 1, 1), boards.length) - 1);
   // Arrows step, space holds, F goes fullscreen: enough to check the screen with a keyboard on site.
   addEventListener('keydown', (e) => {
     const k = e.key.toLowerCase();

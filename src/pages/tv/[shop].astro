@@ -5,8 +5,10 @@
 //
 // The whole menu does not fit on one readable 1080p screen, so it is split into boards that the
 // screen cycles through (src/scripts/tv.js). Sizes are in cqw against the 1920x1080 stage.
+import { Image } from 'astro:assets';
 import Tv from '../../layouts/Tv.astro';
-import { MENU, MUSIC, SHOPS, shop as findShop, address, phoneText, price } from '../../data/site.js';
+import logo from '../../assets/blessed-logo.webp';
+import { MENU, MUSIC, SHOPS, shop as findShop, price } from '../../data/site.js';
 
 export function getStaticPaths() {
   return SHOPS.map((s) => ({ params: { shop: s.id } }));
@@ -56,7 +58,7 @@ const BUILD = Date.now().toString(36);
 <Tv title={`${s.name} — οθόνη μενού`} build={BUILD}>
   <div class="frame">
     <header class="bar">
-      <p class="mark">Blessed Coffee <span>&</span> Spirits</p>
+      <p class="mark"><Image src={logo} alt="" width={64} height={64} densities={[1, 2]} loading="eager" />Blessed Coffee</p>
       <p class="where">{s.area[lang]}</p>
       <p class="clock mono" data-clock></p>
     </header>
@@ -125,7 +127,6 @@ const BUILD = Date.now().toString(36);
     </div>
 
     <footer class="foot">
-      <p>{address(s, lang)} · {phoneText(s.phones[0])}</p>
       <p class="legal">Ο καταναλωτής δεν έχει υποχρέωση να πληρώσει εάν δεν λάβει το νόμιμο παραστατικό στοιχείο (απόδειξη – τιμολόγιο).</p>
       <p class="site">blessed.cafe</p>
     </footer>
@@ -138,9 +139,10 @@ const BUILD = Date.now().toString(36);
   .frame { position: absolute; inset: calc(var(--safe) * 1cqh) calc(var(--safe) * 1cqw); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 1.6cqh; }
 
   /* Top and bottom strips stay put; only the deck between them changes. */
-  .bar { display: flex; align-items: baseline; gap: 1.6cqw; padding-bottom: 1.1cqh; border-bottom: 0.18cqw solid var(--on-ink); }
+  .bar { display: flex; align-items: center; gap: 1.6cqw; padding-bottom: 1.1cqh; border-bottom: 0.18cqw solid var(--on-ink); }
   .mark { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 2.3cqw; line-height: 1; letter-spacing: 0.01em; }
-  .mark span { color: var(--amber); }
+  .mark { display: inline-flex; align-items: center; gap: 0.9cqw; }
+  .mark img { width: 3.2cqw; height: auto; }
   .where { margin-left: auto; font: 500 1.15cqw/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); }
   .clock { font-size: 1.15cqw; line-height: 1; color: var(--on-ink-muted); font-variant-numeric: tabular-nums; }
 
@@ -189,8 +191,8 @@ const BUILD = Date.now().toString(36);
   .legal { flex: 1; font-size: 0.85cqw; }
   .site { font: 500 1.05cqw/1.2 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
 
-  /* The music panel. It waits to be pressed, then gets out of the way of the menu until the next
-     touch of the remote. Fading it leaves the player running; hiding it would stop the sound. */
+  /* The music panel. It shows on load and on any touch of the remote, then gets out of the way of the
+     menu, playing or not: a shop with two screens has music on one, and the other never shows it. Fading it leaves the player running; hiding it would stop the sound. */
   .music { position: absolute; right: 0; bottom: 0; z-index: 5; display: grid; gap: 0.8cqh; padding: 1.2cqh 1.4cqw; border: 0.07cqw solid var(--line-ink); border-radius: 0.8cqw; background: rgb(11 11 11 / 0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: opacity 600ms var(--ease-out); }
   .music.is-idle { opacity: 0; pointer-events: none; }
   .music .yt { width: 9cqw; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.5cqw; background: #000; }

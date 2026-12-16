@@ -1,7 +1,8 @@
 /* global YT */ // the player API, from the script this file loads
 // Background music for the in-shop screen, played from the shop's YouTube playlists through the
-// TV's speakers. The panel is how staff start it and switch between stations; once music is
-// playing it fades out, and comes back on the first touch of the remote.
+// TV's speakers. The panel is how staff start it and switch between stations; it fades out after a
+// few seconds whether or not music is playing (a second screen in the same shop stays silent and
+// should not wear a music panel), and comes back on the first touch of the remote.
 //
 // Four things make this work unattended, and all four are easy to lose:
 //   - Autoplay. A browser will not start audible playback without someone pressing something, so
@@ -141,15 +142,15 @@ function start() {
   });
 
   paint();
+  wake();
 }
 
-// The panel is in the way of a menu, so it leaves once the music is running and nobody is touching
-// anything. Opacity, never `display`, which would tear down the player and stop the sound.
+// The panel is in the way of a menu, so it leaves once nobody is touching anything, music or not. Opacity, never `display`, which would tear down the player and stop the sound.
 let idle;
 function wake() {
   if (!panel) return;
   panel.classList.remove('is-idle');
   clearTimeout(idle);
-  if (playing) idle = setTimeout(() => panel.classList.add('is-idle'), 6000);
+  idle = setTimeout(() => panel.classList.add('is-idle'), playing ? 6000 : 12000);
 }
 ['pointerdown', 'pointermove', 'keydown'].forEach((e) => addEventListener(e, wake, { passive: true }));
