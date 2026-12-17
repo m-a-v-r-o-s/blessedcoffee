@@ -1,0 +1,42 @@
+name: Kamatero publish
+
+# Posts blessedcoffeekamatero from social/kamatero/plan.json: every run posts whatever is due and not yet in
+# state.json, so a late run (GitHub can delay schedules by hours) only makes a post late, never lost or doubled.
+# Every 15 minutes, off the :00/:30 marks, 03-20 UTC (05:00-23:00 Athens in winter).
+
+on:
+  schedule:
+    - cron: '7,22,37,52 3-20 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kamatero-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Publish due posts
+        env:
+          KAM_IG_ACCESS_TOKEN: ${{ secrets.KAM_IG_ACCESS_TOKEN }}
+        run: node social/kamatero/post.mjs
+
+      - name: Commit updated state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add social/kamatero/state.json
+          git diff --staged --quiet || git commit -m "Advance Kamatero publish state"
+          git pull --rebase
+          git push

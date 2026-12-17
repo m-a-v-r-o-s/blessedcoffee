@@ -1,0 +1,19 @@
+[
+  {"at": "2026-12-17T08:15", "kind": "story", "id": "ks-front"},
+  {"at": "2026-12-17T19:30", "kind": "carousel", "id": "k-place", "n": 4},
+  {"at": "2026-12-18T08:15", "kind": "story", "id": "ks-food"},
+  {"at": "2026-12-19T10:30", "kind": "story", "id": "ks-blend"},
+  {"at": "2026-12-19T19:30", "kind": "image", "id": "k-food"},
+  {"at": "2026-12-20T09:30", "kind": "story", "id": "ks-call"},
+  {"at": "2026-12-21T18:30", "kind": "story", "id": "ks-bar"},
+  {"at": "2026-12-22T08:15", "kind": "story", "id": "ks-crema"},
+  {"at": "2026-12-22T11:30", "kind": "image", "id": "k-smile"},
+  {"at": "2026-12-23T08:15", "kind": "story", "id": "ks-beans"},
+  {"at": "2026-12-24T10:00", "kind": "story", "id": "ks-corner"},
+  {"at": "2026-12-25T09:30", "kind": "image", "id": "k-xmas"},
+  {"at": "2026-12-26T11:00", "kind": "story", "id": "ks-balloons"},
+  {"at": "2026-12-27T18:30", "kind": "story", "id": "ks-address"},
+  {"at": "2026-12-28T10:30", "kind": "story", "id": "ks-smile"},
+  {"at": "2026-12-28T19:30", "kind": "image", "id": "k-crema"},
+  {"at": "2026-12-29T18:30", "kind": "story", "id": "ks-grinders"}
+]
