@@ -333,8 +333,8 @@ const KAMATERO = [
     'Η γωνία μας στο Καματερό: Κωστή Παλαμά 17Α, κάθε μέρα 06:00 – 22:00. Σύρε για να δεις και μέσα.',
     'Our corner in Kamatero: Kosti Palama 17A, every day 06:00 – 22:00. Swipe to see inside.'), carousel: 'k-place' },
   ...['kam-balloons', 'kam-inside', 'kam-bar'].map((s, k) => P(`k-place-${k + 2}`, bare(s), null, null, { shop: 'kamatero', carousel: 'k-place' })),
-  // The one Christmas post (user, 2026-12-17): IMG_1224, the sandwich display under the shop's Merry Christmas sign,
-  // fridge cropped out, notices and card sticker removed. No holiday hours (not confirmed).
+  // The one Christmas post (user, 2026-12-17): IMG_1245 (sent later, not in the first zip), the sandwich display under
+  // the shop's Merry Christmas sign, fridge cropped out, Bonner label and card sticker removed. No holiday hours (not confirmed).
   K('k-xmas', bare('kam-xmas', { fest: 'Καλά Χριστούγεννα' }),
     'Καλά Χριστούγεννα από όλους μας στο Καματερό. Ευχαριστούμε που μας καλωσορίσατε στη γειτονιά, τα λέμε στην Κωστή Παλαμά 17Α.',
     'Merry Christmas from all of us in Kamatero. Thank you for welcoming us to the neighbourhood, see you at Kosti Palama 17A.'),
