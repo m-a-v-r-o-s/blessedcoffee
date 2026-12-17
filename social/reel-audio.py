@@ -468,6 +468,7 @@ def build2(rid, spec):
         mix *= np.minimum(1, (sec - t) / 1.0) * np.minimum(1, t / .01)
     return mix * (.89 / np.abs(mix).max()) * 10 ** (spec.get('gain_db', 0) / 20)  # level-matched to the approved four
 
+REDO['ad-pour-kam'] = REDO['ad-pour']  # same video with the Kamatero address, same approved track
 
 def main(out, ids):
     for rid in ids or [*REELS, *REDO]:

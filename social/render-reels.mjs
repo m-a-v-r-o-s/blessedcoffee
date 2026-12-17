@@ -526,6 +526,21 @@ const REELS = [
     },
   },
 ];
+// Kamatero version of ad-pour (2026-12-17): the bottom post is the Kamatero account, the cup prints the Kamatero phone and
+// address (photos/shoot/espresso-logo-cup-wide-kam.jpg, made by photos/cup-kam.py).
+const pour = REELS.find((r) => r.id === 'ad-pour');
+REELS.push({ ...pour, id: 'ad-pour-kam', tags: '#blessedcoffee #καματερο #kamatero #athenscoffee #καφες',
+  back: pour.back.replace('<b>blessedcoffee2024</b><span>Ρόδου 68, Κάτω Πατήσια</span>', '<b>blessedcoffeekamatero</b><span>Κωστή Παλαμά 17Α, Καματερό</span>')
+    .replace('espresso-logo-cup-wide.jpg', 'espresso-logo-cup-wide-kam.jpg')
+    // the Kamatero account's own profile picture: the white logo on black
+    // top post's caption line up to the size of the header and the action row
+    .replace('#feed .cap { position: absolute; left: 30px; right: 30px; font-size: 28px;', '#feed .cap { position: absolute; left: 30px; right: 30px; font-size: 35px;')
+    .replace('<div class="cap" style="top:932px">', '<div class="cap" style="top:922px">')
+    .replace(`<span class="av" style="background:#fff"><img src="${logo}">`, '<span class="av" style="background:#000"><img src="/social/photos/kamatero-avatar.jpg" style="width:100%;transform:none;border-radius:50%">'),
+  caption: {
+    el: 'Από τη μηχανή στο ποτήρι σου. Κωστή Παλαμά 17Α, Καματερό, 210 238 8812 (06:00 – 22:00, delivery και σε e-food).',
+    en: 'From the machine to your cup. Kosti Palama 17A, Kamatero, 210 238 8812 (06:00 – 22:00, delivery also on e-food).',
+  } });
 
 // ─── RENDER ──────────────────────────────────────────────────────────────────
 const HELPERS = `
@@ -605,7 +620,7 @@ W.save(sys.argv[2], quality=85)`, dir, `${TMP}/${reel.id}-peek.jpg`]);
     // silent still gets a (silent) audio stream: Meta can refuse a video that has none.
     ...(reel.silent ? ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'] : ['-i', `${dir}/${reel.id}.wav`]), '-c:a', 'aac', '-b:a', '192k', '-shortest',
     '-c:v', 'libx264', '-crf', '18', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', `${reel.out ? `${ROOT}/social/${reel.out}` : `${OUT}/${reel.id}.mp4`}`]);
-  if (reel.caption) writeFileSync(`${OUT}/${reel.id}.txt`, `${reel.caption.el}\n\n${reel.caption.en}\n\n${TAGS}\n`);
+  if (reel.caption) writeFileSync(`${OUT}/${reel.id}.txt`, `${reel.caption.el}\n\n${reel.caption.en}\n\n${reel.tags || TAGS}\n`);
   rmSync(dir, { recursive: true, force: true });
   console.log(`rendered ${reel.id} (${reel.seconds}s)`);
 }
