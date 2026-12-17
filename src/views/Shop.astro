@@ -10,12 +10,11 @@ import { graph } from '../data/schema.js';
 import apron_cup from '../../social/photos/shoot/apron-cup.jpg';
 import corner_wide from '../../social/photos/shoot/corner-wide.jpg';
 import crema_double from '../../social/photos/shoot/crema-double.jpg';
-import cup_black from '../../social/photos/shoot/cup-black.jpg';
-import cup_counter from '../../social/photos/shoot/cup-counter.jpg';
 import drip_close from '../../social/photos/shoot/drip-close.jpg';
 import last_drop from '../../social/photos/shoot/last-drop.jpg';
 import espresso_splash from '../../social/photos/shoot/espresso-splash.jpg';
 import foam_macro from '../../social/photos/shoot/foam-macro.jpg';
+import kam_front from '../../social/photos/shoot/kam-front.jpg';
 import interior_wide from '../../social/photos/shoot/interior-wide.jpg';
 import milk_steam from '../../social/photos/shoot/milk-steam.jpg';
 import shutter_faith_wide from '../../social/photos/shoot/shutter-faith-wide.jpg';
@@ -27,11 +26,11 @@ import storefront_day from '../../social/photos/shoot/storefront-day.jpg';
 import vitrine_pies from '../../social/photos/shoot/vitrine-pies.jpg';
 import vitrine_window from '../../social/photos/shoot/vitrine-window.jpg';
 
-// Kamatero uses only shots that don't show the Patisia shop (no storefront, shutters or jackets, no cup
-// turned to the side printed with the Rodou address and phone) and no food (its food differs). TODO: swap in real Kamatero photos when they exist.
+// Kamatero: its own storefront up top (user's phone shoot, 2026-12-16); the gallery uses only shots that don't show the
+// Patisia shop (no storefront, shutters or jackets, no cup turned to the side printed with the Rodou address and phone) and no food.
 const SETS = {
   patisia: { hero: storefront_day, card: storefront_day, gallery: [interior_wide, vitrine_window, staff_jacket, sign_round, staff_machine, vitrine_pies, corner_wide, shutter_faith_wide] },
-  kamatero: { hero: cup_counter, card: cup_black, gallery: [crema_double, milk_steam, foam_macro, last_drop, beans_pour, espresso_splash, apron_cup, drip_close] },
+  kamatero: { hero: kam_front, card: kam_front, gallery: [crema_double, milk_steam, foam_macro, last_drop, beans_pour, espresso_splash, apron_cup, drip_close] },
 };
 
 const { lang, id } = Astro.props;
