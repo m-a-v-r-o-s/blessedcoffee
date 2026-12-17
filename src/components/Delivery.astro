@@ -11,6 +11,10 @@ const t = T[lang];
 const LOGOS = { 'e-food': efood, Wolt: wolt, Box: box };
 ---
 <div class="delivery">
+  <a class="tile call btn-solid" href={`tel:${shop.phones[0]}`}>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" /></svg>
+    <span>{t.call} <span class="mono">{phoneText(shop.phones[0])}</span></span>
+  </a>
   {shop.delivery.length > 0 ? (
     <ul>
       {shop.delivery.map((d) => (
@@ -26,10 +30,6 @@ const LOGOS = { 'e-food': efood, Wolt: wolt, Box: box };
   ) : (
     <p class="soon">{t.deliverySoon}</p>
   )}
-  <a class="tile call" href={`tel:${shop.phones[0]}`}>
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" /></svg>
-    <span>{t.call} <span class="mono">{phoneText(shop.phones[0])}</span></span>
-  </a>
 </div>
 
 <style>
