@@ -191,6 +191,11 @@ const KAMATERO = [
   S('ks-food', 'food', (shop) => photo('kam-vitrine', { kicker: 'Πεινάς;', h: 'Και για<br><em>φαγητό.</em>', extra: `<div style="color:#FAF6F0">${rows(KAM_FOOD)}</div>` })(shop)
     .replace('class="shade "', 'class="shade" style="background:linear-gradient(180deg,rgba(8,8,8,.2) 0%,rgba(8,8,8,0) 14%,rgba(8,8,8,.5) 36%,rgba(6,6,6,.9) 52%,rgba(6,6,6,.95) 100%)"'), 'kamatero'),
   S('ks-blend', 'coffee', photo('blend-bag', { pos: '30% 50%' }), 'kamatero'),
+  // More of the same shoot to carry the launch month (2026-12-17).
+  S('ks-bar', 'shop', photo('kam-bar', { kicker: 'Μέσα', h: 'Κάτσε<br><em>λίγο.</em>', lede: '06:00 – 22:00' }), 'kamatero'),
+  S('ks-smile', 'staff', photo('kam-smile', {}), 'kamatero'),
+  S('ks-corner', 'shop', photo('kam-corner', { cap: 'Κωστή Παλαμά 17Α' }), 'kamatero'),
+  S('ks-balloons', 'shop', photo('kam-balloons', {}), 'kamatero'),
   S('ks-open', 'cut', cut({ cup: 'kamatero-front', ground: 'gold', word: '06:00', h: 820, wordTop: 420 }), 'kamatero'),
   S('ks-crema', 'coffee', photo('crema-double', { kicker: 'Espresso · 2€', h: 'Σκέτος<br><em>ή γλυκός;</em>' }), 'kamatero'),
   S('ks-address', 'card', card('cream', { kicker: 'Καματερό', h: 'Κωστή Παλαμά<br><em>17Α.</em>', size: 120, lede: 'Κάθε μέρα 06:00 – 22:00' }), 'kamatero'),

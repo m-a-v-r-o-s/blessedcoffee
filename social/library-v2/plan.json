@@ -375,6 +375,15 @@
    ]
   },
   {
+   "id": "k-xmas",
+   "kind": "bare",
+   "tone": "D",
+   "src": "library-v2/k-xmas.jpg",
+   "photos": [
+    "kam-inside"
+   ]
+  },
+  {
    "id": "k-smile",
    "kind": "bare",
    "tone": "D",
