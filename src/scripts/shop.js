@@ -23,7 +23,7 @@ function athensMinutes() {
 const toMin = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
 
 // Today in Athens as YYYY-MM-DD, to compare with a shop's opening day (data-from).
-const athensDate = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Athens' }).format(new Date());
+const athensDate = (ms = Date.now()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Athens' }).format(new Date(ms));
 
 // ponytail: same hours every day and closing before midnight; per-day hours need a weekday lookup here.
 function paintPills() {
@@ -31,9 +31,13 @@ function paintPills() {
   for (const e of document.querySelectorAll('[data-from][data-after-text]')) if (today >= e.dataset.from) e.textContent = e.dataset.afterText;
   for (const p of document.querySelectorAll('.pill[data-opens]')) {
     if (p.dataset.from && today < p.dataset.from) { p.dataset.state = 'soon'; p.textContent = p.dataset.soonText; continue; }
+    const closed = (p.dataset.closedDays || '').split(' ');
+    if (closed.includes(today)) { p.dataset.state = 'closed'; p.textContent = p.dataset.closedDayText; continue; }
     const open = now >= toMin(p.dataset.opens) && now < toMin(p.dataset.closes);
     p.dataset.state = open ? 'open' : 'closed';
-    p.textContent = open ? p.dataset.openText : p.dataset.closedText;
+    // after closing on the eve of a closed day, don't promise tomorrow's opening time
+    const shut = now >= toMin(p.dataset.closes) && closed.includes(athensDate(Date.now() + 864e5));
+    p.textContent = open ? p.dataset.openText : shut ? p.dataset.closedNowText : p.dataset.closedText;
   }
 }
 paintPills();

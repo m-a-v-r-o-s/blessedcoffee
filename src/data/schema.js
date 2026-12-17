@@ -1,5 +1,5 @@
 // JSON-LD entity graph: one organisation, one CafeOrCoffeeShop per shop. Only facts from site.js.
-import { SITE, SOCIAL } from './site.js';
+import { SITE, SOCIAL, CLOSED } from './site.js';
 import { url } from '../i18n.js';
 
 const ORG_ID = `${SITE}/#org`;
@@ -38,7 +38,7 @@ const cafe = (s, lang) => ({
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
       opens: s.hours.opens,
       closes: s.hours.closes,
-    }],
+    }, ...CLOSED.map((d) => ({ '@type': 'OpeningHoursSpecification', opens: '00:00', closes: '00:00', validFrom: d, validThrough: d }))],
   }),
   ...(s.delivery.length && { sameAs: s.delivery.map((d) => d.url) }),
 });

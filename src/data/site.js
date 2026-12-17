@@ -29,6 +29,9 @@ export const MUSIC = {
   shuffle: true,
 };
 
+// Whole days both shops are closed (Athens dates): the pills say so, the schema lists them as special hours.
+export const CLOSED = ['2027-01-01']; // New Year's Day only (owners, 2026-12-17)
+
 // hours: null = not published yet, delivery: [] = no delivery links yet. Both render as "coming soon".
 export const SHOPS = [
   {
