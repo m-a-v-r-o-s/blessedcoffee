@@ -22,6 +22,15 @@
    ]
   },
   {
+   "id": "v3-blend",
+   "kind": "bare",
+   "tone": "D",
+   "src": "library-v2/v3-blend.jpg",
+   "photos": [
+    "blend-bag"
+   ]
+  },
+  {
    "id": "v3-team",
    "kind": "bare",
    "tone": "D",
@@ -330,6 +339,58 @@
    ]
   },
   {
+   "id": "k-place-1",
+   "kind": "print",
+   "tone": "L",
+   "src": "library-v2/k-place-1.jpg",
+   "photos": [
+    "kam-street"
+   ]
+  },
+  {
+   "id": "k-place-2",
+   "kind": "bare",
+   "tone": "D",
+   "src": "library-v2/k-place-2.jpg",
+   "photos": [
+    "kam-balloons"
+   ]
+  },
+  {
+   "id": "k-place-3",
+   "kind": "bare",
+   "tone": "D",
+   "src": "library-v2/k-place-3.jpg",
+   "photos": [
+    "kam-inside"
+   ]
+  },
+  {
+   "id": "k-place-4",
+   "kind": "bare",
+   "tone": "D",
+   "src": "library-v2/k-place-4.jpg",
+   "photos": [
+    "kam-bar"
+   ]
+  },
+  {
+   "id": "k-smile",
+   "kind": "bare",
+   "tone": "D",
+   "src": "library-v2/k-smile.jpg",
+   "photos": [
+    "kam-smile"
+   ]
+  },
+  {
+   "id": "k-food",
+   "kind": "card",
+   "tone": "L",
+   "src": "library-v2/k-food.jpg",
+   "photos": []
+  },
+  {
    "id": "k-0600",
    "kind": "cutout",
    "tone": "L",
@@ -423,6 +484,7 @@
  "uses": {
   "storefront-glass": 1,
   "cup-street": 1,
+  "blend-bag": 1,
   "staff-profile": 1,
   "espresso-splash": 1,
   "corner-wide": 1,

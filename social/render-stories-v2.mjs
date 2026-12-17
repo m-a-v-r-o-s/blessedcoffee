@@ -100,6 +100,7 @@ const frame = (inner, g, shop, cls = '') => `<div class="card ${g.dark ? 'dark' 
 const rows = (items) => `<div class="rows">${items.map(([k, v]) => `<div class="row"><span>${k}</span><span class="dots"></span><span class="v">${v}</span></div>`).join('')}</div>`;
 const txt = ({ kicker = '', h = '', lede = '', extra = '' }) => (h || kicker || extra ? `<div class="txt">${kicker ? `<div class="kicker">${kicker}</div>` : ''}${h ? `<h1>${h}</h1>` : ''}${lede ? `<div class="lede">${lede}</div>` : ''}${extra}</div>` : '');
 const COFFEE = [['Espresso', '2€'], ['Freddo espresso', '2.30€'], ['Cappuccino', '2.60€'], ['Freddo cappuccino', '2.60€']];
+const KAM_FOOD = [['Μπαγκέτες', 'από 3.20€'], ['Club sandwich', 'από 7€'], ['Smash burger', '8.50€'], ['Κρέπα', 'από 2.60€']];
 
 // A shot, full screen (portrait) or, landscape, as a print on warm paper with the text under it. zoom: a crop of it.
 const photo = (id, { pos = '50% 50%', zoom = 1, keep = 1, cap = '', ...t } = {}) => (shop) => {
@@ -143,6 +144,8 @@ const STORIES = [
   S('s-hours', 'card', card('black', { kicker: 'Ωράριο', h: '06:00 –<br>22:00.', lede: 'Κάθε μέρα, και Κυριακή.' })),
   S('s-cup-black', 'cup', photo('cup-black', {})),
   S('s-corner', 'shop', photo('corner-wide', {})),
+  // The bag and the cup (a Kamatero shot, the Kamatero address on the cup erased with LaMa): the user wants it used widely (2026-12-16).
+  S('s-blend', 'coffee', photo('blend-bag', { pos: '30% 50%' })),
   S('s-pie', 'food', photo('pie-macro', {}), 'patisia', M),
   S('s-team', 'staff', photo('staff-profile', {})),
   S('s-drop', 'coffee', photo('last-drop', { zoom: 1.15, pos: '50% 100%', kicker: 'Espresso', h: 'Δεύτερος<br><em>καφές;</em>', lede: 'Ως τις 22:00' }), 'patisia', E),
@@ -180,6 +183,14 @@ const KAMATERO = [
   S('ks-opened', 'coffee', photo('milk-steam', { kicker: 'Καματερό', h: '<em>Ανοίξαμε.</em>', lede: 'Κάθε μέρα 06:00 – 22:00' }), 'kamatero'),
   S('ks-where', 'cup', photo('cup-counter', { keep: 0.55, cap: 'Τηλ. 210 238 8812', h: 'Κωστή Παλαμά<br><em>17Α.</em>', lede: 'Καματερό' }), 'kamatero'),
   S('ks-late', 'coffee', photo('last-drop', { zoom: 1.15, pos: '50% 100%', kicker: 'Απόψε', h: 'Ως τις<br><em>22:00.</em>', lede: 'Κάθε μέρα.' }), 'kamatero', E),
+  // Second batch (2026-12-16): the user's phone shots of the shop (kam-*), only the takes the user kept.
+  S('ks-front', 'shop', photo('kam-front', { cap: 'Κωστή Παλαμά 17Α', kicker: 'Καλημέρα', h: 'Ανοιχτά<br><em>από τις 06:00.</em>' }), 'kamatero', M),
+  S('ks-call', 'coffee', photo('kam-machine', { kicker: 'Τηλέφωνο', h: '<em>210 238 8812</em>', lede: 'Κωστή Παλαμά 17Α, Καματερό' }), 'kamatero'),
+  S('ks-grinders', 'shop', photo('kam-grinders', {}), 'kamatero'),
+  // Darker shade from the middle down: the price rows sit over the lit counter.
+  S('ks-food', 'food', (shop) => photo('kam-vitrine', { kicker: 'Πεινάς;', h: 'Και για<br><em>φαγητό.</em>', extra: `<div style="color:#FAF6F0">${rows(KAM_FOOD)}</div>` })(shop)
+    .replace('class="shade "', 'class="shade" style="background:linear-gradient(180deg,rgba(8,8,8,.2) 0%,rgba(8,8,8,0) 14%,rgba(8,8,8,.5) 36%,rgba(6,6,6,.9) 52%,rgba(6,6,6,.95) 100%)"'), 'kamatero'),
+  S('ks-blend', 'coffee', photo('blend-bag', { pos: '30% 50%' }), 'kamatero'),
   S('ks-open', 'cut', cut({ cup: 'kamatero-front', ground: 'gold', word: '06:00', h: 820, wordTop: 420 }), 'kamatero'),
   S('ks-crema', 'coffee', photo('crema-double', { kicker: 'Espresso · 2€', h: 'Σκέτος<br><em>ή γλυκός;</em>' }), 'kamatero'),
   S('ks-address', 'card', card('cream', { kicker: 'Καματερό', h: 'Κωστή Παλαμά<br><em>17Α.</em>', size: 120, lede: 'Κάθε μέρα 06:00 – 22:00' }), 'kamatero'),

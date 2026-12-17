@@ -88,7 +88,64 @@ const popout = (id, shop, caption) => {
   };
 };
 
+// Kamatero ad (2026-12-16, v2). The user hated v1 (a 7-shot crossfade slideshow on a synth track). Built on Reels-ad
+// practice instead: looks like a phone Reel, not an ad. A question hook and the place in the first 2 s, one idea (walk up,
+// walk in, sit down), hard cuts, a slight handheld drift, text as Instagram-style stickers inside the safe zone (y 300-1250),
+// about 11 s. Music (2026-12-17, the user's pick of three): "Groovy Jazz" by Francisco Alvear, a real recording from Mixkit,
+// whose Stock Music Free License allows online ads without credit. social/music/groovy-jazz.m4a is the section used
+// (from 31.16 s of the track), cut on its bars; the shot changes c1, c2 land on bar lines.
+const kamAd = ({ music, c1, c2, end } = { music: 'groovy-jazz', c1: 3.274, c2: 7.639, end: 10.89 }) => {
+  // [shot, from s, to s, zoom from, zoom to, focus x %, focus y %]
+  const S = [['kam-balloons', 0, c1, 1.0, 1.08, 15, 62], ['kam-inside', c1, c2, 1.04, 1.12, 50, 62], ['kam-smile', c2, end + 1, 1.03, 1.1, 52, 48]];
+  // [id, text, top px, in at s, out at s (S end = stays)]
+  const T = [['h1', 'Ψάχνεις καφέ<br>στο Καματερό;', 1000, .25, c1], ['o1', 'Το δικό μας<br>✨ Blessed Espresso Blend ✨', 330, c1 + .2, c2],
+    ['o2', 'και νοστιμιές, φρέσκες<br>κάθε μέρα από<br>την κουζίνα μας.', 560, c1 + 1, c2],
+    ['e1', 'Κάθε μέρα 06:00 – 22:00', 320, c2 + .2, 99], ['e2', 'Πέρνα να μας γνωρίσεις.', 580, c2 + 1.6, 99]];
+  const pin = `<svg viewBox="0 0 24 24" width="40" height="40" fill="#E1306C"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>`;
+  return {
+    id: 'k-ad', shop: 'kamatero', seconds: end, music,
+    html: `<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap');
+        .stk { left: 0; right: 0; text-align: center; font-family: Inter, sans-serif; font-weight: 700; font-size: 58px; line-height: 1.45; opacity: 0; }
+        .stk span { background: #fff; color: #111; padding: 9px 22px; border-radius: 14px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+        .loc { left: 50%; top: 440px; transform: translateX(-50%); opacity: 0; background: #fff; border-radius: 18px; padding: 16px 30px 16px 22px;
+          display: flex; align-items: center; gap: 12px; font-family: Inter, sans-serif; font-weight: 700; font-size: 44px; color: #111; white-space: nowrap;
+          box-shadow: 0 8px 30px rgba(0,0,0,.25); }</style>
+      <div class="abs" style="inset:0;background:#000"></div>
+      ${S.map(([id], i) => `<img class="abs" id="s${i}" src="${shoot(id)}" style="inset:-40px;width:1160px;height:2000px;object-fit:cover;opacity:0">`).join('')}
+      ${T.map(([id, t, top]) => `<div class="abs stk" id="${id}" style="top:${top}px"><span>${t}</span></div>`).join('')}
+      <div class="abs loc" id="loc">${pin}Κωστή Παλαμά 17Α, Καματερό</div>`,
+    frame: `(s, $) => {
+      const S = ${JSON.stringify(S)}, T = ${JSON.stringify(T)};
+      // handheld: two slow sines per axis, a few px, never a shake
+      const hx = 7 * Math.sin(s * 1.3) + 3 * Math.sin(s * 3.1 + 1), hy = 5 * Math.sin(s * 1.7 + 2) + 2 * Math.sin(s * 2.9), hr = .25 * Math.sin(s * .9);
+      S.forEach(([id, a, b, z0, z1, fx, fy], i) => {
+        const e = $.q('#s' + i), on = s >= a && s < b;
+        e.style.opacity = on ? 1 : 0;
+        if (!on) return;
+        const t = $.io($.seg(s, a, b));
+        e.style.transformOrigin = fx + '% ' + fy + '%';
+        e.style.transform = 'translate(' + hx + 'px,' + hy + 'px) rotate(' + hr + 'deg) scale(' + $.lerp(z0, z1, t) + ')';
+      });
+      // stickers pop in on a small spring (overshoot, settle), cut out with their shot
+      const pop = (k) => k <= 0 ? 0 : 1 + 0.12 * Math.exp(-7 * k) * Math.sin(14 * k) - (1 - Math.min(1, k * 6)) * .4;
+      T.forEach(([id, , , a, b]) => {
+        const e = $.q('#' + id), k = s - a, on = s >= a && s < b;
+        e.style.opacity = on ? Math.min(1, k * 8) : 0;
+        e.style.transform = 'scale(' + (on ? pop(k) : 1) + ')';
+      });
+      const l = $.q('#loc'), k = s - ${c2 + .7};
+      l.style.opacity = k > 0 ? Math.min(1, k * 8) : 0;
+      l.style.transform = 'translateX(-50%) scale(' + (k > 0 ? pop(k) : 1) + ')';
+    }`,
+    caption: {
+      el: 'Το Blessed άνοιξε στο Καματερό: Κωστή Παλαμά 17Α, κάθε μέρα 06:00 – 22:00. Espresso 2€ με το δικό μας Blessed Espresso Blend, μπαγκέτες, burger και κρέπες. Πέρνα να μας γνωρίσεις.',
+      en: 'Blessed is open in Kamatero: Kosti Palama 17A, every day 06:00 – 22:00. Espresso €2 with our own Blessed Espresso Blend, baguettes, burgers and crepes. Come and say hello.',
+    },
+  };
+};
+
 const REELS = [
+  kamAd(),
   popout('v2-popout', 'patisia', {
     el: 'Ένα ποτήρι, βγαλμένο από τη φωτογραφία του. Espresso 2€, freddo espresso 2.30€, cappuccino 2.60€, freddo cappuccino 2.60€. Ρόδου 68, κάθε μέρα από τις 06:00.',
     en: 'One cup, lifted out of its photo. Espresso €2, freddo espresso €2.30, cappuccino €2.60, freddo cappuccino €2.60. Rodou 68, every day from 6am.',
@@ -164,7 +221,7 @@ async function render(reel) {
   await page.setContent(`<!doctype html><meta charset="utf-8"><style>${CSS} .dark.foot { color: #D8CFC6; border-top-color: rgba(255,255,255,.2); }</style>
     <div lang="el">${reel.html}</div><script>${HELPERS}; window.F = ${reel.frame};</script>`, { waitUntil: 'load', timeout: 120000 });
   await page.evaluate(() => document.fonts.ready);
-  const n = reel.seconds * FPS;
+  const n = Math.round(reel.seconds * FPS);
   const frames = peek ? [0, 0.15, 0.3, 0.45, 0.65, 0.97].map((f) => Math.round(f * n)) : [...Array(n).keys()];
   for (const [j, i] of frames.entries()) {
     await page.evaluate((s) => window.F(s, window.$), i / FPS);
@@ -181,8 +238,10 @@ S.save(sys.argv[2], quality=85)`, dir, `${OUT}/${reel.id}-peek.jpg`]);
     rmSync(dir, { recursive: true, force: true });
     return console.log(`peek ${OUT}/${reel.id}-peek.jpg`);
   }
-  execFileSync('python3', [`${ROOT}/social/reel-audio-v2.py`, dir, reel.id], { stdio: 'inherit' });
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', `${dir}/%04d.jpg`, '-i', `${dir}/${reel.id}.wav`,
+  // music: a recorded track already cut to length in social/music; otherwise our synthesized track
+  if (!reel.music) execFileSync('python3', [`${ROOT}/social/reel-audio-v2.py`, dir, reel.id], { stdio: 'inherit' });
+  const audio = ['-i', reel.music ? `${ROOT}/social/music/${reel.music}.m4a` : `${dir}/${reel.id}.wav`];
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', `${dir}/%04d.jpg`, ...audio,
     '-c:a', 'aac', '-b:a', '192k', '-shortest', '-c:v', 'libx264', '-crf', '18', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', `${OUT}/${reel.id}.mp4`]);
   writeFileSync(`${OUT}/${reel.id}.txt`, `${reel.caption.el}\n\n${reel.caption.en}\n\n${SHOPS[reel.shop].tags}\n`);
   rmSync(dir, { recursive: true, force: true });

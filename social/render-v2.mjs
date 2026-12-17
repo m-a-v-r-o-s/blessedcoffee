@@ -58,6 +58,8 @@ from PIL import Image, ImageOps
 print(json.dumps({os.path.basename(f)[:-4]: (lambda s: s[0] / s[1])(ImageOps.exif_transpose(Image.open(f)).size) for f in glob.glob('${ROOT}/social/photos/shoot/*.jpg')}))`]).toString());
 
 const COFFEE = [['Espresso', '2€'], ['Freddo espresso', '2.30€'], ['Cappuccino', '2.60€'], ['Freddo cappuccino', '2.60€']];
+// Kamatero's own food (src/data/site.js MENU, only: 'kamatero').
+const KAM_FOOD = [['Μπαγκέτες', 'από 3.20€'], ['Club sandwich', 'από 7€'], ['Smash burger', '8.50€'], ['Κρέπα', 'από 2.60€']];
 const TAG_US = { el: 'Τράβα το ποτήρι σου και κάνε tag @blessedcoffee2024.', en: 'Snap your cup and tag @blessedcoffee2024.' };
 
 const CSS = `
@@ -251,6 +253,9 @@ const POSTS = [
   // peinirli) come last; a cream print about every third post.
   ...C('v3-morning', ['cup-street'], 'Η μέρα στη Ρόδου 68 ξεκινάει στις 06:00: ο πρώτος espresso, οι πίτες στη βιτρίνα, ένας καφές για τον δρόμο. Σύρε.',
     'The day at Rodou 68 starts at 6am: the first espresso, pies in the counter, a coffee for the road. Swipe.'),
+  // The bag and the cup, the user's pick for wide use (2026-12-16).
+  P('v3-blend', bare('blend-bag'), 'Blessed Espresso Blend, το δικό μας χαρμάνι: 100% Arabica από πέντε χώρες. Σε κάθε καφέ σου στη Ρόδου 68, από τις 06:00.',
+    'Blessed Espresso Blend, our own blend: 100% Arabica from five countries. In every coffee at Rodou 68, from 6am.'),
   P('v3-team', bare('staff-profile'), 'Από τις 06:00 ως τις 22:00, κάθε μέρα, η ομάδα μας είναι εδώ. Ευχαριστούμε όσους περνάτε να πείτε καλημέρα.',
     'From 6am to 10pm, every day, our team is here. Thank you to everyone who stops by to say good morning.'),
   P('v3-splash', bare('espresso-splash'), 'Espresso 2€ με το Blessed Espresso Blend. Κάθε μέρα από τις 06:00.', 'Espresso €2 with the Blessed Espresso Blend. Every day from 6am.'),
@@ -322,6 +327,18 @@ const KAMATERO = [
   K('k-menu', split({ id: 'foam-macro', ground: 'black', say: 'Ο καφές <em>μας.</em>', list: COFFEE }),
     'Espresso 2€, freddo espresso 2.30€, cappuccino 2.60€, freddo cappuccino 2.60€. Κωστή Παλαμά 17Α, κάθε μέρα από τις 06:00.',
     'Espresso €2, freddo espresso €2.30, cappuccino €2.60, freddo cappuccino €2.60. Kosti Palama 17A, every day from 6am.'),
+  // Second batch (2026-12-16): the user's own phone shots of the Kamatero shop (photos/shoot/kam-*), the takes the user
+  // kept (2026-12-16).
+  { ...K('k-place-1', bare('kam-street', { cap: 'Κωστή Παλαμά 17Α.' }),
+    'Η γωνία μας στο Καματερό: Κωστή Παλαμά 17Α, κάθε μέρα 06:00 – 22:00. Σύρε για να δεις και μέσα.',
+    'Our corner in Kamatero: Kosti Palama 17A, every day 06:00 – 22:00. Swipe to see inside.'), carousel: 'k-place' },
+  ...['kam-balloons', 'kam-inside', 'kam-bar'].map((s, k) => P(`k-place-${k + 2}`, bare(s), null, null, { shop: 'kamatero', carousel: 'k-place' })),
+  K('k-smile', bare('kam-smile'),
+    'Καλημέρα από το Καματερό. Ο καφές σου με το Blessed Espresso Blend, κάθε μέρα από τις 06:00, Κωστή Παλαμά 17Α.',
+    'Good morning from Kamatero. Your coffee with the Blessed Espresso Blend, every day from 6am, Kosti Palama 17A.'),
+  K('k-food', series({ ground: 'gold', tag: 'Στο μενού', say: 'Και για<br><em>φαγητό.</em>', cls: 'sm', extra: rows(KAM_FOOD) }),
+    'Στο Καματερό και για φαγητό: μπαγκέτες από 3.20€, club sandwich από 7€ με πατάτες, smash burger 8.50€, κρέπα όπως τη θες από 2.60€. Κωστή Παλαμά 17Α.',
+    'Food in Kamatero too: baguettes from €3.20, club sandwiches from €7 with fries, smash burger €8.50, build-your-own crepe from €2.60. Kosti Palama 17A.'),
   K('k-0600', cut({ cup: 'kamatero-front', ground: 'gold', word: '06:00', h: 720, bottom: 1150 }),
     'Καματερό, Κωστή Παλαμά 17Α. Ανοιχτά κάθε μέρα 06:00 – 22:00.', 'Kamatero, Kosti Palama 17A. Open every day 06:00 – 22:00.'),
   K('k-crema', bare('crema-double'),

@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import BlendWheel from '../components/BlendWheel.astro';
 import { T, url } from '../i18n.js';
 import { BLEND } from '../data/site.js';
-import beans from '../../social/photos/shoot/beans-macro.jpg';
+import bag from '../../social/photos/shoot/blend-bag.jpg';
 // Flags: flag-icons 7.2.3 (MIT, lipis/flag-icons), 4:3.
 import br from '../assets/flags/br.svg';
 import gt from '../assets/flags/gt.svg';
@@ -26,7 +26,7 @@ const FLAGS = { br, gt, cr, co, et };
         {t.blendStory.map((b) => <p class="lede" set:html={b.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')} />)}
       </div>
       <div class="photo">
-        <Picture src={beans} alt={el ? 'Κόκκοι του Blessed Espresso Blend από κοντά' : 'Beans of the Blessed Espresso Blend, close up'}
+        <Picture src={bag} alt={el ? 'Σακί Blessed Espresso Blend δίπλα σε ποτήρι καφέ Blessed' : 'A bag of Blessed Espresso Blend next to a Blessed coffee cup'}
           widths={[500, 900]} sizes="(min-width: 900px) 40vw, 100vw" formats={['avif', 'webp']} loading="eager" />
       </div>
     </div>
