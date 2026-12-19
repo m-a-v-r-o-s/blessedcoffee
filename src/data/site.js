@@ -224,8 +224,8 @@ export const MENU = [
     id: 'club', title: L('Club sandwich', 'Club sandwich'), only: 'kamatero',
     note: [L('Όλα συνοδεύονται από πατάτες τηγανητές.', 'All served with fries.')],
     items: [
-      [L('Club sandwich ζαμπόν', 'Ham club sandwich'), 7, L('Ψωμί brioche με gouda, κοτόπουλο, μπέικον, ντομάτα, μαρούλι και μαγιονέζα', 'Brioche bread with gouda, chicken, bacon, tomato, lettuce and mayonnaise')],
-      [L('Club sandwich γαλοπούλα', 'Turkey club sandwich'), 7, L('Ψωμί brioche με gouda, κοτόπουλο, μπέικον, ντομάτα, μαρούλι και μαγιονέζα', 'Brioche bread with gouda, chicken, bacon, tomato, lettuce and mayonnaise')],
+      [L('Club sandwich ζαμπόν', 'Ham club sandwich'), 7, L('Ψωμί brioche με gouda, μπέικον, ντομάτα, μαρούλι και μαγιονέζα', 'Brioche bread with gouda, bacon, tomato, lettuce and mayonnaise')],
+      [L('Club sandwich γαλοπούλα', 'Turkey club sandwich'), 7, L('Ψωμί brioche με gouda, μπέικον, ντομάτα, μαρούλι και μαγιονέζα', 'Brioche bread with gouda, bacon, tomato, lettuce and mayonnaise')],
       [L('Club sandwich κοτόπουλο', 'Chicken club sandwich'), 8, L("Ψωμί brioche με gouda, κοτόπουλο, μπέικον, ντομάτα, μαρούλι και Caesar's sauce", "Brioche bread with gouda, chicken, bacon, tomato, lettuce and Caesar's sauce")],
       [L('Club sandwich κοτομπουκιές', 'Chicken strip club sandwich'), 8, L("Ψωμί brioche με gouda, κοτόπουλο παναρισμένο, μπέικον, ντομάτα, λόλα και Caesar's sauce", "Brioche bread with gouda, breaded chicken, bacon, tomato, lollo and Caesar's sauce")],
     ],
