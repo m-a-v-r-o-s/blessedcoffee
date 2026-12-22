@@ -53,7 +53,7 @@ const row = (r) => ({ name: r[0], prices: r.filter((v) => typeof v === 'number')
                 )}
                 <tbody>
                   {g.items.map(row).map(({ name, prices, desc }) => (
-                    <tr>
+                    <tr data-only={name.only}>
                       <th scope="row">{txt(name)}{desc && <span class="desc">{txt(desc)}</span>}</th>
                       {prices.map((p) => <td class="mono">{price(p)}</td>)}
                     </tr>
@@ -62,7 +62,7 @@ const row = (r) => ({ name: r[0], prices: r.filter((v) => typeof v === 'number')
               </table>
             </>
           ))}
-          {sec.note?.map((n) => <p class="addons">{txt(n)}</p>)}
+          {sec.note?.map((n) => <p class="addons" data-only={n.only}>{txt(n)}</p>)}
         </section>
       ))}
     </div>

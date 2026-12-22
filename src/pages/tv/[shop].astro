@@ -18,8 +18,10 @@ const lang = 'el';
 const { shop } = Astro.params;
 const s = findShop(shop);
 
-// The sections this shop actually serves (a section with `only` belongs to one shop).
-const secs = MENU.filter((m) => !m.only || m.only === shop);
+// What this shop actually serves: a section, item name or note with `only` belongs to one shop.
+const here = (v) => !v.only || v.only === shop;
+const items = (g) => ({ ...g, items: g.items?.filter((r) => here(r[0])) });
+const secs = MENU.filter(here).map((m) => ({ ...items(m), groups: m.groups?.map(items), note: m.note?.filter(here) }));
 
 // How the sections are dealt onto boards, in order. `cols` is the column count and `feature` lifts a
 // section out as the banner across the top. Sections named here that this shop does not serve are

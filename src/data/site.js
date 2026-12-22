@@ -133,8 +133,9 @@ export const price = (n) => (n == null ? '' : `${n.toFixed(2)}€`);
 // (hidden by the shop switch). A section holds `items`, or `groups` when the printed menu splits it.
 // A row is [name, price] — or [name, price, price] when the section has two price columns, and the
 // last element may be a description. Names and descriptions are a plain string when they read the
-// same in both languages, or L(greek, english).
-const L = (el, en) => ({ el, en });
+// same in both languages, or L(greek, english). A third argument, L(greek, english, shop id), on an
+// item's name or a note shows that row or note for that shop alone.
+const L = (el, en, only) => ({ el, en, only });
 
 export const MENU = [
   {
@@ -146,7 +147,8 @@ export const MENU = [
     id: 'coffee', title: L('Καφές', 'Coffee'),
     note: [
       ...(BLEND.live ? [L('Τα espresso με το δικό μας Blessed Espresso Blend, 100% Arabica.', 'Espresso drinks made with our own Blessed Espresso Blend, 100% Arabica.')] : []),
-      L('Γάλα 0.50€ · φυτική κρέμα +0.80€ · σιρόπι, φυτικό γάλα +0.50€', 'Milk €0.50 · plant cream +€0.80 · syrup, plant milk +€0.50'),
+      L('Γάλα 0.50€ · φυτική κρέμα +0.80€ · σιρόπι, φυτικό γάλα +0.50€', 'Milk €0.50 · plant cream +€0.80 · syrup, plant milk +€0.50', 'patisia'),
+      L('Σαντιγί +0.60€ · φυτική κρέμα +0.80€ · σιρόπι, φυτικό γάλα, μέλι +0.30€', 'Whipped cream +€0.60 · plant cream +€0.80 · syrup, plant milk, honey +€0.30', 'kamatero'),
     ],
     groups: [
       {
@@ -161,6 +163,7 @@ export const MENU = [
         title: L('Κρύα', 'Cold'),
         items: [
           ['Freddo Espresso', 2.3], ['Freddo Espresso XL', 3.5], ['Freddo Cappuccino', 2.6],
+          [L('Freddo Cappuccino XL', 'Freddo Cappuccino XL', 'kamatero'), 3.7],
           ['Freddo Cappuccino Latte', 2.8], ['Flat White', 2.6], ['Frappé', 2],
         ],
       },
@@ -227,10 +230,10 @@ export const MENU = [
     id: 'club', title: L('Club sandwich', 'Club sandwich'), only: 'kamatero',
     note: [L('Όλα συνοδεύονται από πατάτες τηγανητές.', 'All served with fries.')],
     items: [
-      [L('Club sandwich ζαμπόν', 'Ham club sandwich'), 7, L('Ψωμί brioche με gouda, ζαμπόν, μπέικον, ντομάτα, μαρούλι και μαγιονέζα', 'Brioche bread with gouda, ham, bacon, tomato, lettuce and mayonnaise')],
-      [L('Club sandwich γαλοπούλα', 'Turkey club sandwich'), 7, L('Ψωμί brioche με gouda, γαλοπούλα, μπέικον, ντομάτα, μαρούλι και μαγιονέζα', 'Brioche bread with gouda, turkey, bacon, tomato, lettuce and mayonnaise')],
-      [L('Club sandwich κοτόπουλο', 'Chicken club sandwich'), 8, L("Ψωμί brioche με gouda, κοτόπουλο, μπέικον, ντομάτα, μαρούλι και Caesar's sauce", "Brioche bread with gouda, chicken, bacon, tomato, lettuce and Caesar's sauce")],
-      [L('Club sandwich κοτομπουκιές', 'Chicken strip club sandwich'), 8, L("Ψωμί brioche με gouda, κοτομπουκιές, μπέικον, ντομάτα, λόλα και Caesar's sauce", "Brioche bread with gouda, chicken strips, bacon, tomato, lollo and Caesar's sauce")],
+      [L('Club sandwich ζαμπόν', 'Ham club sandwich'), 7, L('Με gouda, ζαμπόν, μπέικον, ντομάτα, μαρούλι και μαγιονέζα', 'With gouda, ham, bacon, tomato, lettuce and mayonnaise')],
+      [L('Club sandwich γαλοπούλα', 'Turkey club sandwich'), 7, L('Με gouda, γαλοπούλα, μπέικον, ντομάτα, μαρούλι και μαγιονέζα', 'With gouda, turkey, bacon, tomato, lettuce and mayonnaise')],
+      [L('Club sandwich κοτόπουλο', 'Chicken club sandwich'), 8, L("Με gouda, κοτόπουλο, μπέικον, ντομάτα, λόλα και Caesar's sauce", "With gouda, chicken, bacon, tomato, lollo and Caesar's sauce")],
+      [L('Club sandwich κοτομπουκιές', 'Chicken strip club sandwich'), 8, L("Με gouda, κοτομπουκιές, μπέικον, ντομάτα, λόλα και Caesar's sauce", "With gouda, chicken strips, bacon, tomato, lollo and Caesar's sauce")],
     ],
   },
   {
@@ -256,7 +259,7 @@ export const MENU = [
         items: [
           [L('Μπισκότο', 'Biscuit'), 0.8], [L('Μπισκότο Oreo', 'Oreo'), 0.9], [L('Αμύγδαλο', 'Almond'), 0.9],
           [L('Φουντούκι', 'Hazelnut'), 0.9], [L('Καρύδι', 'Walnut'), 0.9], ['Caprice', 1.1],
-          [L('Τρούφα σοκολάτα', 'Chocolate truffle'), 0.9], [L('Μπανάνα', 'Banana'), 0.7],
+          [L('Τρούφα σοκολάτα', 'Chocolate truffle'), 0.4], [L('Μπανάνα', 'Banana'), 0.7],
           ['Lila Pause', 1.3], ['Kinder Bueno', 1.3], [L('Σοκοφρέτα γάλακτος', 'Milk chocolate wafer'), 1.2],
         ],
       },
@@ -267,10 +270,10 @@ export const MENU = [
           [L('Ζαμπόν', 'Ham'), 0.8], [L('Γαλοπούλα', 'Turkey'), 0.9], [L('Μπέικον', 'Bacon'), 0.9],
           [L('Σαλάμι αέρος', 'Air-dried salami'), 0.9], [L('Φιλέτο κοτόπουλο', 'Chicken fillet'), 1.5],
           [L('Κοτομπουκιές', 'Breaded chicken strips'), 1.6], [L('Μπιφτέκι μοσχαρίσιο 100%', '100% beef patty'), 1.9],
-          [L('Ντομάτα', 'Tomato'), 0.6], [L('Λόλα', 'Lollo'), 0.6], [L('Ελιά ροδέλα', 'Sliced olives'), 0.5],
+          [L('Ντομάτα', 'Tomato'), 0.6], [L('Λόλα', 'Lollo'), 0.5], [L('Ελιά ροδέλα', 'Sliced olives'), 0.5],
           [L('Καλαμπόκι', 'Corn'), 0.6], [L('Πιπεριά', 'Pepper'), 0.6], [L('Μαγιονέζα', 'Mayonnaise'), 0.5],
           [L('Κέτσαπ', 'Ketchup'), 0.2], [L('Μουστάρδα', 'Mustard'), 0.2], ["Caesar's sauce", 0.9],
-          ['Rose sauce', 0.9], [L('Πατάτες τηγανητές', 'Fries'), 1],
+          ['Rose sauce', 0.9], [L('Πατάτες τηγανητές', 'Fries'), 1.1],
         ],
       },
     ],
