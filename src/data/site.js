@@ -68,7 +68,10 @@ export const SHOPS = [
     geo: null,
     query: 'Κωστή Παλαμά 17Α, Καματερό 134 51',
     embed: `https://www.google.com/maps?q=${encodeURIComponent('Κωστή Παλαμά 17Α, Καματερό 134 51')}&output=embed`,
-    delivery: [{ name: 'e-food', url: 'https://www.e-food.gr/delivery/kamatero/blessed-coffee-kai-cocktails-9529062' }], // TODO: Wolt / Box when they open
+    delivery: [ // TODO: Wolt when it opens
+      { name: 'e-food', url: 'https://www.e-food.gr/delivery/kamatero/blessed-coffee-kai-cocktails-9529062' },
+      { name: 'Box', url: 'https://box.gr/delivery/kamatero/blessed-coffee-and-spirits-kamatero' },
+    ],
     isNew: true,
   },
 ];
