@@ -2,12 +2,15 @@
   "cursor": 8,
   "posted": {
     "story": "2026-12-24",
-    "feed": "2026-12-24"
+    "feed": "2026-12-25"
   },
   "sent": {
     "reel-blend": "2026-12-03",
     "blend-carousel": "2026-12-03",
     "reel-short-a": "2026-12-15",
     "v3-christmas": "2026-12-16"
+  },
+  "greetings": {
+    "christmas": 2026
   }
 }
