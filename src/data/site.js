@@ -223,7 +223,7 @@ export const MENU = [
       [L('Μπαγκέτα σαλάμι αέρος', 'Air-dried salami baguette'), 3.9, L('Ρόκα, βαλσάμικο, φιλαδέλφεια, ντομάτα', 'Rocket, balsamic, Philadelphia, tomato')],
       [L('Μπαγκέτα κοτομπουκιές', 'Chicken strip baguette'), 4.1, L("Παρμεζάνα, λόλα, καλαμπόκι, Caesar's sauce", "Parmesan, lollo, corn, Caesar's sauce")],
       [L('Μπαγκέτα μορταδέλα', 'Mortadella baguette'), 4.6, L('Πέστο βασιλικού, παρμεζάνα, ντομάτα, λόλα', 'Basil pesto, parmesan, tomato, lollo')],
-      [L('Αραβική πίτα', 'Pita wrap'), 3.2],
+      [L('Αραβική πίτα', 'Pita wrap'), 3.2, L('Ζαμπόν ή γαλοπούλα, τυρί gouda, λόλα, ντομάτα', 'Ham or turkey, gouda, lollo, tomato')],
     ],
   },
   {
